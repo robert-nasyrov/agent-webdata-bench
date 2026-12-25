@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agent Web-Data API Benchmark v1 — Live URL-to-Markdown Comparison</title>
+  <meta name="description" content="Independent reproducible benchmark of Firecrawl, Jina Reader, Exa, Tavily, and ScraperAPI across 35 unique domains (455 live calls): success rate, latency, token overhead, and effective cost per 1,000 successful pages." />
+  <link rel="canonical" href="https://robert-nasyrov.github.io/agent-webdata-bench/" />
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM Summary" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Agent Web-Data API Benchmark v1", "description": "Live reproducible benchmark of AI web-data extraction APIs across 35 unique domains (455 live attempts): success rate, latency, token overhead, and effective cost per 1,000 successful pages.", "dateModified": "2026-12-25", "measurementTechnique": "Round-robin live HTTP API requests, pre-registered anchor recall, tiktoken o200k_base token overhead against cleaned HTML baselines.", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://robert-nasyrov.github.io/agent-webdata-bench/data/summary.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://robert-nasyrov.github.io/agent-webdata-bench/data/attempts.csv"}], "url": "https://robert-nasyrov.github.io/agent-webdata-bench/"}</script>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --panel: #141922;
+      --line: #252d3b;
+      --text: #e8edf5;
+      --muted: #93a0b5;
+      --accent: #4dd0a8;
+      --accent-soft: rgba(77, 208, 168, 0.14);
+      --warn: #f4b740;
+      --bad: #e36565;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { margin-bottom: 32px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 12px; letter-spacing: -0.02em; }
+    h2 { font-size: 20px; margin: 36px 0 12px; }
+    h3 { font-size: 14px; margin: 0 0 8px; color: var(--accent); }
+    .lead { color: var(--muted); max-width: 780px; margin: 0; font-size: 16px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 24px 0 28px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat b { display: block; font-size: 22px; }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .btn {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.active, .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    tr:last-child td { border-bottom: 0; }
+    .prov a { color: var(--text); font-weight: 600; text-decoration: none; }
+    .prov a:hover { color: var(--accent); text-decoration: underline; }
+    .sub { display: block; font-size: 11px; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .prov-sm { font-weight: 600; white-space: nowrap; }
+    .heat { text-align: center; min-width: 96px; }
+    .heat span { display: block; font-size: 11px; opacity: 0.85; }
+    .heat-high { background: rgba(77, 208, 168, 0.22); color: #b7f5e1; }
+    .heat-mid { background: rgba(77, 208, 168, 0.10); color: #d8f2ea; }
+    .heat-low { background: rgba(244, 183, 64, 0.18); color: #f8dfa3; }
+    .heat-bad { background: rgba(227, 101, 101, 0.20); color: #f7c0c0; }
+    .heat-na { color: var(--muted); }
+    .box {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-top: 16px;
+    }
+    .box ul { margin: 8px 0 0; padding-left: 18px; }
+    .box li { margin-bottom: 6px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .urls { list-style: none; padding: 0; margin: 0; font-size: 12px; }
+    .urls li { margin-bottom: 4px; }
+    .urls a { color: var(--muted); text-decoration: none; }
+    .urls a:hover { color: var(--accent); }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .dl {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .dl:hover { background: var(--accent-soft); }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    code { background: #1e2633; padding: 2px 5px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Live Benchmark v1 · 2026-12-25</span>
+      <h1>Agent Web-Data API Benchmark</h1>
+      <p class="lead">
+        Independent, reproducible comparison of URL-to-Markdown APIs for AI agents.
+        No synthetic scores: every cell comes from live round-robin API calls checked against
+        pre-registered body anchors and cleaned HTML token baselines.
+      </p>
+      <div class="stats">
+        <div class="stat"><b>455</b><span>Live API attempts</span></div>
+        <div class="stat"><b>35</b><span>Unique domains (5 categories)</span></div>
+        <div class="stat"><b>5</b><span>Active providers benchmarked</span></div>
+        <div class="stat"><b>15</b><span>Clean baselines (<code>o200k_base</code>)</span></div>
+      </div>
+    </header>
+
+    <h2>Overall Leaderboard</h2>
+    <div class="controls" aria-label="Sort leaderboard">
+      <button class="btn active" data-sort="sr" data-dir="desc">Sort: Success rate</button>
+      <button class="btn" data-sort="cost" data-dir="asc">Sort: Effective $/1k</button>
+      <button class="btn" data-sort="p50" data-dir="asc">Sort: Fastest p50</button>
+      <button class="btn" data-sort="ov" data-dir="asc">Sort: Cleanest tokens</button>
+    </div>
+    <div class="table-wrap">
+      <table id="leaderboard">
+        <thead>
+          <tr>
+            <th>Provider</th>
+            <th>Success Rate</th>
+            <th>p50 / p95 (success)</th>
+            <th>Token Overhead</th>
+            <th>Effective $/1k</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-sr="0.8667"
+                    data-p50="3139.5"
+                    data-ov="2.125"
+                    data-cost="1.27">
+              <td class="prov">
+                <a href="https://www.firecrawl.dev/pricing" target="_blank" rel="sponsored noopener">Firecrawl</a>
+                <span class="sub">maxAge: 0 (live)</span>
+              </td>
+              <td><strong>86.7%</strong> <span class="muted">(91/105)</span></td>
+              <td>3,140 ms <span class="muted">/ 10,510 ms</span></td>
+              <td>2.12× <span class="muted">(0 trunc)</span></td>
+              <td><strong>$1.270</strong> <span class="muted">fail bill: No</span></td>
+            </tr><tr data-sr="0.7429"
+                    data-p50="14876.1"
+                    data-ov="3.408"
+                    data-cost="4.9">
+              <td class="prov">
+                <a href="https://www.scraperapi.com/pricing/" target="_blank" rel="sponsored noopener">ScraperAPI</a>
+                <span class="sub">render=true (live)</span>
+              </td>
+              <td><strong>74.3%</strong> <span class="muted">(26/35)</span></td>
+              <td>14,876 ms <span class="muted">/ 38,937 ms</span></td>
+              <td>3.41× <span class="muted">(0 trunc)</span></td>
+              <td><strong>$4.900</strong> <span class="muted">fail bill: No</span></td>
+            </tr><tr data-sr="0.6667"
+                    data-p50="1355.4"
+                    data-ov="0.939"
+                    data-cost="1.5">
+              <td class="prov">
+                <a href="https://exa.ai/pricing" target="_blank" rel="sponsored noopener">Exa Contents</a>
+                <span class="sub">maxAgeHours: 0 + round-robin</span>
+              </td>
+              <td><strong>66.7%</strong> <span class="muted">(70/105)</span></td>
+              <td>1,355 ms <span class="muted">/ 6,640 ms</span></td>
+              <td>0.94× <span class="muted">(3 trunc)</span></td>
+              <td><strong>$1.500</strong> <span class="muted">fail bill: Unverified</span></td>
+            </tr><tr data-sr="0.6476"
+                    data-p50="4094.5"
+                    data-ov="1.846"
+                    data-cost="0.438">
+              <td class="prov">
+                <a href="https://jina.ai/reader/#pricing" target="_blank" rel="sponsored noopener">Jina Reader</a>
+                <span class="sub">X-No-Cache: true</span>
+              </td>
+              <td><strong>64.8%</strong> <span class="muted">(68/105)</span></td>
+              <td>4,094 ms <span class="muted">/ 17,767 ms</span></td>
+              <td>1.85× <span class="muted">(0 trunc)</span></td>
+              <td><strong>$0.438</strong> <span class="muted">fail bill: Unverified</span></td>
+            </tr><tr data-sr="0.5333"
+                    data-p50="708.0"
+                    data-ov="1.204"
+                    data-cost="3.0">
+              <td class="prov">
+                <a href="https://tavily.com/pricing" target="_blank" rel="sponsored noopener">Tavily Extract</a>
+                <span class="sub">default (no bypass param)</span>
+              </td>
+              <td><strong>53.3%</strong> <span class="muted">(56/105)</span></td>
+              <td>708 ms <span class="muted">/ 1,926 ms</span></td>
+              <td>1.20× <span class="muted">(0 trunc)</span></td>
+              <td><strong>$3.000</strong> <span class="muted">fail bill: Unverified</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Success Rate by Category</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Provider</th><th>Docs</th><th>SPA / CSR</th><th>Anti-bot / CF</th><th>E-commerce</th><th>Forums &amp; Catalogs</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="prov-sm">Firecrawl</td><td class="heat heat-high"><strong>100.0%</strong><span>21/21</span></td><td class="heat heat-mid"><strong>71.4%</strong><span>15/21</span></td><td class="heat heat-mid"><strong>81.0%</strong><span>17/21</span></td><td class="heat heat-mid"><strong>81.0%</strong><span>17/21</span></td><td class="heat heat-high"><strong>100.0%</strong><span>21/21</span></td></tr><tr><td class="prov-sm">ScraperAPI</td><td class="heat heat-high"><strong>100.0%</strong><span>7/7</span></td><td class="heat heat-mid"><strong>85.7%</strong><span>6/7</span></td><td class="heat heat-bad"><strong>42.9%</strong><span>3/7</span></td><td class="heat heat-low"><strong>57.1%</strong><span>4/7</span></td><td class="heat heat-mid"><strong>85.7%</strong><span>6/7</span></td></tr><tr><td class="prov-sm">Exa Contents</td><td class="heat heat-high"><strong>100.0%</strong><span>21/21</span></td><td class="heat heat-bad"><strong>42.9%</strong><span>9/21</span></td><td class="heat heat-low"><strong>47.6%</strong><span>10/21</span></td><td class="heat heat-bad"><strong>42.9%</strong><span>9/21</span></td><td class="heat heat-high"><strong>100.0%</strong><span>21/21</span></td></tr><tr><td class="prov-sm">Jina Reader</td><td class="heat heat-mid"><strong>85.7%</strong><span>18/21</span></td><td class="heat heat-high"><strong>95.2%</strong><span>20/21</span></td><td class="heat heat-bad"><strong>23.8%</strong><span>5/21</span></td><td class="heat heat-low"><strong>61.9%</strong><span>13/21</span></td><td class="heat heat-low"><strong>57.1%</strong><span>12/21</span></td></tr><tr><td class="prov-sm">Tavily Extract</td><td class="heat heat-mid"><strong>85.7%</strong><span>18/21</span></td><td class="heat heat-bad"><strong>28.6%</strong><span>6/21</span></td><td class="heat heat-bad"><strong>28.6%</strong><span>6/21</span></td><td class="heat heat-bad"><strong>42.9%</strong><span>9/21</span></td><td class="heat heat-mid"><strong>81.0%</strong><span>17/21</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Key Findings (v1)</h2>
+    <div class="box">
+      <ul><li>Highest live success rate: <strong>firecrawl</strong> at <strong>86.7%</strong> (91/105 attempts).</li><li>Lowest effective cost per 1,000 successful pages: <strong>jina</strong> at <strong>$0.438</strong>.</li><li>Fastest median latency on successful responses: <strong>tavily</strong> at <strong>708 ms</strong> (p95: 1,926 ms).</li><li>Cleanest Markdown vs. 15 clean baselines: <strong>exa</strong> at <strong>0.94×</strong> median token overhead.</li><li>Truncated 'successful' extractions (token_overhead &lt; 0.50×): <strong>exa (3)</strong>.</li></ul>
+    </div>
+
+    <h2>Open Methodology &amp; Caveats</h2>
+    <div class="box">
+      <ul>
+        <li><strong>Single endpoint class:</strong> URL scrape to Markdown only (no search APIs).</li>
+        <li><strong>Success rule:</strong> HTTP 2xx, no block-page challenge, and 100% of pre-registered evergreen body anchors matched after NFKC/inline-Markdown normalization.</li>
+        <li><strong>Latency &amp; token medians:</strong> computed strictly across <code>success == true</code> attempts so fast 403/empty failures never skew speed.</li>
+        <li><strong>Cache control:</strong> Firecrawl sends <code>maxAge: 0</code>, Jina sends <code>X-No-Cache: true</code>, Exa sends <code>maxAgeHours: 0</code> with round-robin URL iteration; Tavily Extract exposes no documented cache bypass parameter.</li>
+        <li><strong>Token overhead:</strong> <code>returned_tokens / baseline_tokens</code> using <code>tiktoken o200k_base</code> against 15 cleaned direct-HTTP baselines; responses below <code>0.50×</code> are flagged as truncated.</li>
+        <li><strong>Pending / partial providers:</strong> ScraperAPI reflects 1 full round (35 unique domains) completed before its free-trial credits exhausted on attempt 43 (rounds 2–3 excluded from aggregates so exhausted-quota 403s do not distort success rate). Oxylabs Web API (free account returned <code>429 QUOTA_EXCEEDED</code>), Decodo, and Bright Data are queued for v2 once trial credits are active.</li>
+        <li><strong>Transparency:</strong> outbound provider links may carry affiliate parameters (<code>rel="sponsored"</code>) once approved; affiliate status never affects test parameters or rankings.</li>
+      </ul>
+      <div class="actions">
+        <a class="dl" href="data/summary.json">Download summary.json</a>
+        <a class="dl" href="data/attempts.csv">Download attempts.csv</a>
+        <a class="dl" href="llms.txt">Read llms.txt</a>
+        <a class="dl" href="https://github.com/robert-nasyrov/agent-webdata-bench" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+
+    <h2>Weekly Updates</h2>
+    <div class="box">
+      <p style="margin:0 0 8px;">Want the weekly diff when providers change anti-bot bypass, latency, or token bloat?</p>
+      <p style="margin:0;"><a class="dl" href="https://github.com/robert-nasyrov/agent-webdata-bench/releases" target="_blank" rel="noopener">Watch releases on GitHub</a> <span class="muted" style="margin-left:8px;">Or plug a Formspree/Buttondown endpoint via <code>--form-action</code>.</span></p>
+    </div>
+
+    <h2>Test Suite (35 Unique Domains)</h2>
+    <div class="grid">
+      <div class="card"><h3>Docs (7)</h3><ul class="urls"><li><a href="https://docs.python.org/3/library/asyncio.html" target="_blank" rel="noopener">docs-python-asyncio</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API" target="_blank" rel="noopener">docs-mdn-fetch</a></li><li><a href="https://www.postgresql.org/docs/current/sql-select.html" target="_blank" rel="noopener">docs-postgres-select</a></li><li><a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener">docs-fastapi</a></li><li><a href="https://doc.rust-lang.org/book/ch01-01-installation.html" target="_blank" rel="noopener">docs-rust-install</a></li><li><a href="https://git-scm.com/docs/git-rebase" target="_blank" rel="noopener">docs-git-rebase</a></li><li><a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener">docs-docker-overview</a></li></ul></div><div class="card"><h3>SPA / CSR (7)</h3><ul class="urls"><li><a href="https://excalidraw.com/" target="_blank" rel="noopener">csr-excalidraw</a></li><li><a href="https://app.diagrams.net/" target="_blank" rel="noopener">csr-diagramsnet</a></li><li><a href="https://web.telegram.org/a/" target="_blank" rel="noopener">csr-telegram-web</a></li><li><a href="https://petstore.swagger.io/" target="_blank" rel="noopener">csr-swagger-petstore</a></li><li><a href="https://mermaid.live/" target="_blank" rel="noopener">csr-mermaid-live</a></li><li><a href="https://jsoncrack.com/editor" target="_blank" rel="noopener">csr-jsoncrack</a></li><li><a href="https://discord.com/login" target="_blank" rel="noopener">csr-discord-login</a></li></ul></div><div class="card"><h3>Anti-bot / CF (7)</h3><ul class="urls"><li><a href="https://www.g2.com/" target="_blank" rel="noopener">cf-g2-home</a></li><li><a href="https://www.indeed.com/" target="_blank" rel="noopener">cf-indeed-home</a></li><li><a href="https://www.glassdoor.com/index.htm" target="_blank" rel="noopener">cf-glassdoor-home</a></li><li><a href="https://www.realtor.com/" target="_blank" rel="noopener">cf-realtor-home</a></li><li><a href="https://www.tripadvisor.com/" target="_blank" rel="noopener">cf-tripadvisor-home</a></li><li><a href="https://www.trustpilot.com/review/openai.com" target="_blank" rel="noopener">cf-trustpilot-openai</a></li><li><a href="https://www.apartments.com/" target="_blank" rel="noopener">cf-apartments-home</a></li></ul></div><div class="card"><h3>E-commerce (7)</h3><ul class="urls"><li><a href="https://www.ikea.com/us/en/cat/beds-bm003/" target="_blank" rel="noopener">shop-ikea-beds</a></li><li><a href="https://www.etsy.com/c/jewelry" target="_blank" rel="noopener">shop-etsy-jewelry</a></li><li><a href="https://www.ebay.com/b/Laptops-Netbooks/175672/bn_1648276" target="_blank" rel="noopener">shop-ebay-laptops</a></li><li><a href="https://www.target.com/" target="_blank" rel="noopener">shop-target-home</a></li><li><a href="https://www.newegg.com/" target="_blank" rel="noopener">shop-newegg-home</a></li><li><a href="https://www.bestbuy.com/" target="_blank" rel="noopener">shop-bestbuy-home</a></li><li><a href="https://www.walmart.com/" target="_blank" rel="noopener">shop-walmart-home</a></li></ul></div><div class="card"><h3>Forums &amp; Catalogs (7)</h3><ul class="urls"><li><a href="https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array" target="_blank" rel="noopener">forum-stackoverflow-array</a></li><li><a href="https://github.com/psf/requests" target="_blank" rel="noopener">catalog-github-requests</a></li><li><a href="https://en.wikipedia.org/wiki/Web_scraping" target="_blank" rel="noopener">catalog-wikipedia-web-scraping</a></li><li><a href="https://news.ycombinator.com/" target="_blank" rel="noopener">catalog-hacker-news</a></li><li><a href="https://pypi.org/project/httpx/" target="_blank" rel="noopener">catalog-pypi-httpx</a></li><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">catalog-arxiv-transformer</a></li><li><a href="https://lobste.rs/" target="_blank" rel="noopener">catalog-lobsters</a></li></ul></div>
+    </div>
+
+    <footer>
+      Agent Web-Data API Benchmark · Run ID <code>v1-2026-12-25-clean</code> · Data released for reproducible inspection. Free-tier runs may differ from enterprise SLA tiers.
+    </footer>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('.btn[data-sort]');
+    const tbody = document.querySelector('#leaderboard tbody');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const key = btn.dataset.sort;
+        const dir = btn.dataset.dir === 'asc' ? 1 : -1;
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        rows.sort((a, b) => (parseFloat(a.dataset[key]) - parseFloat(b.dataset[key])) * dir);
+        rows.forEach(r => tbody.appendChild(r));
+      });
+    });
+  </script>
+</body>
+</html>

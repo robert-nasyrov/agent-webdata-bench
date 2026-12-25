@@ -1,0 +1,30 @@
+# Agent Web-Data API Benchmark (v1)
+
+> Independent, reproducible live benchmark measuring URL-to-Markdown APIs for AI agents: success rate, latency (success-only p50/p95), token overhead vs clean HTML baselines, and effective cost per 1,000 successful pages.
+
+- Generated: 2026-12-25T11:44:23.612760+00:00
+- URLs tested: 35 unique domains (5 categories)
+- Attempts per provider x URL: 3 (ScraperAPI: 1 full round before free trial exhaustion) (round_robin)
+- Clean baselines for token_overhead: 15 (tiktoken o200k_base)
+- Raw data: /data/summary.json, /data/attempts.csv
+- Site URL: https://robert-nasyrov.github.io/agent-webdata-bench/
+- Repository: https://github.com/robert-nasyrov/agent-webdata-bench
+
+## Summary Table
+
+| Provider | Success Rate | p50 / p95 (ms, success only) | Token Overhead | Truncated | Effective $/1k success |
+| --- | --- | --- | --- | --- | --- |
+| Firecrawl | 86.7% (91/105) | 3,140 ms / 10,510 ms | 2.12× | 0 | $1.270 |
+| ScraperAPI | 74.3% (26/35) | 14,876 ms / 38,937 ms | 3.41× | 0 | $4.900 |
+| Exa Contents | 66.7% (70/105) | 1,355 ms / 6,640 ms | 0.94× | 3 | $1.500 |
+| Jina Reader | 64.8% (68/105) | 4,094 ms / 17,767 ms | 1.85× | 0 | $0.438 |
+| Tavily Extract | 53.3% (56/105) | 708 ms / 1,926 ms | 1.20× | 0 | $3.000 |
+
+## Methodology
+
+- Endpoint class: single URL scrape to Markdown only (no search endpoints).
+- Success rule: HTTP 2xx, no block-page markers without recall, and 100% of pre-registered evergreen body anchors present.
+- Latency & token medians are calculated strictly on successful attempts so fast 403/empty failures never inflate speed.
+- Cache bypass: Firecrawl `maxAge: 0`, Jina `X-No-Cache: true`, Exa `maxAgeHours: 0` with round-robin URL order.
+- Billing on failures: Firecrawl and ScraperAPI do not bill failed requests (`billing_on_failed_attempts: false`).
+- Partial / pending providers: ScraperAPI reflects round 1 (35/35 URLs) before free-trial credits exhausted in round 2. Oxylabs Web API (free account returned 429 QUOTA_EXCEEDED), Decodo and Bright Data are queued for v2.

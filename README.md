@@ -1,0 +1,154 @@
+# agent-webdata-bench
+
+H1-пилот: живой бенчмарк API извлечения контента по URL для ИИ-агентов.
+
+**Статус на 2026-12-25 (после ревью): реестр, каркас, калибровка Jina Reader
+(15 URL × 1 попытка, без ключа: 12/15 success), 6 первичных эталонов в
+`baselines/` и номинальные тарифы шести провайдеров. Сравнительного рейтинга
+ещё нет: остальные провайдеры не запускались. Публиковать как рейтинг нельзя.**
+
+## Что проверяем
+
+Гипотеза H1: разработчики ИИ-агентов будут выбирать web-data API по независимому
+живому бенчмарку, а бенчмарк будет получать партнёрские клики и спонсоров.
+
+Пилот отвечает на один вопрос: **какие API отдают чистый и свежий контент
+по URL, сколько это стоит и как быстро**. Не "какой скрапер лучше вообще",
+а конкретный срез: URL -> извлечённый текст -> якорные фразы -> токены -> цена.
+
+## Выпуск v1 (2026-12-25)
+
+Публичная версия v1 прогнана в режиме `round-robin` на **35 уникальных доменах** (5 категорий × 7 URL) с чистыми эталонами (`baselines/`, 15/35 страниц с `recall = 1.0`).
+
+- Чистый сводный датасет: `results/v1-2026-12-25-clean/` (`455` попыток: 4 провайдера × 105 + `scraperapi` круг 1 × 35 до исчерпания бесплатного триала во 2-м круге).
+- Статический сайт и выгрузки: `site/index.html`, `site/llms.txt`, `site/robots.txt`, `site/data/summary.json`, `site/data/attempts.csv`.
+- Черновики постов и писем вендорам: `outreach/LAUNCH_PACK.md`.
+
+```powershell
+python scripts/verify_urls.py --urls registry/urls_v1.yaml
+python scripts/build_baselines.py --urls registry/urls_v1.yaml
+python scripts/build_site.py --run results/v1-2026-12-25-clean --urls registry/urls_v1.yaml --out site
+```
+
+## Что внутри
+
+| Путь | Что это |
+|---|---|
+| `registry/providers.yaml` | реестр 8 провайдеров: docs/pricing, env keys, партнёрка, даты проверки |
+| `registry/urls.yaml` | 15 URL в 5 категориях, якорные фразы, результат preflight |
+| `src/awb/adapters.py` | адаптеры API (Firecrawl, Jina, Tavily, Exa, Oxylabs, ScraperAPI) |
+| `src/awb/metrics.py` | content_recall, block markers, token_overhead, judge |
+| `src/awb/runner.py` | CLI-раннер: попытки, сырые ответы, JSONL, summary |
+| `scripts/build_baselines.py` | сборка эталонов из прямого HTTP + manifest |
+| `baselines/` | 6 эталонов чистого текста + `manifest.json` (8 CSR/blocked skipped) |
+| `results/` | результаты прогонов (в git не попадают) |
+
+## Быстрый старт
+
+```powershell
+cd C:\CRMLife\agent-webdata-bench
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env   # заполнить ключи в .env, в чат их не вставлять
+python run_pilot.py --dry-run
+python run_pilot.py --providers firecrawl --limit 1 --attempts 1
+python run_pilot.py --providers firecrawl,jina,tavily,exa,oxylabs,scraperapi --attempts 3 --out results\pilot-2026-12-25
+```
+
+`--dry-run` ничего не вызывает: печатает выбранных провайдеров, URL и чего не
+хватает в `.env`. Первый живой запуск — один провайдер и один URL, чтобы
+проверить форму ответа API. Формы запросов в адаптерах написаны по
+документации и **живьём не проверялись** — при первом запуске их надо сверить
+с ответом.
+
+## Калибровка v6 (2026-12-25, Jina Reader, без ключа)
+
+После правок по ревью: 15 URL × 1 попытка → **12/15 success**; 1 block-page
+(Indeed, Cloudflare), 2 empty-response (G2, StackOverflow).
+p50 3610 мс, p95 18142 мс (считается только по success), median tokens 7019.
+Это проверка пайплайна, **не** сравнение провайдеров.
+Сырые ответы — в `results/_probe-jina-v6/`.
+
+Что поймано и исправлено до официального прогона:
+
+- **кэш**: Firecrawl `maxAge: 0`, Jina `X-No-Cache: true`. p50 Jina вырос
+  с ~0.8 с до ~3.6 с — согласуется с тем, что раньше отдавался кэш;
+- **шапка Jina** (`Title:` / `URL Source:`) отрезается до `Markdown Content:`;
+  короткие якоря (Zillow, Etsy, IKEA, G2, Walmart) заменены фразами из тела;
+- **spa-категория**: react/vue/next оказались SSR → заменены на excalidraw,
+  diagrams.net, Telegram Web (якоря есть только в rendered-ответе);
+- **Oxylabs** переведён на `webapi.oxylabs.io/v1/scrape` (output markdown,
+  run_js=true; ключ `OXYLABS_WEB_API_KEY`);
+- **ScraperAPI**: `render=true` + `output_format=markdown`;
+- **агрегаты** только по `success == True`; добавлен флаг `truncated`;
+  повторный запуск в тот же `--out` запрещён (или `--append`).
+
+## Методика v1
+
+1. **Один класс эндпоинтов.** Только извлечение контента по URL. Все адаптеры
+   просят нативный markdown: Firecrawl, Jina, Tavily, Exa, Oxylabs
+   (`/v1/scrape`, run_js=true), ScraperAPI (`render=true`, output_format=markdown).
+2. **Свежесть.** Firecrawl `maxAge=0`; Jina `X-No-Cache: true`; Exa
+   `livecrawl=always`. Для остальных провайдеров явного cache-контроля в запросе
+   нет — пишем `unknown`, а не `live`.
+3. **Якоря.** Для каждого URL заранее записаны 1–2 длинные фразы из тела
+   страницы; служебная шапка Jina в измеряемый текст не входит.
+4. **content_recall** = доля найденных якорей. Нормализация: NFKC + lowercase +
+   снятие инлайн-markdown + схлопывание пробелов.
+5. **blocked** = маркер блокировки в тексте (Just a moment, Cloudflare
+   security verification, …). `captcha` больше не является общим маркером.
+6. **token_overhead** = `returned_tokens / baseline_tokens`, tiktoken
+   `o200k_base`, baseline — `baselines/<url_id>.txt`. Если baseline нет,
+   поле = `null`.
+7. **truncated** = `token_overhead < 0.5` (флаг; без baseline = null).
+8. **success** = HTTP 2xx И нет маркеров блокировки И recall >= 1.0
+   (порог задаётся `--min-recall`).
+9. **Агрегаты.** `p50_ms_success`, `p95_ms_success`,
+   `median_returned_tokens_success`, `median_token_overhead_success` считаются
+   **только по success == True**. Ошибки и block-страницы в скорость не попадают.
+10. Попытки: 3 на пару провайдер × URL. Храним каждую попытку отдельно
+    (`attempts.jsonl`), агрегаты — в `summary.json`.
+11. **Повторный запуск** в непустой `--out` запрещён; можно `--append` —
+    тогда summary пересобирается из всего `attempts.jsonl`.
+12. **Цена.** В `providers.yaml` — `nominal_cost_per_1k_usd` /
+    `cost_per_1m_tokens_usd`, `pricing_plan_basis`, `pricing_checked_at`.
+    `effective_cost_per_1k_success_usd` = номинал / success_rate, **только если
+    неудачные попытки тарифицируются**. Где вендор пишет, что не тарифицируются
+    (`billing_on_failed_attempts: false` — Firecrawl, ScraperAPI), берётся
+    номинал. Для остальных это верхняя оценка. Для Jina — через
+    `median_returned_tokens_success`. Это оценка по номинальному тарифу, не invoice.
+
+## Превью по Jina v6 (read-only пересчёт)
+
+По 6 эталонам: медианный `token_overhead` = 1.954 (0.930 Postgres … 4.058 IKEA sofas),
+`truncated` = 0, `effective_cost_per_1k_success_usd` = $0.439 при success_rate 0.8
+и медиане 7019 токенов. Wikipedia-эталон не записан: в статье встречается
+`captcha challenge`; скрипт сборки эталонов её отклонил (строже, чем judge).
+
+## Партнёрские факты (проверено по первоисточникам)
+
+На 2026-12-25 сверено с affterms (снимок страницы вендора от 2026-10-27):
+
+| Провайдер | Комиссия | Выплата |
+|---|---|---|
+| ScraperAPI | 50% рекуррент, cap $3 000 на клиента, cookie 60 дней | **PayPal, Payoneer**; ACH/wire от $250 |
+| Oxylabs | 50% на клиента, cap $2 000, cookie 30 дней | wire или PayPal, минимум $25 |
+| Bright Data | $100 кредитом + 50% revenue share до $2 500 на клиента | способ выплаты в источнике не указан — спрашивать поддержку |
+
+Остальные провайдеры — `affiliate.status: to_verify`. Ставить проценты и
+способы выплат из ответа LLM в реестр запрещено: только строка с URL вендора,
+датой проверки и ссылкой на снимок.
+
+## Чего этот пилот не доказывает
+
+- 15 URL — это пилот методики, а не статистически значимый рейтинг.
+- Прогон на бесплатных тарифах не равен прогону на платном тарифе.
+- Успешный ответ API не означает, что у провайдера хорошая поддержка и SLA.
+- Никаких выводов "кто победил" до публикации сырых данных и повторного прогона.
+
+## Циклы H1 (заготовка)
+
+- **Разведчик** — обновляет цены/условия и находит новые API.
+- **Бенчмаркер** — `run_pilot.py`, пишет датасет.
+- **Издатель** — статика из датасета + GitHub (следующий шаг).
+- **Дистрибьютор** — черновики постов/ответов (делает человек).
+- **Аналитик** — недельный отчёт и kill/scale (следующий шаг).

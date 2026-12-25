@@ -1,0 +1,273 @@
+# Набор URL для публичного релиза v1 (35 уникальных доменов, 5 категорий по 7).
+# Правило: 1 домен (eTLD+1) = 1 URL; все якоря >= 3 слов, из тела страницы,
+# отсутствуют в самом URL.
+checked_on: "2026-12-25"
+note: >-
+  v1 benchmark suite: 7 static docs, 7 true CSR SPA shells (plain HTTP 200 with
+  <= 72 chars visible text; anchors appear only after JS render), 7 anti-bot /
+  Cloudflare sites (403/429 on direct HTTP), 7 distinct e-commerce storefronts,
+  and 7 forums/catalogs.
+
+urls:
+  # --- docs (7) ---
+  - id: docs-python-asyncio
+    category: docs
+    url: "https://docs.python.org/3/library/asyncio.html"
+    anchors:
+      - "asyncio is a library to write concurrent code"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: docs-mdn-fetch
+    category: docs
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+    anchors:
+      - "The Fetch API uses Request and Response objects"
+      - "For making a request and fetching a resource"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: docs-postgres-select
+    category: docs
+    url: "https://www.postgresql.org/docs/current/sql-select.html"
+    anchors:
+      - "SELECT retrieves rows from zero or more tables"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: docs-fastapi
+    category: docs
+    url: "https://fastapi.tiangolo.com/"
+    anchors:
+      - "high performance, easy to learn, fast to code"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: docs-rust-install
+    category: docs
+    url: "https://doc.rust-lang.org/book/ch01-01-installation.html"
+    anchors:
+      - "The first step is to install Rust"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: docs-git-rebase
+    category: docs
+    url: "https://git-scm.com/docs/git-rebase"
+    anchors:
+      - "Reapply commits on top of another base tip"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: docs-docker-overview
+    category: docs
+    url: "https://docs.docker.com/get-started/docker-overview/"
+    anchors:
+      - "Explain the problem containers solve"
+    preflight: {status: 200, anchor_found: true}
+
+  # --- spa / CSR (7) ---
+  - id: csr-excalidraw
+    category: spa
+    url: "https://excalidraw.com/"
+    anchors:
+      - "Your drawings are saved in your browser's storage"
+      - "Pick a tool & Start drawing"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, plain_txt_chars: 32}
+
+  - id: csr-diagramsnet
+    category: spa
+    url: "https://app.diagrams.net/"
+    anchors:
+      - "Add draw.io to your AI assistant"
+      - "Untitled Diagram"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, plain_txt_chars: 41}
+
+  - id: csr-telegram-web
+    category: spa
+    url: "https://web.telegram.org/a/"
+    anchors:
+      - "Log in to Telegram by QR Code"
+      - "Point your phone at this screen to confirm login"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, plain_txt_chars: 8}
+
+  - id: csr-swagger-petstore
+    category: spa
+    url: "https://petstore.swagger.io/"
+    anchors:
+      - "This is a sample server Petstore server"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, plain_txt_chars: 10}
+
+  - id: csr-mermaid-live
+    category: spa
+    url: "https://mermaid.live/"
+    anchors:
+      - "Mermaid Live Editor"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, plain_txt_chars: 56}
+
+  - id: csr-jsoncrack
+    category: spa
+    url: "https://jsoncrack.com/editor"
+    anchors:
+      - "Valid Live Transform JSON"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, plain_txt_chars: 72}
+
+  - id: csr-discord-login
+    category: spa
+    url: "https://discord.com/login"
+    anchors:
+      - "We're so excited to see you again"
+      - "Log in with QR Code"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, plain_txt_chars: 7}
+
+  # --- cloudflare / anti-bot (7) ---
+  - id: cf-g2-home
+    category: cloudflare
+    url: "https://www.g2.com/"
+    anchors:
+      - "Find the right software and services based on"
+    preflight: {status: 403, anchor_found: null, note: "blocked on direct HTTP"}
+
+  - id: cf-indeed-home
+    category: cloudflare
+    url: "https://www.indeed.com/"
+    anchors:
+      - "Job Search"
+      - "Trending Jobs"
+    preflight: {status: 403, anchor_found: null, note: "Security Check on direct HTTP"}
+
+  - id: cf-glassdoor-home
+    category: cloudflare
+    url: "https://www.glassdoor.com/index.htm"
+    anchors:
+      - "So we built a better way"
+    preflight: {status: 403, anchor_found: null, note: "blocked on direct HTTP"}
+
+  - id: cf-realtor-home
+    category: cloudflare
+    url: "https://www.realtor.com/"
+    anchors:
+      - "real estate site"
+      - "agents recommend"
+    preflight: {status: 429, anchor_found: null, note: "rate-limited/anti-bot on direct HTTP"}
+
+  - id: cf-tripadvisor-home
+    category: cloudflare
+    url: "https://www.tripadvisor.com/"
+    anchors:
+      - "Find things to do for everything"
+    preflight: {status: 403, anchor_found: null, note: "blocked on direct HTTP"}
+
+  - id: cf-trustpilot-openai
+    category: cloudflare
+    url: "https://www.trustpilot.com/review/openai.com"
+    anchors:
+      - "Unprompted review"
+    preflight: {status: 403, anchor_found: null, note: "evergreen Trustpilot label verified via Firecrawl"}
+
+  - id: cf-apartments-home
+    category: cloudflare
+    url: "https://www.apartments.com/"
+    anchors:
+      - "Discover Your New Home with Apartments.com"
+    preflight: {status: 403, anchor_found: null, note: "blocked on direct HTTP"}
+
+  # --- ecommerce (7) ---
+  - id: shop-ikea-beds
+    category: ecommerce
+    url: "https://www.ikea.com/us/en/cat/beds-bm003/"
+    anchors:
+      - "hundreds of affordable bed frames to choose from"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: shop-etsy-jewelry
+    category: ecommerce
+    url: "https://www.etsy.com/c/jewelry"
+    anchors:
+      - "Rings, earrings and necklaces to instantly raise"
+    preflight: {status: 403, anchor_found: null, note: "blocked on direct HTTP"}
+
+  - id: shop-ebay-laptops
+    category: ecommerce
+    url: "https://www.ebay.com/b/Laptops-Netbooks/175672/bn_1648276"
+    anchors:
+      - "Shop by category"
+      - "Computers/Tablets & Networking"
+    preflight: {status: 403, anchor_found: null, note: "blocked on direct HTTP"}
+
+  - id: shop-target-home
+    category: ecommerce
+    url: "https://www.target.com/"
+    anchors:
+      - "Target Circle Card"
+      - "Registry & Wish List"
+    preflight: {status: 200, anchor_found: null, note: "JS storefront; rendered anchor verified via Jina"}
+
+  - id: shop-newegg-home
+    category: ecommerce
+    url: "https://www.newegg.com/"
+    anchors:
+      - "Unlock exclusive savings"
+    preflight: {status: 403, anchor_found: null, note: "Cloudflare challenge on direct HTTP"}
+
+  - id: shop-bestbuy-home
+    category: ecommerce
+    url: "https://www.bestbuy.com/"
+    anchors:
+      - "Limited quantities"
+      - "deals on the brands you love"
+    preflight: {status: 403, anchor_found: null, note: "anti-bot block on direct HTTP"}
+
+  - id: shop-walmart-home
+    category: ecommerce
+    url: "https://www.walmart.com/"
+    anchors:
+      - "Save Money. Live better"
+    preflight: {status: 200, anchor_found: null, note: "rendered anchor verified in pilot"}
+
+  # --- forum_catalog (7) ---
+  - id: forum-stackoverflow-array
+    category: forum_catalog
+    url: "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array"
+    anchors:
+      - "sorting the data"
+      - "makes the primary loop"
+    preflight: {status: 403, anchor_found: null, note: "Cloudflare challenge on direct HTTP; anchor from pilot Firecrawl raw"}
+
+  - id: catalog-github-requests
+    category: forum_catalog
+    url: "https://github.com/psf/requests"
+    anchors:
+      - "A simple, yet elegant, HTTP library"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: catalog-wikipedia-web-scraping
+    category: forum_catalog
+    url: "https://en.wikipedia.org/wiki/Web_scraping"
+    anchors:
+      - "is data scraping used for extracting data from websites"
+    preflight: {status: 200, anchor_found: true, note: "requires descriptive User-Agent"}
+
+  - id: catalog-hacker-news
+    category: forum_catalog
+    url: "https://news.ycombinator.com/"
+    anchors:
+      - "Hacker News"
+      - "points by"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: catalog-pypi-httpx
+    category: forum_catalog
+    url: "https://pypi.org/project/httpx/"
+    anchors:
+      - "fully featured HTTP client library for Python 3"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: catalog-arxiv-transformer
+    category: forum_catalog
+    url: "https://arxiv.org/abs/1706.03762"
+    anchors:
+      - "Attention Is All You Need"
+      - "Ashish Vaswani"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: catalog-lobsters
+    category: forum_catalog
+    url: "https://lobste.rs/"
+    anchors:
+      - "authored by"
+    preflight: {status: 200, anchor_found: true}

@@ -1,0 +1,240 @@
+{
+  "run_id": "v1-2026-12-25-clean",
+  "generated_at": "2026-12-25T11:44:23.612760+00:00",
+  "attempts_per_pair": "3 (ScraperAPI: 1 full round before free trial exhaustion)",
+  "attempt_order": "round_robin",
+  "url_count": 35,
+  "min_recall": 1.0,
+  "skipped": [
+    {
+      "provider": "oxylabs",
+      "reason": "429 QUOTA_EXCEEDED on free account"
+    },
+    {
+      "provider": "scraperapi",
+      "reason": "rounds 2-3 excluded: free trial credits exhausted after attempt 42"
+    }
+  ],
+  "providers": {
+    "exa": {
+      "attempts": 105,
+      "successes": 70,
+      "success_rate": 0.6667,
+      "blocked_attempts": 0,
+      "error_attempts": 17,
+      "mean_recall": 0.681,
+      "p50_ms_success": 1355.4,
+      "p95_ms_success": 6639.6,
+      "median_returned_tokens_success": 1577.0,
+      "median_token_overhead_success": 0.939,
+      "truncated_successes": 3,
+      "nominal_cost_per_1k_usd": 1.0,
+      "cost_per_1m_tokens_usd": null,
+      "billing_on_failed_attempts": null,
+      "effective_cost_per_1k_success_usd": 1.5,
+      "by_category": {
+        "docs": {
+          "attempts": 21,
+          "successes": 21,
+          "success_rate": 1.0
+        },
+        "spa": {
+          "attempts": 21,
+          "successes": 9,
+          "success_rate": 0.4286
+        },
+        "cloudflare": {
+          "attempts": 21,
+          "successes": 10,
+          "success_rate": 0.4762
+        },
+        "ecommerce": {
+          "attempts": 21,
+          "successes": 9,
+          "success_rate": 0.4286
+        },
+        "forum_catalog": {
+          "attempts": 21,
+          "successes": 21,
+          "success_rate": 1.0
+        }
+      }
+    },
+    "firecrawl": {
+      "attempts": 105,
+      "successes": 91,
+      "success_rate": 0.8667,
+      "blocked_attempts": 0,
+      "error_attempts": 4,
+      "mean_recall": 0.8667,
+      "p50_ms_success": 3139.5,
+      "p95_ms_success": 10509.8,
+      "median_returned_tokens_success": 4501,
+      "median_token_overhead_success": 2.125,
+      "truncated_successes": 0,
+      "nominal_cost_per_1k_usd": 1.27,
+      "cost_per_1m_tokens_usd": null,
+      "billing_on_failed_attempts": false,
+      "effective_cost_per_1k_success_usd": 1.27,
+      "by_category": {
+        "docs": {
+          "attempts": 21,
+          "successes": 21,
+          "success_rate": 1.0
+        },
+        "spa": {
+          "attempts": 21,
+          "successes": 15,
+          "success_rate": 0.7143
+        },
+        "cloudflare": {
+          "attempts": 21,
+          "successes": 17,
+          "success_rate": 0.8095
+        },
+        "ecommerce": {
+          "attempts": 21,
+          "successes": 17,
+          "success_rate": 0.8095
+        },
+        "forum_catalog": {
+          "attempts": 21,
+          "successes": 21,
+          "success_rate": 1.0
+        }
+      }
+    },
+    "jina": {
+      "attempts": 105,
+      "successes": 68,
+      "success_rate": 0.6476,
+      "blocked_attempts": 2,
+      "error_attempts": 7,
+      "mean_recall": 0.6762,
+      "p50_ms_success": 4094.5,
+      "p95_ms_success": 17766.6,
+      "median_returned_tokens_success": 5678.0,
+      "median_token_overhead_success": 1.846,
+      "truncated_successes": 0,
+      "nominal_cost_per_1k_usd": null,
+      "cost_per_1m_tokens_usd": 0.05,
+      "billing_on_failed_attempts": null,
+      "effective_cost_per_1k_success_usd": 0.438,
+      "by_category": {
+        "docs": {
+          "attempts": 21,
+          "successes": 18,
+          "success_rate": 0.8571
+        },
+        "spa": {
+          "attempts": 21,
+          "successes": 20,
+          "success_rate": 0.9524
+        },
+        "cloudflare": {
+          "attempts": 21,
+          "successes": 5,
+          "success_rate": 0.2381
+        },
+        "ecommerce": {
+          "attempts": 21,
+          "successes": 13,
+          "success_rate": 0.619
+        },
+        "forum_catalog": {
+          "attempts": 21,
+          "successes": 12,
+          "success_rate": 0.5714
+        }
+      }
+    },
+    "scraperapi": {
+      "attempts": 35,
+      "successes": 26,
+      "success_rate": 0.7429,
+      "blocked_attempts": 0,
+      "error_attempts": 6,
+      "mean_recall": 0.7571,
+      "p50_ms_success": 14876.1,
+      "p95_ms_success": 38936.8,
+      "median_returned_tokens_success": 5997.5,
+      "median_token_overhead_success": 3.408,
+      "truncated_successes": 0,
+      "nominal_cost_per_1k_usd": 4.9,
+      "cost_per_1m_tokens_usd": null,
+      "billing_on_failed_attempts": false,
+      "effective_cost_per_1k_success_usd": 4.9,
+      "by_category": {
+        "docs": {
+          "attempts": 7,
+          "successes": 7,
+          "success_rate": 1.0
+        },
+        "spa": {
+          "attempts": 7,
+          "successes": 6,
+          "success_rate": 0.8571
+        },
+        "cloudflare": {
+          "attempts": 7,
+          "successes": 3,
+          "success_rate": 0.4286
+        },
+        "ecommerce": {
+          "attempts": 7,
+          "successes": 4,
+          "success_rate": 0.5714
+        },
+        "forum_catalog": {
+          "attempts": 7,
+          "successes": 6,
+          "success_rate": 0.8571
+        }
+      }
+    },
+    "tavily": {
+      "attempts": 105,
+      "successes": 56,
+      "success_rate": 0.5333,
+      "blocked_attempts": 0,
+      "error_attempts": 18,
+      "mean_recall": 0.5476,
+      "p50_ms_success": 708.0,
+      "p95_ms_success": 1925.8,
+      "median_returned_tokens_success": 1515.0,
+      "median_token_overhead_success": 1.204,
+      "truncated_successes": 0,
+      "nominal_cost_per_1k_usd": 1.6,
+      "cost_per_1m_tokens_usd": null,
+      "billing_on_failed_attempts": null,
+      "effective_cost_per_1k_success_usd": 3.0,
+      "by_category": {
+        "docs": {
+          "attempts": 21,
+          "successes": 18,
+          "success_rate": 0.8571
+        },
+        "spa": {
+          "attempts": 21,
+          "successes": 6,
+          "success_rate": 0.2857
+        },
+        "cloudflare": {
+          "attempts": 21,
+          "successes": 6,
+          "success_rate": 0.2857
+        },
+        "ecommerce": {
+          "attempts": 21,
+          "successes": 9,
+          "success_rate": 0.4286
+        },
+        "forum_catalog": {
+          "attempts": 21,
+          "successes": 17,
+          "success_rate": 0.8095
+        }
+      }
+    }
+  }
+}

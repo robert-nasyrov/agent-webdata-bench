@@ -1,0 +1,190 @@
+# Реестр web-data провайдеров для H1-пилота.
+# ПРАВИЛО: факты о партнёрке и выплатах попадают сюда только с URL страницы
+# вендора, датой проверки и ссылкой на снимок. Всё остальное — to_verify.
+checked_on: "2026-12-25"
+
+providers:
+  - id: firecrawl
+    name: "Firecrawl"
+    family: "ai-native"
+    endpoint_class: "url-scrape"
+    output: "markdown"
+    docs_url: "https://docs.firecrawl.dev/"
+    pricing_url: "https://www.firecrawl.dev/pricing"
+    env_keys: ["FIRECRAWL_API_KEY"]
+    adapter: "firecrawl"
+    adapter_status: "verified"
+    pilot: true
+    nominal_cost_per_1k_usd: 1.27
+    pricing_checked_at: "2026-12-25"
+    pricing_plan_basis: "Hobby ($19/mo for 15,000 credits, 1 credit = 1 scrape)"
+    pricing_note: "Standard $99/100k = $0.99/1k; free tier 1,000 credits/mo; 401/403/429/empty not billed"
+    billing_on_failed_attempts: false
+    affiliate:
+      status: "to_verify"
+
+  - id: jina
+    name: "Jina Reader"
+    family: "ai-native"
+    endpoint_class: "url-scrape"
+    output: "markdown"
+    docs_url: "https://jina.ai/reader/"
+    pricing_url: "https://jina.ai/reader/#pricing"
+    env_keys: ["JINA_API_KEY"]
+    key_optional: true
+    adapter: "jina"
+    adapter_status: "verified"
+    pilot: true
+    nominal_cost_per_1k_usd: null
+    pricing_model: "per_token"
+    cost_per_1m_tokens_usd: 0.05
+    pricing_checked_at: "2026-12-25"
+    pricing_plan_basis: "$50 per 1B tokens; free key includes 10M tokens"
+    pricing_note: "Cost per 1k pages depends on returned_tokens: (median_returned_tokens_success / 1e6) * 0.05 * 1000"
+    affiliate:
+      status: "to_verify"
+
+  - id: tavily
+    name: "Tavily Extract"
+    family: "ai-native"
+    endpoint_class: "url-scrape"
+    output: "markdown"
+    docs_url: "https://docs.tavily.com/documentation/api-reference/endpoint/extract"
+    pricing_url: "https://tavily.com/pricing"
+    env_keys: ["TAVILY_API_KEY"]
+    adapter: "tavily"
+    adapter_status: "verified"
+    pilot: true
+    nominal_cost_per_1k_usd: 1.60
+    pricing_checked_at: "2026-12-25"
+    pricing_plan_basis: "PAYG $0.008/credit, extract_depth=basic bills 1 credit per 5 URLs"
+    pricing_note: "Free Researcher tier 1,000 credits/mo; Bootstrap $100/15k = ~$1.33/1k"
+    affiliate:
+      status: "to_verify"
+
+  - id: exa
+    name: "Exa Contents"
+    family: "ai-native"
+    endpoint_class: "url-scrape"
+    output: "markdown"
+    docs_url: "https://docs.exa.ai/reference/contents-retrieval"
+    pricing_url: "https://exa.ai/pricing"
+    env_keys: ["EXA_API_KEY"]
+    adapter: "exa"
+    adapter_status: "verified"
+    pilot: true
+    nominal_cost_per_1k_usd: 1.00
+    pricing_checked_at: "2026-12-25"
+    pricing_plan_basis: "/contents text endpoint ($1 per 1,000 pages, livecrawl billed at same rate)"
+    pricing_note: "Free Starter tier $10/mo credits"
+    affiliate:
+      status: "to_verify"
+
+  - id: decodo
+    name: "Decodo Web Scraping API"
+    family: "proxy-legacy"
+    endpoint_class: "url-scrape"
+    output: "markdown"
+    docs_url: "https://decodo.com/scraping-api"
+    pricing_url: null
+    env_keys: []
+    adapter: null
+    adapter_status: "not_implemented"
+    pilot: false
+    affiliate:
+      status: "to_verify"
+
+  - id: oxylabs
+    name: "Oxylabs Web API"
+    family: "proxy-legacy"
+    endpoint_class: "url-scrape"
+    output: "markdown"
+    docs_url: "https://developers.oxylabs.io/products/web-api/scrape"
+    pricing_url: "https://oxylabs.io/products/scraper-api/web"
+    env_keys: ["OXYLABS_WEB_API_KEY"]
+    adapter: "oxylabs"
+    adapter_status: "verified_quota_exceeded"
+    mode: "POST https://webapi.oxylabs.io/v1/scrape; output=[markdown]; run_js=true"
+    pilot: true
+    nominal_cost_per_1k_usd: 1.35
+    pricing_checked_at: "2026-12-25"
+    pricing_plan_basis: "Starter/Basic JS-rendered Web API (~$1.30-$1.35 per 1,000 results)"
+    pricing_note: "Verify exact per-domain multiplier on live account billing; Flexible $500 tier drops to $1.15/1k"
+    affiliate:
+      status: "verified"
+      commission: "50% per referred customer, capped at $2,000 per client"
+      term: "not stated; recurring sales terms referred to account manager"
+      cookie_window: "30 days"
+      minimum_payout: "$25"
+      payout_methods: "Wire transfer or PayPal, by the 20th, every 30 days"
+      terms_source: "https://oxylabs.io/affiliates"
+      terms_checked_at: "2026-10-27"
+      read_via: "https://affiliateprogramterms.com/program/oxylabs/"
+      read_on: "2026-12-25"
+
+  - id: scraperapi
+    name: "ScraperAPI"
+    family: "proxy-legacy"
+    endpoint_class: "url-scrape"
+    output: "markdown"
+    docs_url: "https://www.scraperapi.com/documentation/"
+    pricing_url: "https://www.scraperapi.com/pricing/"
+    env_keys: ["SCRAPERAPI_API_KEY"]
+    adapter: "scraperapi"
+    adapter_status: "verified"
+    mode: "GET api.scraperapi.com; render=true; output_format=markdown"
+    pilot: true
+    nominal_cost_per_1k_usd: 4.90
+    pricing_checked_at: "2026-12-25"
+    pricing_plan_basis: "Hobby ($49/mo for 100,000 credits) with render=true (10 credits/req = 10,000 credits/1k)"
+    pricing_note: "Startup ($149/1M) = $1.49/1k; protected domains (Cloudflare/Amazon) multiply credits; failed requests not billed"
+    billing_on_failed_attempts: false
+    affiliate:
+      status: "verified"
+      commission: "50% recurring, capped at $3,000 per customer"
+      term: "Recurring — for life"
+      cookie_window: "60 days"
+      minimum_payout: "$50 by PayPal, $250 by ACH or wire"
+      payout_methods: "PayPal, Payoneer; ACH or wire for larger amounts"
+      terms_source: "https://www.scraperapi.com/affiliates/"
+      terms_checked_at: "2026-10-27"
+      read_via: "https://affiliateprogramterms.com/program/scraperapi/"
+      read_on: "2026-12-25"
+
+  - id: brightdata
+    name: "Bright Data"
+    family: "proxy-legacy"
+    endpoint_class: "url-scrape"
+    output: "markdown"
+    docs_url: "https://docs.brightdata.com/scraping-automation/"
+    pricing_url: null
+    env_keys: []
+    adapter: null
+    adapter_status: "not_implemented"
+    pilot: false
+    affiliate:
+      status: "partially_verified"
+      commission: "$100 credit once a referral spends $100, plus 50% revenue share up to $2,500 per customer"
+      term: "Recurring — for life"
+      cookie_window: "not stated"
+      minimum_payout: "not stated"
+      payout_methods: null
+      payout_note: "Payout method not stated in the source; ask support before assuming."
+      terms_source: "https://brightdata.com/referral"
+      terms_checked_at: "2026-10-27"
+      read_via: "https://affiliateprogramterms.com/program/bright-data/"
+      read_on: "2026-12-25"
+
+  - id: crawl4ai
+    name: "Crawl4AI (self-host baseline)"
+    family: "baseline"
+    endpoint_class: "self-host"
+    output: "markdown"
+    docs_url: "https://github.com/unclecode/crawl4ai"
+    pricing_url: null
+    env_keys: []
+    adapter: null
+    adapter_status: "not_implemented"
+    pilot: false
+    affiliate:
+      status: "none"

@@ -1,0 +1,120 @@
+# Набор URL для пилота H1 (15 URL, 5 категорий по 3).
+# preflight — что показал прямой HTTP-запрос с этой машины 2026-12-25 через requests (без рендера):
+# 403/блок = это и есть цель проверки на антибот; якоря для таких страниц не сверены.
+checked_on: "2026-12-25"
+note: >-
+  anchors — заранее зафиксированные фразы из основного контента. Их нельзя менять
+  после официального прогона. v3 (2026-12-25, после ревью): категория spa
+  заменена на настоящие CSR-страницы (excalidraw, diagrams.net, Telegram Web);
+  короткие якоря (Zillow, Etsy, IKEA, G2, Walmart) заменены на фразы из тела;
+  все якоря теперь не находятся в служебной шапке Jina.
+
+urls:
+  - id: docs-python-asyncio
+    category: docs
+    url: "https://docs.python.org/3/library/asyncio.html"
+    anchors:
+      - "asyncio is a library to write concurrent code"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: docs-mdn-fetch
+    category: docs
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API"
+    anchors:
+      - "The Fetch API uses Request and Response objects"
+      - "For making a request and fetching a resource"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: docs-postgres-select
+    category: docs
+    url: "https://www.postgresql.org/docs/current/sql-select.html"
+    anchors:
+      - "SELECT retrieves rows from zero or more tables"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: csr-excalidraw
+    category: spa
+    url: "https://excalidraw.com/"
+    anchors:
+      - "Your drawings are saved in your browser's storage"
+      - "Pick a tool & Start drawing"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, note: "CSR; anchors absent in plain requests HTML, present in Jina-rendered body"}
+
+  - id: csr-diagramsnet
+    category: spa
+    url: "https://app.diagrams.net/"
+    anchors:
+      - "Add draw.io to your AI assistant"
+      - "Untitled Diagram"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, note: "CSR; anchors absent in plain requests HTML, present in Jina-rendered body"}
+
+  - id: csr-telegram-web
+    category: spa
+    url: "https://web.telegram.org/a/"
+    anchors:
+      - "Log in to Telegram by QR Code"
+      - "Point your phone at this screen to confirm login"
+    preflight: {status: 200, anchor_found: false, rendered_anchor_found: true, note: "CSR; anchors absent in plain requests HTML, present in Jina-rendered body"}
+
+  - id: cf-g2-home
+    category: cloudflare
+    url: "https://www.g2.com/"
+    anchors:
+      - "Find the right software and services based on"
+    preflight: {status: 403, anchor_found: null, note: "blocked from direct requests; anchor not verified"}
+
+  - id: cf-indeed-home
+    category: cloudflare
+    url: "https://www.indeed.com/"
+    anchors:
+      - "Job Search"
+    preflight: {status: 403, anchor_found: null, note: "Security Check page from direct requests; anchor not verified"}
+
+  - id: cf-zillow-home
+    category: cloudflare
+    url: "https://www.zillow.com/"
+    anchors:
+      - "Find homes you can afford with BuyAbility"
+    preflight: {status: 403, anchor_found: null, note: "blocked from direct requests; anchor not verified"}
+
+  - id: shop-ikea-sofas
+    category: ecommerce
+    url: "https://www.ikea.com/us/en/cat/sofas-fu003/"
+    anchors:
+      - "many cozy and affordable sofas to choose from"
+    preflight: {status: 200, anchor_found: null, note: "Jina no-cache probe 200, 71314 chars, anchor present"}
+
+  - id: shop-etsy-jewelry
+    category: ecommerce
+    url: "https://www.etsy.com/c/jewelry"
+    anchors:
+      - "Rings, earrings and necklaces to instantly raise"
+    preflight: {status: 403, anchor_found: null, note: "blocked from direct requests; anchor not verified"}
+
+  - id: shop-ikea-beds
+    category: ecommerce
+    url: "https://www.ikea.com/us/en/cat/beds-bm003/"
+    anchors:
+      - "hundreds of affordable bed frames to choose from"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: forum-stackoverflow-array
+    category: forum_catalog
+    url: "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array"
+    anchors:
+      - "sorted array"
+    preflight: {status: 403, anchor_found: null, note: "Cloudflare challenge from direct requests; anchor not verified"}
+
+  - id: catalog-github-requests
+    category: forum_catalog
+    url: "https://github.com/psf/requests"
+    anchors:
+      - "A simple, yet elegant, HTTP library"
+    preflight: {status: 200, anchor_found: true}
+
+  - id: catalog-wikipedia-web-scraping
+    category: forum_catalog
+    url: "https://en.wikipedia.org/wiki/Web_scraping"
+    anchors:
+      - "is data scraping used for extracting data from websites"
+    preflight: {status: 200, anchor_found: true}

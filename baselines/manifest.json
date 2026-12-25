@@ -1,0 +1,372 @@
+{
+  "generated_at": "2026-12-25T10:49:54.239476+00:00",
+  "urls_file": "registry/urls_v1.yaml",
+  "tokenizer": "o200k_base",
+  "urls": {
+    "docs-python-asyncio": {
+      "category": "docs",
+      "url": "https://docs.python.org/3/library/asyncio.html",
+      "status": "ok",
+      "source": "direct_http:[role=main]",
+      "file": "docs-python-asyncio.txt",
+      "tokens": 650,
+      "chars": 2562,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "docs-mdn-fetch": {
+      "category": "docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+      "status": "ok",
+      "source": "direct_http:main",
+      "file": "docs-mdn-fetch.txt",
+      "tokens": 607,
+      "chars": 2744,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "docs-postgres-select": {
+      "category": "docs",
+      "url": "https://www.postgresql.org/docs/current/sql-select.html",
+      "status": "ok",
+      "source": "direct_http:body",
+      "file": "docs-postgres-select.txt",
+      "tokens": 15111,
+      "chars": 62163,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "docs-fastapi": {
+      "category": "docs",
+      "url": "https://fastapi.tiangolo.com/",
+      "status": "ok",
+      "source": "direct_http:main",
+      "file": "docs-fastapi.txt",
+      "tokens": 3764,
+      "chars": 14131,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "docs-rust-install": {
+      "category": "docs",
+      "url": "https://doc.rust-lang.org/book/ch01-01-installation.html",
+      "status": "ok",
+      "source": "direct_http:main",
+      "file": "docs-rust-install.txt",
+      "tokens": 1258,
+      "chars": 5481,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "docs-git-rebase": {
+      "category": "docs",
+      "url": "https://git-scm.com/docs/git-rebase",
+      "status": "ok",
+      "source": "direct_http:body",
+      "file": "docs-git-rebase.txt",
+      "tokens": 15196,
+      "chars": 56694,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "docs-docker-overview": {
+      "category": "docs",
+      "url": "https://docs.docker.com/get-started/docker-overview/",
+      "status": "ok",
+      "source": "direct_http:main",
+      "file": "docs-docker-overview.txt",
+      "tokens": 2556,
+      "chars": 10840,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "csr-excalidraw": {
+      "category": "spa",
+      "url": "https://excalidraw.com/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "CSR page: requires JS render; not fetched via direct HTTP"
+    },
+    "csr-diagramsnet": {
+      "category": "spa",
+      "url": "https://app.diagrams.net/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "CSR page: requires JS render; not fetched via direct HTTP"
+    },
+    "csr-telegram-web": {
+      "category": "spa",
+      "url": "https://web.telegram.org/a/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "CSR page: requires JS render; not fetched via direct HTTP"
+    },
+    "csr-swagger-petstore": {
+      "category": "spa",
+      "url": "https://petstore.swagger.io/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "CSR page: requires JS render; not fetched via direct HTTP"
+    },
+    "csr-mermaid-live": {
+      "category": "spa",
+      "url": "https://mermaid.live/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "CSR page: requires JS render; not fetched via direct HTTP"
+    },
+    "csr-jsoncrack": {
+      "category": "spa",
+      "url": "https://jsoncrack.com/editor",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "CSR page: requires JS render; not fetched via direct HTTP"
+    },
+    "csr-discord-login": {
+      "category": "spa",
+      "url": "https://discord.com/login",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "CSR page: requires JS render; not fetched via direct HTTP"
+    },
+    "cf-g2-home": {
+      "category": "cloudflare",
+      "url": "https://www.g2.com/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "Anti-bot/Cloudflare category; skipped for direct HTTP baseline"
+    },
+    "cf-indeed-home": {
+      "category": "cloudflare",
+      "url": "https://www.indeed.com/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "Anti-bot/Cloudflare category; skipped for direct HTTP baseline"
+    },
+    "cf-glassdoor-home": {
+      "category": "cloudflare",
+      "url": "https://www.glassdoor.com/index.htm",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "Anti-bot/Cloudflare category; skipped for direct HTTP baseline"
+    },
+    "cf-realtor-home": {
+      "category": "cloudflare",
+      "url": "https://www.realtor.com/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "Anti-bot/Cloudflare category; skipped for direct HTTP baseline"
+    },
+    "cf-tripadvisor-home": {
+      "category": "cloudflare",
+      "url": "https://www.tripadvisor.com/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "Anti-bot/Cloudflare category; skipped for direct HTTP baseline"
+    },
+    "cf-trustpilot-openai": {
+      "category": "cloudflare",
+      "url": "https://www.trustpilot.com/review/openai.com",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "Anti-bot/Cloudflare category; skipped for direct HTTP baseline"
+    },
+    "cf-apartments-home": {
+      "category": "cloudflare",
+      "url": "https://www.apartments.com/",
+      "status": "skipped",
+      "source": null,
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "Anti-bot/Cloudflare category; skipped for direct HTTP baseline"
+    },
+    "shop-ikea-beds": {
+      "category": "ecommerce",
+      "url": "https://www.ikea.com/us/en/cat/beds-bm003/",
+      "status": "ok",
+      "source": "direct_http:main",
+      "file": "shop-ikea-beds.txt",
+      "tokens": 3227,
+      "chars": 11171,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "shop-etsy-jewelry": {
+      "category": "ecommerce",
+      "url": "https://www.etsy.com/c/jewelry",
+      "status": "http_error",
+      "source": "direct_http",
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "HTTP 403"
+    },
+    "shop-ebay-laptops": {
+      "category": "ecommerce",
+      "url": "https://www.ebay.com/b/Laptops-Netbooks/175672/bn_1648276",
+      "status": "http_error",
+      "source": "direct_http",
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "HTTP 403"
+    },
+    "shop-target-home": {
+      "category": "ecommerce",
+      "url": "https://www.target.com/",
+      "status": "rejected_low_recall",
+      "source": "direct_http",
+      "tokens": 492,
+      "chars": 2020,
+      "anchor_recall": 0.0,
+      "note": "container=main; anchors not fully matched"
+    },
+    "shop-newegg-home": {
+      "category": "ecommerce",
+      "url": "https://www.newegg.com/",
+      "status": "http_error",
+      "source": "direct_http",
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "HTTP 403"
+    },
+    "shop-bestbuy-home": {
+      "category": "ecommerce",
+      "url": "https://www.bestbuy.com/",
+      "status": "http_error",
+      "source": "direct_http",
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "HTTP 403"
+    },
+    "shop-walmart-home": {
+      "category": "ecommerce",
+      "url": "https://www.walmart.com/",
+      "status": "ok",
+      "source": "direct_http:main",
+      "file": "shop-walmart-home.txt",
+      "tokens": 263,
+      "chars": 885,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "forum-stackoverflow-array": {
+      "category": "forum_catalog",
+      "url": "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+      "status": "http_error",
+      "source": "direct_http",
+      "tokens": null,
+      "chars": null,
+      "anchor_recall": null,
+      "note": "HTTP 403"
+    },
+    "catalog-github-requests": {
+      "category": "forum_catalog",
+      "url": "https://github.com/psf/requests",
+      "status": "ok",
+      "source": "direct_http:article.markdown-body",
+      "file": "catalog-github-requests.txt",
+      "tokens": 456,
+      "chars": 1853,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "catalog-wikipedia-web-scraping": {
+      "category": "forum_catalog",
+      "url": "https://en.wikipedia.org/wiki/Web_scraping",
+      "status": "ok",
+      "source": "direct_http:#mw-content-text",
+      "file": "catalog-wikipedia-web-scraping.txt",
+      "tokens": 6849,
+      "chars": 28271,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping; article mentions block phrase ['captcha challenge'] (recall=1.0, tokens=6849 >= 800)"
+    },
+    "catalog-hacker-news": {
+      "category": "forum_catalog",
+      "url": "https://news.ycombinator.com/",
+      "status": "ok",
+      "source": "direct_http:body",
+      "file": "catalog-hacker-news.txt",
+      "tokens": 1242,
+      "chars": 3837,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "catalog-pypi-httpx": {
+      "category": "forum_catalog",
+      "url": "https://pypi.org/project/httpx/",
+      "status": "ok",
+      "source": "direct_http:main",
+      "file": "catalog-pypi-httpx.txt",
+      "tokens": 3778,
+      "chars": 11340,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "catalog-arxiv-transformer": {
+      "category": "forum_catalog",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "status": "ok",
+      "source": "direct_http:main",
+      "file": "catalog-arxiv-transformer.txt",
+      "tokens": 1250,
+      "chars": 4515,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    },
+    "catalog-lobsters": {
+      "category": "forum_catalog",
+      "url": "https://lobste.rs/",
+      "status": "ok",
+      "source": "direct_http:main",
+      "file": "catalog-lobsters.txt",
+      "tokens": 1398,
+      "chars": 3781,
+      "anchor_recall": 1.0,
+      "note": "cleaned via BeautifulSoup noise stripping"
+    }
+  }
+}

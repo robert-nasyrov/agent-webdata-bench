@@ -129,6 +129,7 @@ providers:
     output: "markdown"
     docs_url: "https://www.scraperapi.com/documentation/"
     pricing_url: "https://www.scraperapi.com/pricing/"
+    affiliate_url: "https://www.scraperapi.com/pricing?fp_ref=robert-42f3a5"
     env_keys: ["SCRAPERAPI_API_KEY"]
     adapter: "scraperapi"
     adapter_status: "verified"

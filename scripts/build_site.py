@@ -269,7 +269,7 @@ def render_html(
     for pid, st in sorted_provs:
         pm = providers_meta.get(pid, {})
         name = html.escape(pm.get("name", pid))
-        link = html.escape(pm.get("pricing_url") or pm.get("docs_url") or "#")
+        link = html.escape(pm.get("affiliate_url") or pm.get("pricing_url") or pm.get("docs_url") or "#")
         sr = st.get("success_rate")
         bill_fail = st.get("billing_on_failed_attempts")
         bill_label = "No" if bill_fail is False else ("Yes" if bill_fail is True else "Unverified")

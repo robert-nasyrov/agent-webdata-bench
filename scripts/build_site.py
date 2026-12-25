@@ -221,7 +221,7 @@ def render_llms_txt(
         "- Success rule: HTTP 2xx, no block-page markers without recall, and 100% of pre-registered evergreen body anchors present.",
         "- Latency & token medians are calculated strictly on successful attempts so fast 403/empty failures never inflate speed.",
         "- Cache bypass: Firecrawl `maxAge: 0`, Jina `X-No-Cache: true`, Exa `maxAgeHours: 0` with round-robin URL order.",
-        "- Billing on failures: Firecrawl and ScraperAPI do not bill failed requests (`billing_on_failed_attempts: false`).",
+        "- Billing on failures: ScraperAPI does not bill failed requests; Firecrawl support confirmed (2026-12-25) that empty results and 401/403/429 are not billed while 404/500 and HTTP 200 soft-failures consume 1 credit (101 billed credits for 91 clean hits in v1 ≈ $1.410/1k effective; v2 runner will bill per HTTP status).",
         "- Partial / pending providers: ScraperAPI reflects round 1 (35/35 URLs) before free-trial credits exhausted in round 2. Oxylabs Web API (free account returned 429 QUOTA_EXCEEDED), Decodo and Bright Data are queued for v2.",
         "",
     ])
@@ -543,6 +543,7 @@ def render_html(
         <li><strong>Latency &amp; token medians:</strong> computed strictly across <code>success == true</code> attempts so fast 403/empty failures never skew speed.</li>
         <li><strong>Cache control:</strong> Firecrawl sends <code>maxAge: 0</code>, Jina sends <code>X-No-Cache: true</code>, Exa sends <code>maxAgeHours: 0</code> with round-robin URL iteration; Tavily Extract exposes no documented cache bypass parameter.</li>
         <li><strong>Token overhead:</strong> <code>returned_tokens / baseline_tokens</code> using <code>tiktoken o200k_base</code> against {baseline_count} cleaned direct-HTTP baselines; responses below <code>0.50×</code> are flagged as truncated.</li>
+        <li><strong>Billing nuance (vendor-confirmed 2026-12-25):</strong> Firecrawl confirmed Hobby monthly <code>$1.27/1k</code> (<code>$1.07/1k</code> annual) and <code>maxAge: 0</code> live fetch; empty results and <code>401/403/429</code> are not billed, while <code>404/500</code> and HTTP <code>200</code> soft-failures consume 1 credit (in v1: 101 billed calls for 91 clean hits ≈ <code>$1.410/1k</code>; v2 will calculate exact per-status billing).</li>
         <li><strong>Pending / partial providers:</strong> ScraperAPI reflects 1 full round (35 unique domains) completed before its free-trial credits exhausted on attempt 43 (rounds 2–3 excluded from aggregates so exhausted-quota 403s do not distort success rate). Oxylabs Web API (free account returned <code>429 QUOTA_EXCEEDED</code>), Decodo, and Bright Data are queued for v2 once trial credits are active.</li>
         <li><strong>Transparency:</strong> outbound provider links may carry affiliate parameters (<code>rel="sponsored"</code>) once approved; affiliate status never affects test parameters or rankings.</li>
       </ul>

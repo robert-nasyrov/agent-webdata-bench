@@ -18,10 +18,15 @@ providers:
     nominal_cost_per_1k_usd: 1.27
     pricing_checked_at: "2026-12-25"
     pricing_plan_basis: "Hobby ($19/mo for 15,000 credits, 1 credit = 1 scrape)"
-    pricing_note: "Standard $99/100k = $0.99/1k; free tier 1,000 credits/mo; 401/403/429/empty not billed"
+    pricing_note: "Standard $99/100k = $0.99/1k; Hobby annual ~$1.07/1k; free tier 1,000 credits/mo. Confirmed by Firecrawl support (2026-12-25): empty results and 401/403/429 are not billed, while 404/500 and HTTP 200 soft-failures consume 1 credit (~$1.410/1k effective in v1 across 101 billed calls for 91 clean hits)."
     billing_on_failed_attempts: false
     affiliate:
-      status: "to_verify"
+      status: "verified"
+      commission: "25% per sale for the first 12 months, then 15% lifetime"
+      payout_methods: "Bank account, PayPal, or stablecoin via Dub Partners (by country)"
+      terms_source: "https://partners.dub.co/firecrawl"
+      terms_checked_at: "2026-12-25"
+      confirmed_by: "Firecrawl support (Ruby Voss) email 2026-12-25"
 
   - id: jina
     name: "Jina Reader"

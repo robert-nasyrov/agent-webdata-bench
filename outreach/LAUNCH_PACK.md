@@ -27,7 +27,9 @@ Core numbers snapshot:
 
 **Body:**
 
-I got tired of comparison posts that test HTTP 200 instead of real extracted content (or silently compare cached responses against live crawls), so I built a small reproducible benchmark focused on URL-to-Markdown extraction for AI agents.
+OpenRouter's 2026 State of AI report just confirmed agents drive 79% of LLM tokens and call tools in 80% of requests — with 91% of input tokens now cached, the fresh uncached tool payloads (fetched web pages) cost ~8× more per token and get re-read across 100+ turn loops. Yet most scraper comparisons still test HTTP 200 or mix cached responses with live crawls.
+
+So I built a small reproducible benchmark focused on URL-to-Markdown extraction for AI agents.
 
 **Setup:**
 - 35 unique domains (eTLD+1), 5 categories × 7 URLs: static docs, true CSR SPA shells (plain HTTP 200 with ≤72 chars text), anti-bot/Cloudflare (403/429 on direct HTTP), e-commerce storefronts, and forums/catalogs.
@@ -70,7 +72,7 @@ Open to critique — especially on adding Oxylabs, Decodo, Bright Data, and a se
 
 **Body:**
 
-When wiring web extraction into an agent loop, "HTTP 200" doesn't tell you whether you're feeding your LLM 3× extra navigation tokens, a Cloudflare page, or a truncated doc.
+OpenRouter's State of AI 2026 report (3.13 quadrillion tokens) highlighted a brutal detail for agent builders: agents now account for 79% of tokens, 99% of their tokens are input, and 91% are already served from prompt cache. That means fresh uncached tool-call outputs — scraped web pages — sit in the expensive 9% (~8× the cost of cached tokens) and get re-read over an average 112-turn session. Feeding a 3.4× bloated scrape or a Cloudflare challenge page burns real budget even after token prices dropped 84%.
 
 I ran a reproducible live benchmark across **35 unique domains** (docs, real CSR SPAs, Cloudflare/anti-bot, e-commerce, forums/catalogs) measuring success rate, **success-only** `p50`/`p95` latency, `token_overhead` against 15 cleaned HTML baselines (`o200k_base`), truncation rate, and effective cost per 1,000 successful pages.
 
@@ -83,7 +85,7 @@ Short version of the trade-offs (2026-12-25, free-tier live calls):
 
 Full table, category heatmap, raw `attempts.csv`, and `llms.txt`: https://robert-nasyrov.github.io/agent-webdata-bench/
 
-If you're routing agent fetches dynamically (fast cheap API first, escalate to a heavier renderer on failure), these numbers make the waterfall threshold pretty clear. Happy to share the scripts if anyone wants to re-run it on their own domain list.
+Just like OpenRouter moved from naive sticker-price routing to composite Routing Cost (effective cost + latency + reliability), web-data APIs benefit from waterfall routing: hit a fast/cheap extractor first, escalate to a heavier anti-bot renderer only on failure. Happy to share the scripts if anyone wants to re-run this on their own domain list.
 
 ## 3. Ready-to-Send Emails (7 Vendors)
 

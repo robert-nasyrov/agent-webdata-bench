@@ -41,6 +41,17 @@ class PublishedSite(unittest.TestCase):
                 self.assertEqual([t['href'] for t in doc.select('link[rel="canonical"]')], [BASE + path])
                 self.assertEqual([t['data-report'] for t in doc.select('script[src$="measure.js"]')],
                                  [path.rstrip('/') or 'home'])
+                prefix = '../' if path else ''
+                analytics = doc.select('script[data-metrica],script[src$="measure.js"]')
+                self.assertEqual([s['src'] for s in analytics], [prefix + 'metrica.js', prefix + 'measure.js'])
+                self.assertTrue(all(s.has_attr('defer') for s in analytics))
+                self.assertEqual(analytics[0]['data-metrica'], '115854295')
+                self.assertEqual(analytics[0]['data-report'], path.rstrip('/') or 'home')
+                self.assertFalse(doc.select('[src*="mc.yandex."]'))
+                self.assertEqual(doc.select_one('link[href$="consent.css"]')['href'], prefix+'consent.css')
+                for ident in ('awb-choice', 'awb-allow', 'awb-decline', 'awb-privacy'):
+                    self.assertEqual(len(doc.select('#'+ident)),1)
+                self.assertTrue(doc.select_one('#awb-choice').has_attr('hidden'))
                 self.assertIn(BASE+path, (self.site / 'llms.txt').read_text('utf-8'))
                 for link in doc.select('a[data-provider="firecrawl"], a[data-provider="scraperapi"]'):
                     self.assertIn("sponsored", link.get('rel',[]))

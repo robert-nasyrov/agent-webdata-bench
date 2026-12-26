@@ -21,15 +21,18 @@
   let via = 'direct';
   try {
     via = source();
-    if (via === 'internal') via = sessionStorage.getItem('awb:source') || via;
-    else sessionStorage.setItem('awb:source', via);
+    if (via === 'internal' && localStorage.getItem('awb:metrics-choice-v1') === 'allow') {
+      via = sessionStorage.getItem('awb:source') || via;
+    }
     if (!/^(github|reddit|devto|newsletter|hn|linkedin|bluesky|x|vendor|n8n|direct|internal|google|bing|yahoo|duckduckgo|yandex|perplexity|chatgpt|claude|other)$/.test(via)) via = 'other';
   } catch { /* Storage may be blocked. */ }
   const report = (event, detail = {}) => {
     const data = {event, page, via, ...detail};
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(data);
-    if (typeof window.awbSend === 'function') window.awbSend(data);
+    try {
+      if (typeof window.awbSend === 'function') window.awbSend(data);
+    } catch { /* A failed analytics request must not interrupt a subscription. */ }
   };
   report('benchmark_view');
   function outbound(event) {

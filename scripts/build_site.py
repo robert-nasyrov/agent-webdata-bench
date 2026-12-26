@@ -26,6 +26,7 @@ else:
     from measurement_guides import build_measurement_guides
 
 ROOT = Path(__file__).resolve().parents[1]
+METRICA_TAG = 115854295
 
 
 def estimate(pid, stats, summary):
@@ -752,12 +753,21 @@ def main(argv: list[str] | None = None) -> int:
             for heading, group in (("Extraction studies", studies), ("Page types", workloads), ("Matched comparisons", comparisons)):
                 if group:
                     out.write(f"\n## {heading}\n\n" + "".join(f"- [{label}]({base}{path})\n" for path, label in group))
+    consent = (ROOT / "scripts/consent.html").read_text(encoding="utf-8")
     for path in [""] + [slug for slug, _ in pages]:
         file = out_dir / path / "index.html"
         prefix = "../" if path else ""
-        snippet = f'<script defer src="{prefix}measure.js" data-report="{html.escape(path.rstrip("/") or "home")}"></script>'
-        file.write_text(file.read_text(encoding="utf-8").replace("</head>", snippet + "\n</head>"), encoding="utf-8")
-    (out_dir / "measure.js").write_bytes((ROOT / "scripts/measure.js").read_bytes())
+        report = html.escape(path.rstrip("/") or "home")
+        snippet = (f'<link rel="stylesheet" href="{prefix}consent.css">\n'
+                   f'<script defer src="{prefix}metrica.js" data-metrica="{METRICA_TAG}" data-report="{report}"></script>\n'
+                   f'<script defer src="{prefix}measure.js" data-report="{report}"></script>')
+        markup = file.read_text(encoding="utf-8")
+        if markup.count("</head>") != 1 or markup.count("</body>") != 1:
+            raise ValueError(f"Incomplete HTML document in {file.name}")
+        file.write_text(markup.replace("</head>", snippet + "\n</head>")
+                       .replace("</body>", consent + "\n</body>"), encoding="utf-8")
+    for asset in ("measure.js", "metrica.js", "consent.css"):
+        (out_dir / asset).write_bytes((ROOT / "scripts" / asset).read_bytes())
     print(f"site built -> {out_dir} ({len(raw_rows)} attempts, {baseline_count} baselines)")
     return 0
 

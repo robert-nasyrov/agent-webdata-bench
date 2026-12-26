@@ -55,9 +55,20 @@ Use Python 3.12 with the dependencies from `requirements.txt`. No API keys are n
 ```sh
 python -B scripts/build_site.py --from-public
 python -B -m unittest discover -s tests
-node --test tests/measure.test.cjs
+node --test tests/measure.test.cjs tests/metrica.test.cjs
 python -B scripts/weekly_check.py
 ```
+
+### Optional analytics
+
+On the official project site, Yandex Metrica loads after a visitor opts in. Choose **Analytics settings**
+at the bottom of any page to change that choice. Session Replay, form analysis and click maps are off.
+The four events distinguish a provider visit attempt, its affiliate subset, a dataset download click
+and an accepted signup. The signup event carries no email address. Installation checks with
+`?awb_check=1` are marked `traffic=installation_check` and cannot trigger these goals.
+The site works when analytics is declined or blocked.
+
+### Release monitoring
 
 [Weekly checks](https://github.com/robert-nasyrov/agent-webdata-bench/actions/workflows/weekly.yml)
 run on Mondays at 03:17 UTC. The job checks the release, compares deployed files and

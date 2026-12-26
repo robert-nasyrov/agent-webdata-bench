@@ -67,6 +67,8 @@ thead th:nth-child(2),thead th:last-child {color:inherit}
  .matrix td:last-child {padding-bottom:10px}
 }
 </style>
+<link rel="stylesheet" href="../consent.css">
+<script defer src="../metrica.js" data-metrica="115854295" data-report="web-extraction-failure-modes"></script>
 <script defer src="../measure.js" data-report="web-extraction-failure-modes"></script>
 </head>
 <body>
@@ -110,5 +112,15 @@ thead th:nth-child(2),thead th:last-child {color:inherit}
   <div class="links"><a class="btn" data-provider="firecrawl" href="https://firecrawl.link/robert-nasyrov" rel="sponsored noopener" target="_blank">Firecrawl ↗</a><a class="btn" data-provider="jina" href="https://jina.ai/reader/#pricing" rel="sponsored noopener" target="_blank">Jina Reader ↗</a><a class="btn" data-provider="exa" href="https://exa.ai/pricing" rel="sponsored noopener" target="_blank">Exa Contents ↗</a><a class="btn" data-provider="scraperapi" href="https://www.scraperapi.com/pricing?fp_ref=robert-42f3a5" rel="sponsored noopener" target="_blank">ScraperAPI ↗</a><a class="btn" data-provider="tavily" href="https://tavily.com/pricing" rel="sponsored noopener" target="_blank">Tavily Extract ↗</a></div>
   <footer><div class="links"><a href="../documentation-extraction-apis/">Documentation extraction APIs</a><a href="../javascript-page-extraction-apis/">JavaScript page extraction APIs</a><a href="../ecommerce-page-extraction-apis/">E-commerce page extraction APIs</a><a href="../forum-catalog-extraction-apis/">Forum and catalog extraction APIs</a></div></footer>
 </main>
+<aside id="awb-choice" aria-labelledby="awb-choice-title" hidden>
+  <strong id="awb-choice-title">Allow analytics cookies?</strong>
+  <p>Yandex Metrica helps us count visits, downloads, clicks to providers and signups. Session recording is off. You can change your choice in Analytics settings.</p>
+  <div><a href="https://yandex.com/legal/confidential/" target="_blank" rel="noreferrer noopener">Yandex privacy policy</a>
+    <button type="button" id="awb-decline">Decline</button>
+    <button type="button" id="awb-allow">Allow analytics</button>
+  </div>
+</aside>
+<button id="awb-privacy" type="button" aria-controls="awb-choice" hidden>Analytics settings</button>
+
 </body>
 </html>

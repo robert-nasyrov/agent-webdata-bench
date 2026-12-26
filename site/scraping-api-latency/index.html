@@ -75,6 +75,8 @@ h1 {max-width:24ch}
 li {padding:4px 0}
 @media(max-width:420px){.panel td,.panel th{padding:9px 4px;font-size:12px}}
 </style>
+<link rel="stylesheet" href="../consent.css">
+<script defer src="../metrica.js" data-metrica="115854295" data-report="scraping-api-latency"></script>
 <script defer src="../measure.js" data-report="scraping-api-latency"></script>
 </head>
 <body>
@@ -108,5 +110,15 @@ Include time spent on retries.</p></div>
 </article>
 <footer><h2>More measurement guides</h2><ul><li><a href="../http-200-extraction-failures/">Why HTTP 200 can hide web scraping failures</a></li><li><a href="../scraping-api-repeatability/">How repeatable are web scraping API results?</a></li><li><a href="../markdown-token-overhead/">URL-to-Markdown token overhead for AI agents</a></li></ul></footer>
 </main>
+<aside id="awb-choice" aria-labelledby="awb-choice-title" hidden>
+  <strong id="awb-choice-title">Allow analytics cookies?</strong>
+  <p>Yandex Metrica helps us count visits, downloads, clicks to providers and signups. Session recording is off. You can change your choice in Analytics settings.</p>
+  <div><a href="https://yandex.com/legal/confidential/" target="_blank" rel="noreferrer noopener">Yandex privacy policy</a>
+    <button type="button" id="awb-decline">Decline</button>
+    <button type="button" id="awb-allow">Allow analytics</button>
+  </div>
+</aside>
+<button id="awb-privacy" type="button" aria-controls="awb-choice" hidden>Analytics settings</button>
+
 </body>
 </html>

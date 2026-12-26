@@ -114,7 +114,8 @@ def check_links(site, providers):
 
 def fetch(client, url, reader=False):
     """Single bounded GET. Do not follow redirects or retry a denial."""
-    headers = {"Accept": "text/plain", "X-No-Cache": "true"} if reader else {}
+    # Anonymous Reader is sampled as served. Its cache may be warm, unlike v1.
+    headers = {"Accept": "text/plain"} if reader else {}
     started = time.monotonic()
     try:
         with client.stream("GET", url, headers=headers, follow_redirects=False) as response:
@@ -154,13 +155,21 @@ def check_docs(client, urls, rows, limit):
         if (spec["url"] != url or spec["category"] != "docs" or not spec["anchors"]
                 or spec["preflight"]["status"] != 200 or not spec["preflight"]["anchor_found"]):
             raise ValueError("Unexpected docs registry entry")
-        status, data = fetch(client, url)
+        # Preserve v1 URL and its status. Only the reviewed canonical Docker page
+        # may substitute for this old /get-started/ route. Never follow arbitrary Location.
+        original_status, data = fetch(client, url)
+        status = original_status
+        canonical = uid == "docs-docker-overview" and original_status in (301, 308)
+        if canonical:
+            url = "https://docs.docker.com/learn/content/what-is-a-container/"
+            status, data = fetch(client, url)
         html = BeautifulSoup(data.decode("utf-8", errors="replace"), "html.parser")
         text = html.get_text(" ", strip=True)
         direct = judge(http_status=status if isinstance(status, int) else None,
                        text=text, anchors=spec["anchors"])
         ref = [r for r in rows if r["provider"] == "jina" and r["url_id"] == uid]
-        item = {"id": uid, "direct_status": status, "direct_recall": direct["recall"],
+        item = {"id": uid, "url": url, "original_status": original_status,
+                "direct_status": status, "direct_recall": direct["recall"],
                 "direct_ok": direct["success"], "jina_v1_successes": sum(r["success"] == "True" for r in ref)}
         results.append(item)
         if not direct["success"] or remaining == 0:
@@ -175,7 +184,7 @@ def check_docs(client, urls, rows, limit):
         decision = judge(http_status=status if isinstance(status, int) else None,
                          text=body, anchors=spec["anchors"])
         tokens = token_count(body) if body else 0
-        overhead = token_overhead(tokens, int(ref[0]["baseline_tokens"]))
+        overhead = None if canonical else token_overhead(tokens, int(ref[0]["baseline_tokens"]))
         item["jina"] = {"status": status, "success": decision["success"],
                         "recall": decision["recall"], "blocked": decision["blocked"],
                         "elapsed_ms": ms, "returned_tokens": tokens,
@@ -196,7 +205,8 @@ def render(report):
         f"Published measurement: {report.get('run_id', 'unavailable')} · "
         f"{report.get('age_days', '?')} days old · {report.get('rows', '?')} rows.",
         "",
-        "The v1 table is unchanged. The anonymous Jina sample is separate. "
+        "The v1 table is unchanged. The anonymous Jina sample uses default caching. "
+        "Requests and latencies are separate from the original live runs. "
         "Other providers require a verified free quota and have been skipped.",
         "",
     ]
@@ -216,6 +226,11 @@ def render(report):
         ])
         for d in docs:
             p = d.get("jina", {})
+            if d.get("original_status") in (301, 308) and d["direct_status"] != d["original_status"]:
+                lines.append(f"| {d['id']} (new URL) | {d['original_status']} → {d['direct_status']} | "
+                             f"{d['direct_recall']} | {p.get('status', '—')} | {p.get('success', '—')} | "
+                             f"{p.get('elapsed_ms', '—')} | N/A |")
+                continue
             lines.append(f"| {d['id']} | {d['direct_status']} | {d['direct_recall']} | "
                          f"{p.get('status', '—')} | {p.get('success', '—')} | "
                          f"{p.get('elapsed_ms', '—')} | {d['jina_v1_successes']}/3 |")

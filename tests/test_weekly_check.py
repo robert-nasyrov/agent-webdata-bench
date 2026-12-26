@@ -68,7 +68,7 @@ class WeeklyTests(unittest.TestCase):
             if req.url.host == "r.jina.ai":
                 target = str(req.url).removeprefix("https://r.jina.ai/")
                 api_requests.append(target)
-                self.assertEqual(req.headers["X-No-Cache"], "true")
+                self.assertNotIn("X-No-Cache", req.headers)
                 content = " ".join(self.urls[reverse[target]]["anchors"])
                 text = (content + "\nMarkdown Content:\nunrelated" if header_only
                         else "Title: Hello\nMarkdown Content:\n" + content)

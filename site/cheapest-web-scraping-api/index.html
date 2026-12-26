@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which web scraping API costs least per successful page? | Agent Web-Data Benchmark</title>
+<meta name="description" content="Jina Reader had the lowest estimated cost at $0.449 per 1,000 successful pages in the first round. See how page length and billing affect the estimate.">
+<meta property="og:title" content="Which web scraping API costs least per successful page?">
+<meta property="og:description" content="Jina Reader had the lowest estimated cost at $0.449 per 1,000 successful pages in the first round. See how page length and billing affect the estimate.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://robert-nasyrov.github.io/agent-webdata-bench/cheapest-web-scraping-api/"><meta property="og:url" content="https://robert-nasyrov.github.io/agent-webdata-bench/cheapest-web-scraping-api/">
+<style>
+:root { color-scheme:dark; --bg:#0c0f14; --panel:#141922; --text:#e8edf5; --line:#2b3444;
+        --muted:#a5b2c7; --a:#4dd0a8; --b:#b0b6ff; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif }
+main { max-width:960px; margin:auto; padding:28px 20px 52px }
+nav,.links { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; font-size:14px }
+nav { justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:14px }
+a { color:var(--a); text-underline-offset:4px }
+a:hover { color:white }
+:focus-visible { outline:3px solid #f4b740; outline-offset:4px }
+h1,h2 { line-height:1.15; letter-spacing:-.025em; margin:30px 0 12px }
+h1 { font-size:clamp(29px,5vw,44px) }
+h2 { font-size:22px }
+p { margin:12px 0; max-width:80ch }
+.muted,time { color:var(--muted); font-size:14px }
+.topic { margin:0 0 20px; font-size:18px; color:var(--muted) }
+.panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden }
+table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums; table-layout:fixed }
+td,th { padding:11px 16px; text-align:right; vertical-align:middle; overflow-wrap:anywhere }
+tr+tr,tbody { border-top:1px solid var(--line) }
+th:first-child { text-align:left; width:40%; font-weight:400 }
+thead { color:var(--muted) }
+thead th:nth-child(2), .bars td:nth-child(2) { color:var(--a) }
+thead th:last-child, .bars td:last-child { color:var(--b) }
+strong { display:block; font-size:clamp(20px,3.1vw,31px); letter-spacing:-.025em }
+.track { display:block; background:#323e50; height:5px; border-radius:3px; margin-top:5px }
+.track i { display:block; height:100%; border-radius:3px; background:currentColor }
+.btn { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:8px;
+       font-weight:600; text-decoration:none }
+.btn:last-child { color:var(--b) }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
+@media(max-width:560px) {
+  main { padding:16px 12px 36px }
+  table { font-size:13px }
+  td,th { padding:9px 6px }
+  th:first-child { width:36% }
+  .links { gap:12px }
+  .btn { padding:10px }
+}
+
+.note {padding:18px 20px; border-left:3px solid var(--a); background:var(--panel);
+       border-radius:0 10px 10px 0; margin:22px 0}
+.note p:first-child {margin-top:0}
+.note p:last-child {margin-bottom:0}
+code {overflow-wrap:anywhere; color:var(--b)}
+details {margin:18px 0}
+summary {cursor:pointer; font-weight:600; color:var(--a)}
+.panel th:first-child {width:32%}
+thead th:last-child,thead th:nth-child(2) {color:var(--muted)}
+td:nth-child(2) {color:var(--a); font-weight:600}
+h1 {max-width:24ch}
+.probe {padding:18px 0}
+.probe select {font:inherit;background:var(--panel);padding:8px;border:1px solid var(--line);
+               border-radius:6px;max-width:100%;color:var(--text)}
+.probe label {display:grid;gap:6px;color:var(--muted);font-size:14px}
+.probe .choices {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.probe .result {overflow-wrap:anywhere}
+.probe td:nth-child(2) {color:inherit}
+.probe td.good {color:var(--a)}
+.probe td.bad {color:#f9c674}
+@media(max-width:490px){.probe .choices {grid-template-columns:minmax(0,1fr)}}
+li {padding:4px 0}
+@media(max-width:420px){.panel td,.panel th{padding:9px 4px;font-size:12px}}
+
+.panel td,.panel th {padding-inline:clamp(3px,1.5vw,14px)}
+</style>
+<link rel="stylesheet" href="../consent.css">
+<script defer src="../metrica.js" data-metrica="115854295" data-report="cheapest-web-scraping-api"></script>
+<script defer src="../measure.js" data-report="cheapest-web-scraping-api"></script>
+</head>
+<body>
+<main>
+<nav aria-label="Benchmark"><a href="../#guides">← All benchmark guides</a>
+<time datetime="2026-12-25">2026-12-25</time></nav>
+<article>
+<h1>Which web scraping API costs least per successful page?</h1>
+<p class="topic">Jina Reader had the lowest estimated cost at $0.449 per 1,000 successful pages in the first round. See how page length and billing affect the estimate.</p>
+
+<h2>What does a page that passes the check cost?</h2>
+<p>These estimates use the December 25, 2026 rate assumptions and the same first
+35 URLs per API. The model scales the observed cost per pass to 1,000 pages.
+Each service passed a different subset. A low price alone cannot guarantee coverage.</p>
+<div class="panel"><table aria-label="First-round estimates in USD for 1,000 successful pages"><thead><tr><th scope="col">Service</th><th scope="col">Passed</th><th scope="col">USD per 1,000</th></tr></thead><tbody><tr><th scope="row">Jina Reader</th><td>22/35</td><td>$0.449</td></tr><tr><th scope="row">Firecrawl</th><td>31/35</td><td>$1.393</td></tr><tr><th scope="row">Exa Contents</th><td>23/35</td><td>$1.522</td></tr><tr><th scope="row">Tavily Extract</th><td>18/35</td><td>$3.111</td></tr><tr><th scope="row">ScraperAPI</th><td>26/35</td><td>$4.900</td></tr></tbody></table></div>
+<p class="muted">Check current rates, plan minimums, free credits, volume discounts and taxes
+before budgeting. The estimates exclude downstream model tokens and any fallback API.</p>
+<h2>When could longer pages change the order?</h2>
+<p>For Jina Reader we used the median output of 5,639 tokens on successful pages
+as a proxy for every attempt at $0.05 per million tokens. Holding the pass rate
+at 22/35, the estimate reaches Firecrawl’s first-round cost at about
+17,511 tokens per attempt. Check the <a href="../markdown-token-overhead/">output
+sizes</a> on documents like yours. A few very long pages can make a median misleading.</p>
+<h2>Which failed calls count?</h2>
+<ul><li>Firecrawl used an estimated 34 credits for 31 successes.
+That includes 3 HTTP 200 responses that missed required
+text. The 403 response was excluded.</li>
+<li>Exa and Tavily assume a charge for every attempt. For Exa, $1.00
+per 1,000 attempts multiplied by 35 and divided by 23 passes gives
+$1.522 per 1,000 successful pages.</li>
+<li>ScraperAPI uses the rendering rate for successful requests. Failed requests count
+as free in this model. Domain-specific pricing could raise costs.</li></ul>
+<div class="note"><p><b>Why does the monthly calculator show different prices?</b></p>
+<p>The <a href="../#cw-heading">calculator</a> includes later rounds for four services.
+Across those rounds and the first, Jina’s estimate is
+$0.438 and Firecrawl’s adjusted estimate
+is $1.41 per 1,000 successes. The raw summary preserves Firecrawl’s nominal rate.
+<a href="../http-200-extraction-failures/">Check how a paid response can miss the text.</a></p></div>
+<h2>Check the result on your workload</h2>
+<p>We used round one because ScraperAPI exhausted its trial credits before completing
+another round. Each service saw the same 35 URLs once. A pass required all reference phrases.
+Formatting can affect the check, and a pass can miss omissions elsewhere.</p>
+<p>Use the <a href="https://github.com/robert-nasyrov/agent-webdata-bench/blob/main/docs/check-extraction.md">free Python extraction checker</a> on saved responses.
+Choose the phrases that matter to your task and review a sample of failures by hand.</p>
+<details><summary>Reproduce the figures from the public data</summary><p>Filter attempt to 1 and count successes by provider. Divide the estimated charge for all 35 attempts by that count and multiply by 1,000. For the token threshold, divide Firecrawl’s cost per 1,000 passes by Jina’s estimate and multiply by the first-round median token count. Use unrounded values throughout.</p></details>
+<div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
+<a href="../data/summary.json">Summary (JSON)</a><a href="../#cw-heading">Estimate API costs</a></div>
+<p class="muted">The benchmark’s main page includes affiliate links for Firecrawl and ScraperAPI.
+We may earn a commission on purchases.</p>
+</article>
+<footer><h2>More selection guides</h2><ul><li><a href="../firecrawl-alternatives/">Firecrawl alternatives on 35 identical URLs</a></li><li><a href="../best-web-scraping-api-for-ai-agents/">Which web scraping API is best for AI agents?</a></li></ul></footer>
+</main>
+<aside id="awb-choice" aria-labelledby="awb-choice-title" hidden>
+  <strong id="awb-choice-title">Allow analytics cookies?</strong>
+  <p>Yandex Metrica helps us count visits, downloads, clicks to providers and signups. Session recording is off. You can change your choice in Analytics settings.</p>
+  <div><a href="https://yandex.com/legal/confidential/" target="_blank" rel="noreferrer noopener">Yandex privacy policy</a>
+    <button type="button" id="awb-decline">Decline</button>
+    <button type="button" id="awb-allow">Allow analytics</button>
+  </div>
+</aside>
+<button id="awb-privacy" type="button" aria-controls="awb-choice" hidden>Analytics settings</button>
+
+</body>
+</html>

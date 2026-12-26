@@ -10,11 +10,31 @@ text without a recorded error or detected challenge, but a required phrase was m
 Those 90 attempts cover 19 distinct URLs. Phrase matching can miss text after changes in formatting.
 
 [Inspect a site and round](https://robert-nasyrov.github.io/agent-webdata-bench/http-200-extraction-failures/?utm_source=github&utm_medium=referral&utm_campaign=first100#explorer) ·
-[Browse all 19 reports](https://robert-nasyrov.github.io/agent-webdata-bench/?utm_source=github&utm_medium=referral&utm_campaign=first100#guides) ·
+[Browse all 22 reports](https://robert-nasyrov.github.io/agent-webdata-bench/?utm_source=github&utm_medium=referral&utm_campaign=first100#guides) ·
 [Raw CSV](site/data/attempts.csv) · [Reference phrases](registry/urls_v1.yaml)
+
+## Check your own API responses
+
+[check_extraction.py](check_extraction.py) checks the exact field your application uses.
+It runs locally with Python 3.10+ and the standard library. No API key or installation is required.
+From the repository root, try the sample response and audit the benchmark CSV.
+
+```sh
+python check_extraction.py check examples/extraction.json --field data.markdown --require "Example Domain" --require "Learn more" --json
+python check_extraction.py audit site/data/attempts.csv
+```
+
+The first command checks for two phrases. A missing phrase produces exit code 1 and its position
+in the list. The second counts the outcomes already recorded in the CSV.
+[Try the failing example, standard input and CI output](docs/check-extraction.md).
+
+## Choose an API
 
 | Question | Compare on the same inputs |
 |---|---|
+| Can I replace Firecrawl? | [Firecrawl alternatives](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-alternatives/?utm_source=github) |
+| Which API suits my agent? | [Latency and token limits](https://robert-nasyrov.github.io/agent-webdata-bench/best-web-scraping-api-for-ai-agents/?utm_source=github) |
+| What does a usable result cost? | [Cost per successful extraction](https://robert-nasyrov.github.io/agent-webdata-bench/cheapest-web-scraping-api/?utm_source=github) |
 | Would another attempt help? | [Round-to-round changes on 140 service and URL pairs](https://robert-nasyrov.github.io/agent-webdata-bench/scraping-api-repeatability/) |
 | How quickly does usable text arrive? | [Latency on the ten shared first-round successes](https://robert-nasyrov.github.io/agent-webdata-bench/scraping-api-latency/) |
 | Will it fit the model context? | [Markdown token counts for nine shared references](https://robert-nasyrov.github.io/agent-webdata-bench/markdown-token-overhead/) |

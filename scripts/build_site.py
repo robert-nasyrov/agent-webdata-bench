@@ -18,12 +18,14 @@ if __package__:
     from .pair_guides import build_pair_guides
     from .workload_guides import build_workload_guides
     from .measurement_guides import build_measurement_guides
+    from .choice_guides import build_choice_guides
 else:
     from comparisons import build_comparisons
     from cost_widget import render_cost_widget
     from pair_guides import build_pair_guides
     from workload_guides import build_workload_guides
     from measurement_guides import build_measurement_guides
+    from choice_guides import build_choice_guides
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICA_TAG = 115854295
@@ -217,6 +219,7 @@ def render_llms_txt(
         lines.append(f"- Site URL: {site_url}")
     if repo_url:
         lines.append(f"- Repository: {repo_url}")
+        lines.append(f"- [Offline Python checker for text and JSON]({repo_url.rstrip('/')}/blob/main/docs/check-extraction.md)")
     lines.extend([
         "",
         "## Summary Table",
@@ -262,6 +265,7 @@ def render_html(
     comparisons: list[tuple[str, str]] | None = None,
     studies: list[tuple[str, str]] | None = None,
     workloads: list[tuple[str, str]] | None = None,
+    choices: list[tuple[str, str]] | None = None,
 ) -> str:
     provs = summary.get("providers") or {}
     sorted_provs = sorted(provs.items(), key=lambda kv: -(kv[1].get("success_rate") or 0))
@@ -275,7 +279,8 @@ def render_html(
                         for path, label in links)
         return f'<h2>{name}</h2><nav aria-label="{name}">{cards}</nav>'
 
-    comparisons_nav = ('<section id="guides" class="guides">' + guide_group("How the APIs performed", studies)
+    comparisons_nav = ('<section id="guides" class="guides">' + guide_group("Choose a scraping API", choices)
+                       + guide_group("How the APIs performed", studies)
                        + guide_group("Choose by page type", workloads)
                        + guide_group("Compare two APIs", comparisons) + '</section>')
     jumps = ('<nav class="jumps" aria-label="Jump to"><a href="#leaderboard">Results ↓</a>'
@@ -358,6 +363,7 @@ def render_html(
         )
 
     repo_btn = (
+        f'<a class="dl" href="{html.escape(repo_url.rstrip("/"))}/blob/main/docs/check-extraction.md">Check your own results with Python</a>'
         f'<a class="dl" href="{html.escape(repo_url)}" target="_blank" rel="noopener">View on GitHub</a>'
         if repo_url
         else ""
@@ -692,7 +698,8 @@ def main(argv: list[str] | None = None) -> int:
     comparisons.extend(build_pair_guides(out_dir, targets, args.site_url))
     studies = build_measurement_guides(out_dir, targets, args.site_url)
     workloads = build_workload_guides(out_dir, targets, args.site_url)
-    pages = studies + workloads + comparisons
+    choices = build_choice_guides(out_dir, targets, args.site_url)
+    pages = choices + studies + workloads + comparisons
     if len(set(path for path, _ in pages)) != len(pages):
         raise ValueError("Duplicate report URL")
 
@@ -706,7 +713,7 @@ def main(argv: list[str] | None = None) -> int:
             site_url=args.site_url,
             repo_url=args.repo_url,
             form_action=args.form_action,
-            comparisons=comparisons, studies=studies, workloads=workloads,
+            comparisons=comparisons, studies=studies, workloads=workloads, choices=choices,
         ),
         encoding="utf-8",
     )
@@ -750,7 +757,8 @@ def main(argv: list[str] | None = None) -> int:
         with (out_dir / "robots.txt").open("a", encoding="utf-8") as out:
             out.write(f"\nSitemap: {base}sitemap.xml\n")
         with (out_dir / "llms.txt").open("a", encoding="utf-8") as out:
-            for heading, group in (("Extraction studies", studies), ("Page types", workloads), ("Matched comparisons", comparisons)):
+            for heading, group in (("Choosing an API", choices), ("Extraction studies", studies),
+                                   ("Page types", workloads), ("Matched comparisons", comparisons)):
                 if group:
                     out.write(f"\n## {heading}\n\n" + "".join(f"- [{label}]({base}{path})\n" for path, label in group))
     consent = (ROOT / "scripts/consent.html").read_text(encoding="utf-8")

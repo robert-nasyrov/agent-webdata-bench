@@ -24,7 +24,11 @@ class PublishedSite(unittest.TestCase):
                      for p in cls.site.rglob('index.html')}
 
     def test_every_report_discoverable(self):
-        self.assertEqual(len(self.pages), 20)
+        self.assertEqual(len(self.pages), 23)
+        tool = 'https://github.com/robert-nasyrov/agent-webdata-bench/blob/main/docs/check-extraction.md'
+        self.assertTrue((ROOT / 'docs/check-extraction.md').is_file())
+        for page in ('', 'firecrawl-alternatives/', 'best-web-scraping-api-for-ai-agents/', 'cheapest-web-scraping-api/'):
+            self.assertTrue(self.pages[page].find('a', href=tool), page)
         root = ElementTree.parse(self.site / 'sitemap.xml')
         listed = [n.text for n in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
         self.assertCountEqual(listed, [BASE+url for url in self.pages])

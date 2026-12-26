@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which web scraping API is best for AI agents? | Agent Web-Data Benchmark</title>
+<meta name="description" content="Exa Contents returned the required text within 3 seconds and 4,096 tokens on 15 of 35 pages. Compare five APIs with your own time and token limits.">
+<meta property="og:title" content="Which web scraping API is best for AI agents?">
+<meta property="og:description" content="Exa Contents returned the required text within 3 seconds and 4,096 tokens on 15 of 35 pages. Compare five APIs with your own time and token limits.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://robert-nasyrov.github.io/agent-webdata-bench/best-web-scraping-api-for-ai-agents/"><meta property="og:url" content="https://robert-nasyrov.github.io/agent-webdata-bench/best-web-scraping-api-for-ai-agents/">
+<style>
+:root { color-scheme:dark; --bg:#0c0f14; --panel:#141922; --text:#e8edf5; --line:#2b3444;
+        --muted:#a5b2c7; --a:#4dd0a8; --b:#b0b6ff; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif }
+main { max-width:960px; margin:auto; padding:28px 20px 52px }
+nav,.links { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; font-size:14px }
+nav { justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:14px }
+a { color:var(--a); text-underline-offset:4px }
+a:hover { color:white }
+:focus-visible { outline:3px solid #f4b740; outline-offset:4px }
+h1,h2 { line-height:1.15; letter-spacing:-.025em; margin:30px 0 12px }
+h1 { font-size:clamp(29px,5vw,44px) }
+h2 { font-size:22px }
+p { margin:12px 0; max-width:80ch }
+.muted,time { color:var(--muted); font-size:14px }
+.topic { margin:0 0 20px; font-size:18px; color:var(--muted) }
+.panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden }
+table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums; table-layout:fixed }
+td,th { padding:11px 16px; text-align:right; vertical-align:middle; overflow-wrap:anywhere }
+tr+tr,tbody { border-top:1px solid var(--line) }
+th:first-child { text-align:left; width:40%; font-weight:400 }
+thead { color:var(--muted) }
+thead th:nth-child(2), .bars td:nth-child(2) { color:var(--a) }
+thead th:last-child, .bars td:last-child { color:var(--b) }
+strong { display:block; font-size:clamp(20px,3.1vw,31px); letter-spacing:-.025em }
+.track { display:block; background:#323e50; height:5px; border-radius:3px; margin-top:5px }
+.track i { display:block; height:100%; border-radius:3px; background:currentColor }
+.btn { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:8px;
+       font-weight:600; text-decoration:none }
+.btn:last-child { color:var(--b) }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
+@media(max-width:560px) {
+  main { padding:16px 12px 36px }
+  table { font-size:13px }
+  td,th { padding:9px 6px }
+  th:first-child { width:36% }
+  .links { gap:12px }
+  .btn { padding:10px }
+}
+
+.note {padding:18px 20px; border-left:3px solid var(--a); background:var(--panel);
+       border-radius:0 10px 10px 0; margin:22px 0}
+.note p:first-child {margin-top:0}
+.note p:last-child {margin-bottom:0}
+code {overflow-wrap:anywhere; color:var(--b)}
+details {margin:18px 0}
+summary {cursor:pointer; font-weight:600; color:var(--a)}
+.panel th:first-child {width:32%}
+thead th:last-child,thead th:nth-child(2) {color:var(--muted)}
+td:nth-child(2) {color:var(--a); font-weight:600}
+h1 {max-width:24ch}
+.probe {padding:18px 0}
+.probe select {font:inherit;background:var(--panel);padding:8px;border:1px solid var(--line);
+               border-radius:6px;max-width:100%;color:var(--text)}
+.probe label {display:grid;gap:6px;color:var(--muted);font-size:14px}
+.probe .choices {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.probe .result {overflow-wrap:anywhere}
+.probe td:nth-child(2) {color:inherit}
+.probe td.good {color:var(--a)}
+.probe td.bad {color:#f9c674}
+@media(max-width:490px){.probe .choices {grid-template-columns:minmax(0,1fr)}}
+li {padding:4px 0}
+@media(max-width:420px){.panel td,.panel th{padding:9px 4px;font-size:12px}}
+
+.panel td,.panel th {padding-inline:clamp(3px,1.5vw,14px)}
+</style>
+<link rel="stylesheet" href="../consent.css">
+<script defer src="../metrica.js" data-metrica="115854295" data-report="best-web-scraping-api-for-ai-agents"></script>
+<script defer src="../measure.js" data-report="best-web-scraping-api-for-ai-agents"></script>
+</head>
+<body>
+<main>
+<nav aria-label="Benchmark"><a href="../#guides">← All benchmark guides</a>
+<time datetime="2026-12-25">2026-12-25</time></nav>
+<article>
+<h1>Which web scraping API is best for AI agents?</h1>
+<p class="topic">Exa Contents returned the required text within 3 seconds and 4,096 tokens on 15 of 35 pages. Compare five APIs with your own time and token limits.</p>
+
+<h2>How many pages could your agent use in one call?</h2>
+<p>Each row starts with 35 requests. <b>Passed</b> counts responses containing the
+required text. <b>On time</b> keeps only those within the deadline. <b>Also fit</b>
+counts responses that met all three conditions, including the output limit.</p>
+
+<div class="probe" id="limits" hidden>
+<div class="choices">
+<label>Extraction deadline
+<select id="deadline"><option value="1000">1 second</option><option value="3000" selected>3 seconds</option>
+<option value="5000">5 seconds</option><option value="10000">10 seconds</option></select></label>
+<label>Maximum output
+<select id="tokens"><option value="2048">2,048 tokens</option><option value="4096" selected>4,096 tokens</option>
+<option value="8192">8,192 tokens</option><option value="16384">16,384 tokens</option></select></label>
+</div>
+</div>
+<div id="fits" aria-live="polite" aria-atomic="true">
+<p id="scenario" class="muted">Limits · 3 seconds and 4,096 tokens</p>
+<div class="panel"><table aria-label="First-round pages meeting each successive condition"><thead><tr><th scope="col">Service</th><th scope="col">Passed</th><th scope="col">On time</th><th scope="col">Also fit</th></tr></thead><tbody><tr><th scope="row">Firecrawl</th><td>31</td><td>16</td><td>8</td></tr><tr><th scope="row">ScraperAPI</th><td>26</td><td>1</td><td>0</td></tr><tr><th scope="row">Exa Contents</th><td>23</td><td>19</td><td>15</td></tr><tr><th scope="row">Jina Reader</th><td>22</td><td>6</td><td>1</td></tr><tr><th scope="row">Tavily Extract</th><td>18</td><td>17</td><td>12</td></tr></tbody></table></div>
+</div>
+<script type="application/json" id="samples">[[[2106.7,2613],[3084.6,1256],[2281.1,4501],[2308.2,6481],[2401.8,11083],[1538.8,13634],[2999.9,4721],[6096.5,10449],[2690.9,3650],[3862.3,3927],[4912.9,4924],[3668.1,9997],[4250.8,196],[4035.5,92],[2594.4,150],[3000.7,769],[1966.7,358],[2240.1,3583],[2659.2,5853],[2637.0,26165],[2556.1,3426],[2898.6,17053],[1993.9,1381],[2009.5,1607],[7657.8,37422],[6775.6,2929],[6795.9,49526],[10050.3,29727],[5950.0,11350],[8867.5,76032],[4275.1,2676]],[[17699.1,2949],[1719.9,4689],[12344.6,3275],[13186.6,7217],[10784.8,15486],[10418.9,18996],[3473.6,14096],[18500.3,13209],[36915.6,12604],[14748.9,2961],[11206.6,221],[22443.2,610],[52052.5,1133],[16950.3,690],[31032.8,46],[18550.0,4778],[23022.5,12609],[9638.7,24522],[14433.9,4485],[15003.4,17108],[11752.5,2215],[11991.2,4693],[6033.6,59198],[16898.6,14441],[39610.6,37301],[18777.5,18747]],[[4991.2,10167],[1231.7,707],[1524.6,1070],[814.4,1577],[1934.0,1847],[1256.4,6247],[2972.7,2900],[1357.6,1164],[10062.1,7383],[4451.0,91],[2157.6,650],[5162.7,41],[1196.2,2578],[1916.3,3535],[1028.1,13065],[1303.8,578],[1596.3,14841],[1193.9,584],[1371.9,1266],[2882.6,16072],[1234.5,95],[1460.1,2764],[1353.2,271]],[[5698.0,11267],[1854.8,6782],[1245.8,4447],[2388.0,12642],[5334.0,6519],[5299.3,10648],[15333.2,48],[3486.0,146],[5301.0,496],[3270.1,1312],[3161.2,245],[19815.9,48],[3428.0,5033],[3916.0,31109],[4105.3,1305],[2261.5,14053],[2666.7,856],[1775.9,5600],[9025.0,6307],[9098.4,37791],[16427.5,5678],[18061.2,188957]],[[668.7,513],[634.4,1123],[4634.9,12684],[725.2,3896],[655.2,5164],[673.3,244],[753.5,108],[674.8,956],[769.4,2755],[961.3,12597],[752.0,1060],[1204.5,15530],[1465.2,1002],[822.3,1515],[647.3,749],[747.5,11913],[721.1,5550],[624.6,3459]]]</script>
+
+<script>
+(() => {
+  const samples = JSON.parse(document.getElementById('samples').textContent);
+  const panel = document.getElementById('limits');
+  const deadline = document.getElementById('deadline');
+  const tokens = document.getElementById('tokens');
+  const rows = document.querySelectorAll('#fits tbody tr');
+  function render() {
+    rows.forEach((row, i) => {
+      const fast = samples[i].filter(([ms]) => ms <= Number(deadline.value));
+      row.cells[2].textContent = fast.length;
+      row.cells[3].textContent = fast.filter(([,n]) => n <= Number(tokens.value)).length;
+    });
+    document.getElementById('scenario').textContent =
+      'Limits · ' + deadline.selectedOptions[0].text + ' and ' + tokens.selectedOptions[0].text;
+  }
+  panel.addEventListener('change', render);
+  render();
+  panel.hidden = false;
+})();
+</script>
+<p class="muted">This table uses saved observations. Changing a limit makes no API calls.
+The rows stay sorted by the number of text checks passed.</p>
+<h2>When should you change the limits?</h2>
+<p>For a background job without a deadline or output cap, Firecrawl covered
+31 of 35 pages. A chat assistant may have just a few seconds left
+after retrieval planning. Reserve time for the model to answer and divide the remaining
+context between sources. For example, 12,288 available input tokens allow three equal
+shares of 4,096 tokens each.</p>
+<p>On the HTTPX project page, Exa returned 1,847 tokens
+against 3,778 in our reference and passed. If you need
+full installation instructions, check those steps too. A title alone can survive a cut.</p>
+<p>Timing covers extraction only. Tavily used its default cache settings. Results can change
+with cache state and network conditions. Read the
+<a href="../scraping-api-latency/">matched latency analysis</a> and
+<a href="../markdown-token-overhead/">token counts by API</a> before setting a production budget.</p>
+<h2>Check the result on your workload</h2>
+<p>We used round one because ScraperAPI exhausted its trial credits before completing
+another round. Each service saw the same 35 URLs once. A pass required all reference phrases.
+Formatting can affect the check, and a pass can miss omissions elsewhere.</p>
+<p>Use the <a href="https://github.com/robert-nasyrov/agent-webdata-bench/blob/main/docs/check-extraction.md">free Python extraction checker</a> on saved responses.
+Choose the phrases that matter to your task and review a sample of failures by hand.</p>
+<details><summary>Reproduce the figures from the public data</summary><p>Keep attempt 1 and success True. Require elapsed_ms at or below the deadline in milliseconds. Then require returned_tokens at or below the selected maximum on that same row. Token counts use o200k_base before any chunking or model prompts.</p></details>
+<div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
+<a href="../data/summary.json">Summary (JSON)</a><a href="../#cw-heading">Estimate API costs</a></div>
+<p class="muted">The benchmark’s main page includes affiliate links for Firecrawl and ScraperAPI.
+We may earn a commission on purchases.</p>
+</article>
+<footer><h2>More selection guides</h2><ul><li><a href="../firecrawl-alternatives/">Firecrawl alternatives on 35 identical URLs</a></li><li><a href="../cheapest-web-scraping-api/">Which web scraping API costs least per successful page?</a></li></ul></footer>
+</main>
+<aside id="awb-choice" aria-labelledby="awb-choice-title" hidden>
+  <strong id="awb-choice-title">Allow analytics cookies?</strong>
+  <p>Yandex Metrica helps us count visits, downloads, clicks to providers and signups. Session recording is off. You can change your choice in Analytics settings.</p>
+  <div><a href="https://yandex.com/legal/confidential/" target="_blank" rel="noreferrer noopener">Yandex privacy policy</a>
+    <button type="button" id="awb-decline">Decline</button>
+    <button type="button" id="awb-allow">Allow analytics</button>
+  </div>
+</aside>
+<button id="awb-privacy" type="button" aria-controls="awb-choice" hidden>Analytics settings</button>
+
+</body>
+</html>

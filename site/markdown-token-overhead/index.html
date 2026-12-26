@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL-to-Markdown token overhead for AI agents | Agent Web-Data Benchmark</title>
+<meta name="description" content="On 9 identical pages with 35,700 reference tokens, five extraction APIs returned between 32,369 and 94,722 tokens each.">
+<meta property="og:title" content="URL-to-Markdown token overhead for AI agents">
+<meta property="og:description" content="On 9 identical pages with 35,700 reference tokens, five extraction APIs returned between 32,369 and 94,722 tokens each.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://robert-nasyrov.github.io/agent-webdata-bench/markdown-token-overhead/"><meta property="og:url" content="https://robert-nasyrov.github.io/agent-webdata-bench/markdown-token-overhead/">
+<style>
+:root { color-scheme:dark; --bg:#0c0f14; --panel:#141922; --text:#e8edf5; --line:#2b3444;
+        --muted:#a5b2c7; --a:#4dd0a8; --b:#b0b6ff; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif }
+main { max-width:960px; margin:auto; padding:28px 20px 52px }
+nav,.links { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; font-size:14px }
+nav { justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:14px }
+a { color:var(--a); text-underline-offset:4px }
+a:hover { color:white }
+:focus-visible { outline:3px solid #f4b740; outline-offset:4px }
+h1,h2 { line-height:1.15; letter-spacing:-.025em; margin:30px 0 12px }
+h1 { font-size:clamp(29px,5vw,44px) }
+h2 { font-size:22px }
+p { margin:12px 0; max-width:80ch }
+.muted,time { color:var(--muted); font-size:14px }
+.topic { margin:0 0 20px; font-size:18px; color:var(--muted) }
+.panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden }
+table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums; table-layout:fixed }
+td,th { padding:11px 16px; text-align:right; vertical-align:middle; overflow-wrap:anywhere }
+tr+tr,tbody { border-top:1px solid var(--line) }
+th:first-child { text-align:left; width:40%; font-weight:400 }
+thead { color:var(--muted) }
+thead th:nth-child(2), .bars td:nth-child(2) { color:var(--a) }
+thead th:last-child, .bars td:last-child { color:var(--b) }
+strong { display:block; font-size:clamp(20px,3.1vw,31px); letter-spacing:-.025em }
+.track { display:block; background:#323e50; height:5px; border-radius:3px; margin-top:5px }
+.track i { display:block; height:100%; border-radius:3px; background:currentColor }
+.btn { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:8px;
+       font-weight:600; text-decoration:none }
+.btn:last-child { color:var(--b) }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
+@media(max-width:560px) {
+  main { padding:16px 12px 36px }
+  table { font-size:13px }
+  td,th { padding:9px 6px }
+  th:first-child { width:36% }
+  .links { gap:12px }
+  .btn { padding:10px }
+}
+
+.note {padding:18px 20px; border-left:3px solid var(--a); background:var(--panel);
+       border-radius:0 10px 10px 0; margin:22px 0}
+.note p:first-child {margin-top:0}
+.note p:last-child {margin-bottom:0}
+code {overflow-wrap:anywhere; color:var(--b)}
+details {margin:18px 0}
+summary {cursor:pointer; font-weight:600; color:var(--a)}
+.panel th:first-child {width:32%}
+thead th:last-child,thead th:nth-child(2) {color:var(--muted)}
+td:nth-child(2) {color:var(--a); font-weight:600}
+h1 {max-width:24ch}
+.probe {padding:18px 0}
+.probe select {font:inherit;background:var(--panel);padding:8px;border:1px solid var(--line);
+               border-radius:6px;max-width:100%;color:var(--text)}
+.probe label {display:grid;gap:6px;color:var(--muted);font-size:14px}
+.probe .choices {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.probe .result {overflow-wrap:anywhere}
+.probe td:nth-child(2) {color:inherit}
+.probe td.good {color:var(--a)}
+.probe td.bad {color:#f9c674}
+@media(max-width:490px){.probe .choices {grid-template-columns:minmax(0,1fr)}}
+li {padding:4px 0}
+@media(max-width:420px){.panel td,.panel th{padding:9px 4px;font-size:12px}}
+</style>
+<script defer src="../measure.js" data-report="markdown-token-overhead"></script>
+</head>
+<body>
+<main>
+<nav aria-label="Benchmark"><a href="../#guides">← All benchmark guides</a>
+<time datetime="2026-12-25">2026-12-25</time></nav>
+<article>
+<h1>URL-to-Markdown token overhead for AI agents</h1>
+<p class="topic">On 9 identical pages with 35,700 reference tokens, five extraction APIs returned between 32,369 and 94,722 tokens each.</p>
+
+<p>We kept the 9 pages with reference text among 10 URLs every service
+extracted successfully in the first round. Each service gets exactly the same reference for each page.
+The benchmark counts tokens using <code>o200k_base</code> before an agent adds prompts or chunks.</p>
+<div class="panel"><table aria-label="Output tokens on matching references"><thead><tr><th scope="col">Service</th><th scope="col">Tokens</th><th scope="col">Batch ratio</th><th scope="col">Median ratio</th></tr></thead><tbody><tr><th scope="row">Exa Contents</th><td>32,369</td><td>0.91×</td><td>0.94×</td></tr><tr><th scope="row">Tavily Extract</th><td>54,347</td><td>1.52×</td><td>1.54×</td></tr><tr><th scope="row">Jina Reader</th><td>60,881</td><td>1.71×</td><td>1.76×</td></tr><tr><th scope="row">Firecrawl</th><td>66,643</td><td>1.87×</td><td>2.12×</td></tr><tr><th scope="row">ScraperAPI</th><td>94,722</td><td>2.65×</td><td>3.73×</td></tr></tbody></table></div>
+<p>The batch ratio divides the sum of all returned tokens by 35,700. The median ratio gives each
+page equal weight. One long page can pull the batch ratio toward its own result.
+The PostgreSQL SELECT reference alone accounts for 42% of the batch.</p>
+<h2>How much does a single MDN page cost in tokens?</h2>
+<p>The Fetch API reference text contains 607 tokens. All five outputs passed the phrase check.</p>
+<div class="panel"><table aria-label="MDN Fetch API token counts"><thead><tr><th scope="col">Service</th><th scope="col">Tokens</th><th scope="col">Ratio</th></tr></thead><tbody><tr><th scope="row">Exa Contents</th><td>578</td><td>0.95×</td></tr><tr><th scope="row">Tavily Extract</th><td>1,060</td><td>1.75×</td></tr><tr><th scope="row">Jina Reader</th><td>1,305</td><td>2.15×</td></tr><tr><th scope="row">Firecrawl</th><td>3,426</td><td>5.64×</td></tr><tr><th scope="row">ScraperAPI</th><td>4,485</td><td>7.39×</td></tr></tbody></table></div>
+<p>Navigation, links and additional examples can increase the count. A shorter response deserves a check
+for omitted sections. On the HTTPX PyPI page, Exa returned 1,847 tokens against
+a 3,778-token reference and still passed. The phrase test cannot establish full coverage.</p>
+<div class="note"><p><b>Budget for a context window</b></p>
+<p>With a 64,000-token input allowance, 3 of the five
+batches fit before adding instructions and history. Measure the pieces your agent actually sends
+after filtering, then reserve space for its answer. A different tokenizer will change the estimate.</p></div>
+<details><summary>Reproduce the figures from the public CSV</summary><p>Keep shared first-round successes with a nonempty baseline_tokens value. For each service, divide returned_tokens by baseline_tokens on each URL before taking the median. For the batch ratio sum both columns first.</p></details>
+<div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
+<a href="../data/summary.json">Summary (JSON)</a><a href="../#cw-heading">Estimate API costs</a></div>
+</article>
+<footer><h2>More measurement guides</h2><ul><li><a href="../http-200-extraction-failures/">Why HTTP 200 can hide web scraping failures</a></li><li><a href="../scraping-api-repeatability/">How repeatable are web scraping API results?</a></li><li><a href="../scraping-api-latency/">Web scraping API latency on identical pages</a></li></ul></footer>
+</main>
+</body>
+</html>

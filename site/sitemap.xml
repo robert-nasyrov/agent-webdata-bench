@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/http-200-extraction-failures/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/scraping-api-repeatability/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/scraping-api-latency/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/markdown-token-overhead/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/documentation-extraction-apis/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/javascript-page-extraction-apis/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/web-extraction-failure-modes/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/ecommerce-page-extraction-apis/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/forum-catalog-extraction-apis/</loc></url>
   <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-jina/</loc></url>
   <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-exa/</loc></url>
   <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-scraperapi/</loc></url>
   <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-tavily/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/jina-vs-exa/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/jina-vs-tavily/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/jina-vs-scraperapi/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/exa-vs-tavily/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/exa-vs-scraperapi/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/tavily-vs-scraperapi/</loc></url>
 </urlset>

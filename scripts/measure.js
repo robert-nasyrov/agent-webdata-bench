@@ -3,7 +3,9 @@
   const base = '/agent-webdata-bench/';
   const path = location.pathname.replace(/index\.html$/, '');
   const segment = path.slice(base.length).replace(/\/$/, '');
-  const page = /^firecrawl-vs-(jina|exa|scraperapi|tavily)$/.test(segment) ? segment : 'home';
+  const declared = document.currentScript?.dataset?.report;
+  const page = declared && /^[a-z0-9-]{1,64}$/.test(declared) ? declared :
+    /^firecrawl-vs-(jina|exa|scraperapi|tavily)$/.test(segment) ? segment : 'home';
   const providers = new Set(['firecrawl', 'scraperapi', 'jina', 'exa', 'tavily']);
   const destinations = new Set(['firecrawl.link', 'www.scraperapi.com']);
   const source = () => {
@@ -13,14 +15,15 @@
     if (!ref) return 'direct';
     if (ref === location.hostname) return 'internal';
     const match = /(?:^|\.)(github|reddit|google|bing|yahoo|duckduckgo|yandex|perplexity|chatgpt|claude|dev|linkedin|news\.ycombinator)\.[a-z.]+$/i.exec(ref);
-    return match ? match[1].replace('.', '_') : 'other';
+    if (!match) return 'other';
+    return ({'news.ycombinator':'hn', dev:'devto'})[match[1]] || match[1].toLowerCase();
   };
   let via = 'direct';
   try {
     via = source();
     if (via === 'internal') via = sessionStorage.getItem('awb:source') || via;
     else sessionStorage.setItem('awb:source', via);
-    if (!/^[a-z_]{1,25}$/.test(via)) via = 'other';
+    if (!/^(github|reddit|devto|newsletter|hn|linkedin|bluesky|x|vendor|n8n|direct|internal|google|bing|yahoo|duckduckgo|yandex|perplexity|chatgpt|claude|other)$/.test(via)) via = 'other';
   } catch { /* Storage may be blocked. */ }
   const report = (event, detail = {}) => {
     const data = {event, page, via, ...detail};

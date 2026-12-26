@@ -15,9 +15,15 @@ import yaml
 if __package__:
     from .comparisons import build_comparisons
     from .cost_widget import render_cost_widget
+    from .pair_guides import build_pair_guides
+    from .workload_guides import build_workload_guides
+    from .measurement_guides import build_measurement_guides
 else:
     from comparisons import build_comparisons
     from cost_widget import render_cost_widget
+    from pair_guides import build_pair_guides
+    from workload_guides import build_workload_guides
+    from measurement_guides import build_measurement_guides
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -253,16 +259,27 @@ def render_html(
     repo_url: str = "",
     form_action: str = "",
     comparisons: list[tuple[str, str]] | None = None,
+    studies: list[tuple[str, str]] | None = None,
+    workloads: list[tuple[str, str]] | None = None,
 ) -> str:
     provs = summary.get("providers") or {}
     sorted_provs = sorted(provs.items(), key=lambda kv: -(kv[1].get("success_rate") or 0))
     gen_date = (summary.get("generated_at") or "")[:10]
     url_count = summary.get("url_count", len(urls_meta))
     findings = build_findings(summary, baseline_count)
-    guides = "".join(f'<a class="guide" href="{html.escape(path)}">{html.escape(label)} <span aria-hidden="true">↗</span></a>'
-                     for path, label in (comparisons or []))
-    comparisons_nav = (f'<section class="guides"><h2>Compare two APIs</h2><nav aria-label="Comparisons">{guides}</nav></section>'
-                       if guides else "")
+    def guide_group(name, links):
+        if not links:
+            return ""
+        cards = "".join(f'<a class="guide" href="{html.escape(path)}">{html.escape(label)} <span aria-hidden="true">→</span></a>'
+                        for path, label in links)
+        return f'<h2>{name}</h2><nav aria-label="{name}">{cards}</nav>'
+
+    comparisons_nav = ('<section id="guides" class="guides">' + guide_group("How the APIs performed", studies)
+                       + guide_group("Choose by page type", workloads)
+                       + guide_group("Compare two APIs", comparisons) + '</section>')
+    jumps = ('<nav class="jumps" aria-label="Jump to"><a href="#leaderboard">Results ↓</a>'
+             '<a href="#cw-heading">Cost calculator ↓</a><a href="#guides">Reports and comparisons ↓</a>'
+             '<a href="#method">Methodology ↓</a></nav>')
 
     base_url = site_url.rstrip("/") + "/" if site_url else ""
     json_ld = {
@@ -369,8 +386,10 @@ def render_html(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Agent Web-Data API Benchmark v1 — Live URL-to-Markdown Comparison</title>
-  <meta name="description" content="Independent reproducible benchmark of Firecrawl, Jina Reader, Exa, Tavily, and ScraperAPI across {url_count} unique domains ({total_attempts} live calls): success rate, latency, token overhead, and effective cost per 1,000 successful pages." />
+  <title>Web Scraping API Benchmark | URL to Markdown for AI Agents</title>
+  <meta name="description" content="Compare Firecrawl, Jina Reader, Exa, Tavily and ScraperAPI on {url_count} domains. Explore {total_attempts} requests, latency, missing text, token counts and a cost calculator." />
+  <meta property="og:title" content="Web scraping API benchmark for AI agents" />
+  <meta property="og:description" content="{total_attempts} requests across {url_count} domains. Compare extracted text, speed, token usage and cost on the same pages." />
 {canonical_tag}  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM Summary" />
   <script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>
   <style>
@@ -497,6 +516,10 @@ def render_html(
     .guide {{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:15px; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:10px; font-size:14px; text-decoration:none; font-weight:600 }}
     .guide span, .guide:hover, .affiliate a {{ color:var(--accent) }}
     .guide:hover {{ border-color:var(--accent) }}
+    .jumps {{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:20px }}
+    .jumps a {{ text-decoration:none; font-weight:600; font-size:14px; color:var(--accent) }}
+    .jumps a:hover {{ text-decoration:underline }}
+    [id] {{ scroll-margin-top:16px }}
     .affiliate {{ font-size:13px; color:var(--muted); margin:8px 0 16px }}
     @media (max-width:540px) {{ .wrap {{ padding:20px 14px 32px }} .stats {{ grid-template-columns:1fr 1fr }} .stat {{ padding:10px }} .stat span {{ overflow-wrap:anywhere }} }}
     footer {{ margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }}
@@ -519,6 +542,7 @@ def render_html(
         <div class="stat"><b>{len(sorted_provs)}</b><span>Active providers benchmarked</span></div>
         <div class="stat"><b>{baseline_count}</b><span>Clean baselines (<code>o200k_base</code>)</span></div>
       </div>
+      {jumps}
     </header>
 
     <h2>Overall leaderboard</h2>
@@ -546,8 +570,8 @@ def render_html(
       </table>
     </div>
 
-    {comparisons_nav}
     {render_cost_widget(summary).strip()}
+    {comparisons_nav}
     <h2>Success Rate by Category</h2>
     <div class="table-wrap">
       <table>
@@ -663,7 +687,13 @@ def main(argv: list[str] | None = None) -> int:
         summary, raw_rows = export_public_data(ROOT / args.run, out_dir / "data")
     targets = {pid: pm.get("affiliate_url") or pm.get("pricing_url") or pm.get("docs_url")
                for pid, pm in providers_meta.items()}
-    pages = build_comparisons(out_dir, targets, args.site_url)
+    comparisons = build_comparisons(out_dir, targets, args.site_url)
+    comparisons.extend(build_pair_guides(out_dir, targets, args.site_url))
+    studies = build_measurement_guides(out_dir, targets, args.site_url)
+    workloads = build_workload_guides(out_dir, targets, args.site_url)
+    pages = studies + workloads + comparisons
+    if len(set(path for path, _ in pages)) != len(pages):
+        raise ValueError("Duplicate report URL")
 
     (out_dir / "index.html").write_text(
         render_html(
@@ -675,7 +705,7 @@ def main(argv: list[str] | None = None) -> int:
             site_url=args.site_url,
             repo_url=args.repo_url,
             form_action=args.form_action,
-            comparisons=pages,
+            comparisons=comparisons, studies=studies, workloads=workloads,
         ),
         encoding="utf-8",
     )
@@ -719,11 +749,13 @@ def main(argv: list[str] | None = None) -> int:
         with (out_dir / "robots.txt").open("a", encoding="utf-8") as out:
             out.write(f"\nSitemap: {base}sitemap.xml\n")
         with (out_dir / "llms.txt").open("a", encoding="utf-8") as out:
-            out.write("\n## Matched comparisons\n\n" + "".join(f"- [{label}]({base}{path})\n" for path, label in pages))
+            for heading, group in (("Extraction studies", studies), ("Page types", workloads), ("Matched comparisons", comparisons)):
+                if group:
+                    out.write(f"\n## {heading}\n\n" + "".join(f"- [{label}]({base}{path})\n" for path, label in group))
     for path in [""] + [slug for slug, _ in pages]:
         file = out_dir / path / "index.html"
         prefix = "../" if path else ""
-        snippet = f'<script defer src="{prefix}measure.js"></script>'
+        snippet = f'<script defer src="{prefix}measure.js" data-report="{html.escape(path.rstrip("/") or "home")}"></script>'
         file.write_text(file.read_text(encoding="utf-8").replace("</head>", snippet + "\n</head>"), encoding="utf-8")
     (out_dir / "measure.js").write_bytes((ROOT / "scripts/measure.js").read_bytes())
     print(f"site built -> {out_dir} ({len(raw_rows)} attempts, {baseline_count} baselines)")

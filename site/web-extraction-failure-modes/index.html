@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web extraction failure modes | 5 APIs tested on 7 pages</title>
+  <meta name="description" content="Firecrawl passed 6 of 7 first-round checks. What happens when a web data API returns HTTP 200 without the requested text?">
+  <link rel="canonical" href="https://robert-nasyrov.github.io/agent-webdata-bench/web-extraction-failure-modes/">
+  <style>
+:root { color-scheme:dark; --bg:#0c0f14; --panel:#141922; --text:#e8edf5; --line:#2b3444;
+        --muted:#a5b2c7; --a:#4dd0a8; --b:#b0b6ff; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif }
+main { max-width:960px; margin:auto; padding:28px 20px 52px }
+nav,.links { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; font-size:14px }
+nav { justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:14px }
+a { color:var(--a); text-underline-offset:4px }
+a:hover { color:white }
+:focus-visible { outline:3px solid #f4b740; outline-offset:4px }
+h1,h2 { line-height:1.15; letter-spacing:-.025em; margin:30px 0 12px }
+h1 { font-size:clamp(29px,5vw,44px) }
+h2 { font-size:22px }
+p { margin:12px 0; max-width:80ch }
+.muted,time { color:var(--muted); font-size:14px }
+.topic { margin:0 0 20px; font-size:18px; color:var(--muted) }
+.panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden }
+table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums; table-layout:fixed }
+td,th { padding:11px 16px; text-align:right; vertical-align:middle; overflow-wrap:anywhere }
+tr+tr,tbody { border-top:1px solid var(--line) }
+th:first-child { text-align:left; width:40%; font-weight:400 }
+thead { color:var(--muted) }
+thead th:nth-child(2), .bars td:nth-child(2) { color:var(--a) }
+thead th:last-child, .bars td:last-child { color:var(--b) }
+strong { display:block; font-size:clamp(20px,3.1vw,31px); letter-spacing:-.025em }
+.track { display:block; background:#323e50; height:5px; border-radius:3px; margin-top:5px }
+.track i { display:block; height:100%; border-radius:3px; background:currentColor }
+.btn { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:8px;
+       font-weight:600; text-decoration:none }
+.btn:last-child { color:var(--b) }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
+@media(max-width:560px) {
+  main { padding:16px 12px 36px }
+  table { font-size:13px }
+  td,th { padding:9px 6px }
+  th:first-child { width:36% }
+  .links { gap:12px }
+  .btn { padding:10px }
+}
+
+.scores th:first-child {width:31%}
+.matrix th:first-child {width:23%}
+.matrix th,.matrix td {padding:10px 7px}
+thead th:nth-child(2),thead th:last-child {color:inherit}
+.hits {display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}
+.hits i {display:block;background:var(--a);height:10px;width:5px;border-radius:2px}
+.hits .miss {background:#ffab83}
+.signal {font-variant-numeric:tabular-nums;white-space:nowrap}
+.result {border-left:3px solid var(--a);padding:3px 0 3px 16px;margin:20px 0}
+.result b {color:var(--a)}
+@media(max-width:740px){
+ .matrix,.matrix tbody,.matrix tr,.matrix td,.matrix th {display:block;width:100%}
+ .matrix thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .matrix th:first-child {width:100%;color:var(--a);font-weight:600;padding:10px 14px 5px}
+ .matrix td {display:flex;justify-content:space-between;padding:3px 14px}
+ .matrix td::before {content:attr(data-name);color:var(--muted)}
+ .matrix td:last-child {padding-bottom:10px}
+}
+</style>
+<script defer src="../measure.js" data-report="web-extraction-failure-modes"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Benchmark"><a href="../#guides">← Benchmark guides</a>
+    <time datetime="2026-12-25">2026-12-25</time></nav>
+  <h1>Web extraction failure modes</h1>
+  <p class="topic">What happens when a web data API returns HTTP 200 without the requested text?</p>
+  <p class="result"><b>Firecrawl</b> passed <b>6/7</b> checks in the first round.
+    All five services passed on 0 of the seven pages in that round.</p>
+  <h2>Same seven URLs, one call per service</h2>
+  <div class="panel"><table class="scores" aria-label="Matched results and separate repeats">
+    <thead><tr><th scope="col">API</th><th scope="col">Round 1</th>
+    <th scope="col">Median time¹</th><th scope="col">Rounds 2–3</th></tr></thead>
+    <tbody><tr><th scope="row">Firecrawl</th><td>6/7</td><td>3.77 s</td><td>11/14</td></tr><tr><th scope="row">Exa Contents</th><td>3/7</td><td>2.97 s</td><td>7/14</td></tr><tr><th scope="row">ScraperAPI</th><td>3/7</td><td>18.50 s</td><td>—</td></tr><tr><th scope="row">Tavily Extract</th><td>2/7</td><td>0.66 s</td><td>4/14</td></tr><tr><th scope="row">Jina Reader</th><td>1/7</td><td>5.33 s</td><td>4/14</td></tr></tbody>
+  </table></div>
+  <p class="muted">¹ Median time uses successful first-round calls only. The final column counts
+    follow-up calls to the same pages. ScraperAPI exhausted its trial credits after one complete round.
+    Request timing and cache settings varied across services.</p>
+  <h2>Count missing content separately from transport errors</h2>
+  <p>Across 91 calls, 45 returned HTTP 200 with no detected challenge and still missed at least one required phrase. On Apartments.com, Firecrawl passed 2/3 checks for the selected headline. Saving only the response status would hide changes in what reached a downstream model.</p>
+  <h2>Results for each page</h2>
+  <p class="muted">Each fraction shows passes per attempt. The marks follow the order of calls.
+    Green means pass and orange means miss. A miss includes errors and incomplete text.</p>
+  <div class="panel"><table class="matrix" aria-label="All trials by page and service">
+    <thead><tr><th scope="col">Page</th><th scope="col">Firecrawl</th><th scope="col">Jina Reader</th><th scope="col">Exa Contents</th><th scope="col">ScraperAPI</th><th scope="col">Tavily Extract</th></tr></thead>
+    <tbody><tr data-target="cf-apartments-home"><th scope="row">Apartments.com</th><td data-name="Firecrawl"><span class="signal" title="pass, pass, miss">2/3<span class="hits" role="img" aria-label="pass, pass, miss"><i></i><i></i><i class="miss"></i></span></span></td><td data-name="Jina Reader"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td><td data-name="Exa Contents"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td><td data-name="ScraperAPI"><span class="signal" title="miss">0/1<span class="hits" role="img" aria-label="miss"><i class="miss"></i></span></span></td><td data-name="Tavily Extract"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td></tr><tr data-target="cf-g2-home"><th scope="row">G2</th><td data-name="Firecrawl"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td><td data-name="Jina Reader"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td><td data-name="Exa Contents"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td><td data-name="ScraperAPI"><span class="signal" title="pass">1/1<span class="hits" role="img" aria-label="pass"><i></i></span></span></td><td data-name="Tavily Extract"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td></tr><tr data-target="cf-glassdoor-home"><th scope="row">Glassdoor</th><td data-name="Firecrawl"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td><td data-name="Jina Reader"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td><td data-name="Exa Contents"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td><td data-name="ScraperAPI"><span class="signal" title="pass">1/1<span class="hits" role="img" aria-label="pass"><i></i></span></span></td><td data-name="Tavily Extract"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td></tr><tr data-target="cf-indeed-home"><th scope="row">Indeed</th><td data-name="Firecrawl"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td><td data-name="Jina Reader"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td><td data-name="Exa Contents"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td><td data-name="ScraperAPI"><span class="signal" title="miss">0/1<span class="hits" role="img" aria-label="miss"><i class="miss"></i></span></span></td><td data-name="Tavily Extract"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td></tr><tr data-target="cf-realtor-home"><th scope="row">Realtor.com</th><td data-name="Firecrawl"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td><td data-name="Jina Reader"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td><td data-name="Exa Contents"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td><td data-name="ScraperAPI"><span class="signal" title="miss">0/1<span class="hits" role="img" aria-label="miss"><i class="miss"></i></span></span></td><td data-name="Tavily Extract"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td></tr><tr data-target="cf-tripadvisor-home"><th scope="row">Tripadvisor</th><td data-name="Firecrawl"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td><td data-name="Jina Reader"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td><td data-name="Exa Contents"><span class="signal" title="miss, miss, pass">1/3<span class="hits" role="img" aria-label="miss, miss, pass"><i class="miss"></i><i class="miss"></i><i></i></span></span></td><td data-name="ScraperAPI"><span class="signal" title="miss">0/1<span class="hits" role="img" aria-label="miss"><i class="miss"></i></span></span></td><td data-name="Tavily Extract"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td></tr><tr data-target="cf-trustpilot-openai"><th scope="row">Trustpilot</th><td data-name="Firecrawl"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td><td data-name="Jina Reader"><span class="signal" title="miss, pass, pass">2/3<span class="hits" role="img" aria-label="miss, pass, pass"><i class="miss"></i><i></i><i></i></span></span></td><td data-name="Exa Contents"><span class="signal" title="pass, pass, pass">3/3<span class="hits" role="img" aria-label="pass, pass, pass"><i></i><i></i><i></i></span></span></td><td data-name="ScraperAPI"><span class="signal" title="pass">1/1<span class="hits" role="img" aria-label="pass"><i></i></span></span></td><td data-name="Tavily Extract"><span class="signal" title="miss, miss, miss">0/3<span class="hits" role="img" aria-label="miss, miss, miss"><i class="miss"></i><i class="miss"></i><i class="miss"></i></span></span></td></tr></tbody>
+  </table></div>
+  <h2>What to test on your own URLs</h2>
+  <p>Track access refusals, transport failures and missing text separately. Stop on denied access. Prefer an authorized feed or a licensed data source for recurring use. When content checks fail, keep the last verified value with its timestamp or report it unavailable.</p>
+  <p>These pages returned a refusal or rate limit in the direct preflight. A missing phrase can also reflect a regional variant, an edit or formatting. The counts cannot identify a specific protection system or establish permission to collect the data.</p>
+  <p class="muted">A pass requires HTTP 2xx, no detected challenge and all preselected phrases.
+    These seven examples are a small sample. The phrase checks measure a subset of the text and
+    cannot establish the completeness of a page. In the CSV, filter the category column by
+    <code>cloudflare</code> and select attempt 1 to reproduce the matched round.</p>
+  <div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
+    <a href="https://github.com/robert-nasyrov/agent-webdata-bench/blob/372b2f098fc18e8898f9a4a7bdff70ad11cc368f/registry/urls_v1.yaml">Source URLs and phrases</a><a href="../#cw-heading">Estimate API costs</a></div>
+  <h2>Explore the five APIs</h2>
+  <p class="muted">Purchases through the Firecrawl and ScraperAPI links may earn us a commission.
+    The same scoring rules apply to every provider.</p>
+  <div class="links"><a class="btn" data-provider="firecrawl" href="https://firecrawl.link/robert-nasyrov" rel="sponsored noopener" target="_blank">Firecrawl ↗</a><a class="btn" data-provider="jina" href="https://jina.ai/reader/#pricing" rel="sponsored noopener" target="_blank">Jina Reader ↗</a><a class="btn" data-provider="exa" href="https://exa.ai/pricing" rel="sponsored noopener" target="_blank">Exa Contents ↗</a><a class="btn" data-provider="scraperapi" href="https://www.scraperapi.com/pricing?fp_ref=robert-42f3a5" rel="sponsored noopener" target="_blank">ScraperAPI ↗</a><a class="btn" data-provider="tavily" href="https://tavily.com/pricing" rel="sponsored noopener" target="_blank">Tavily Extract ↗</a></div>
+  <footer><div class="links"><a href="../documentation-extraction-apis/">Documentation extraction APIs</a><a href="../javascript-page-extraction-apis/">JavaScript page extraction APIs</a><a href="../ecommerce-page-extraction-apis/">E-commerce page extraction APIs</a><a href="../forum-catalog-extraction-apis/">Forum and catalog extraction APIs</a></div></footer>
+</main>
+</body>
+</html>

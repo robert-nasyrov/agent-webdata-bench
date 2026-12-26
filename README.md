@@ -1,9 +1,45 @@
-# agent-webdata-bench
+# Web scraping API benchmark for AI agents
 
 [Agent Web-Data API Benchmark](https://robert-nasyrov.github.io/agent-webdata-bench/) compares
 five URL-to-Markdown APIs across 35 domains. The December 25, 2026 release contains
 455 measured attempts. Firecrawl and ScraperAPI links may earn a commission.
 All five providers use the same success criteria.
+
+**135 of 446 HTTP 200 responses failed our content check.** In 90 cases the service returned
+text without a recorded error or detected challenge, but a required phrase was missing.
+Those 90 attempts cover 19 distinct URLs. Phrase matching can miss text after changes in formatting.
+
+[Inspect a site and round](https://robert-nasyrov.github.io/agent-webdata-bench/http-200-extraction-failures/?utm_source=github&utm_medium=referral&utm_campaign=first100#explorer) ·
+[Browse all 19 reports](https://robert-nasyrov.github.io/agent-webdata-bench/?utm_source=github&utm_medium=referral&utm_campaign=first100#guides) ·
+[Raw CSV](site/data/attempts.csv) · [Reference phrases](registry/urls_v1.yaml)
+
+| Question | Compare on the same inputs |
+|---|---|
+| Would another attempt help? | [Round-to-round changes on 140 service and URL pairs](https://robert-nasyrov.github.io/agent-webdata-bench/scraping-api-repeatability/) |
+| How quickly does usable text arrive? | [Latency on the ten shared first-round successes](https://robert-nasyrov.github.io/agent-webdata-bench/scraping-api-latency/) |
+| Will it fit the model context? | [Markdown token counts for nine shared references](https://robert-nasyrov.github.io/agent-webdata-bench/markdown-token-overhead/) |
+| Does the page type matter? | [Documentation](https://robert-nasyrov.github.io/agent-webdata-bench/documentation-extraction-apis/), [JavaScript apps](https://robert-nasyrov.github.io/agent-webdata-bench/javascript-page-extraction-apis/), [storefronts](https://robert-nasyrov.github.io/agent-webdata-bench/ecommerce-page-extraction-apis/), [forums and catalogs](https://robert-nasyrov.github.io/agent-webdata-bench/forum-catalog-extraction-apis/) and [access challenges](https://robert-nasyrov.github.io/agent-webdata-bench/web-extraction-failure-modes/) |
+
+### Reproduce the HTTP 200 breakdown
+
+Run this from the repository root. It reads the published CSV locally and makes no network calls.
+
+```python
+import csv
+from collections import Counter
+
+with open("site/data/attempts.csv", encoding="utf-8-sig", newline="") as source:
+    rows = [r for r in csv.DictReader(source) if r["http_status"] == "200"]
+misses = [r for r in rows if r["success"] == "False"]
+counts = Counter("challenge" if r["blocked"] == "True" else
+                 "error" if r["error"] else "missing phrase" for r in misses)
+print(len(rows), len(misses), counts)
+```
+
+Expected output is 446 responses, 135 failed checks, 2 challenges, 43 recorded errors and 90 missing-phrase cases.
+ScraperAPI completed one round. The other four services each completed three. Counts include repeated calls.
+
+### Cost and matched comparisons
 
 Compare Firecrawl with [Jina Reader](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-jina/),
 [Exa](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-exa/),

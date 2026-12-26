@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How repeatable are web scraping API results? | Agent Web-Data Benchmark</title>
+<meta name="description" content="Across three rounds, 7 of 140 service and URL pairs changed outcome. 91 passed all three checks and 42 failed every time.">
+<meta property="og:title" content="How repeatable are web scraping API results?">
+<meta property="og:description" content="Across three rounds, 7 of 140 service and URL pairs changed outcome. 91 passed all three checks and 42 failed every time.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://robert-nasyrov.github.io/agent-webdata-bench/scraping-api-repeatability/"><meta property="og:url" content="https://robert-nasyrov.github.io/agent-webdata-bench/scraping-api-repeatability/">
+<style>
+:root { color-scheme:dark; --bg:#0c0f14; --panel:#141922; --text:#e8edf5; --line:#2b3444;
+        --muted:#a5b2c7; --a:#4dd0a8; --b:#b0b6ff; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif }
+main { max-width:960px; margin:auto; padding:28px 20px 52px }
+nav,.links { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; font-size:14px }
+nav { justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:14px }
+a { color:var(--a); text-underline-offset:4px }
+a:hover { color:white }
+:focus-visible { outline:3px solid #f4b740; outline-offset:4px }
+h1,h2 { line-height:1.15; letter-spacing:-.025em; margin:30px 0 12px }
+h1 { font-size:clamp(29px,5vw,44px) }
+h2 { font-size:22px }
+p { margin:12px 0; max-width:80ch }
+.muted,time { color:var(--muted); font-size:14px }
+.topic { margin:0 0 20px; font-size:18px; color:var(--muted) }
+.panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden }
+table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums; table-layout:fixed }
+td,th { padding:11px 16px; text-align:right; vertical-align:middle; overflow-wrap:anywhere }
+tr+tr,tbody { border-top:1px solid var(--line) }
+th:first-child { text-align:left; width:40%; font-weight:400 }
+thead { color:var(--muted) }
+thead th:nth-child(2), .bars td:nth-child(2) { color:var(--a) }
+thead th:last-child, .bars td:last-child { color:var(--b) }
+strong { display:block; font-size:clamp(20px,3.1vw,31px); letter-spacing:-.025em }
+.track { display:block; background:#323e50; height:5px; border-radius:3px; margin-top:5px }
+.track i { display:block; height:100%; border-radius:3px; background:currentColor }
+.btn { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:8px;
+       font-weight:600; text-decoration:none }
+.btn:last-child { color:var(--b) }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
+@media(max-width:560px) {
+  main { padding:16px 12px 36px }
+  table { font-size:13px }
+  td,th { padding:9px 6px }
+  th:first-child { width:36% }
+  .links { gap:12px }
+  .btn { padding:10px }
+}
+
+.note {padding:18px 20px; border-left:3px solid var(--a); background:var(--panel);
+       border-radius:0 10px 10px 0; margin:22px 0}
+.note p:first-child {margin-top:0}
+.note p:last-child {margin-bottom:0}
+code {overflow-wrap:anywhere; color:var(--b)}
+details {margin:18px 0}
+summary {cursor:pointer; font-weight:600; color:var(--a)}
+.panel th:first-child {width:32%}
+thead th:last-child,thead th:nth-child(2) {color:var(--muted)}
+td:nth-child(2) {color:var(--a); font-weight:600}
+h1 {max-width:24ch}
+.probe {padding:18px 0}
+.probe select {font:inherit;background:var(--panel);padding:8px;border:1px solid var(--line);
+               border-radius:6px;max-width:100%;color:var(--text)}
+.probe label {display:grid;gap:6px;color:var(--muted);font-size:14px}
+.probe .choices {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.probe .result {overflow-wrap:anywhere}
+.probe td:nth-child(2) {color:inherit}
+.probe td.good {color:var(--a)}
+.probe td.bad {color:#f9c674}
+@media(max-width:490px){.probe .choices {grid-template-columns:minmax(0,1fr)}}
+li {padding:4px 0}
+@media(max-width:420px){.panel td,.panel th{padding:9px 4px;font-size:12px}}
+</style>
+<script defer src="../measure.js" data-report="scraping-api-repeatability"></script>
+</head>
+<body>
+<main>
+<nav aria-label="Benchmark"><a href="../#guides">← All benchmark guides</a>
+<time datetime="2026-12-25">2026-12-25</time></nav>
+<article>
+<h1>How repeatable are web scraping API results?</h1>
+<p class="topic">Across three rounds, 7 of 140 service and URL pairs changed outcome. 91 passed all three checks and 42 failed every time.</p>
+
+<p>Imagine running an extraction once and accepting any page that passes.
+That would hide the <b>3 first-round successes</b> that failed at least once later.
+A three-round check makes these changes visible.</p>
+<div class="panel"><table aria-label="Three-round extraction outcomes"><thead><tr><th scope="col">Service</th><th scope="col">3 passes</th><th scope="col">1–2 passes</th><th scope="col">0 passes</th></tr></thead><tbody><tr><th scope="row">Firecrawl</th><td>29</td><td>2</td><td>4</td></tr><tr><th scope="row">Jina Reader</th><td>21</td><td>3</td><td>11</td></tr><tr><th scope="row">Exa Contents</th><td>23</td><td>1</td><td>11</td></tr><tr><th scope="row">Tavily Extract</th><td>18</td><td>1</td><td>16</td></tr></tbody></table></div>
+<p class="muted">Each service ran the same 35 URLs in three successive rounds.
+ScraperAPI had just one complete round, so we cannot estimate its repeatability.</p>
+<h2>Every result that changed</h2>
+<div class="panel"><table aria-label="Changed results in chronological order"><thead><tr><th scope="col">Service</th><th scope="col">Page</th><th scope="col">Rounds 1 → 3</th></tr></thead><tbody><tr><th scope="row">Firecrawl</th><td>apartments.com</td><td>Pass · Pass · Miss</td></tr><tr><th scope="row">Firecrawl</th><td>etsy.com</td><td>Pass · Miss · Pass</td></tr><tr><th scope="row">Jina Reader</th><td>trustpilot.com</td><td>Miss · Pass · Pass</td></tr><tr><th scope="row">Jina Reader</th><td>discord.com</td><td>Pass · Miss · Pass</td></tr><tr><th scope="row">Jina Reader</th><td>walmart.com</td><td>Miss · Miss · Pass</td></tr><tr><th scope="row">Exa Contents</th><td>tripadvisor.com</td><td>Miss · Miss · Pass</td></tr><tr><th scope="row">Tavily Extract</th><td>lobste.rs</td><td>Miss · Pass · Pass</td></tr></tbody></table></div>
+<p>Each round required a 2xx response, no detected challenge and all expected phrases.
+A service can return different text on every call and still pass all three times.
+Page edits, network errors and caching could all affect the sequence.</p>
+<div class="note"><p><b>How often did another attempt help?</b></p>
+<p>Of 46 first-round failures, 4 passed at least once later.
+These were scheduled measurements with other requests in between. An immediate retry could behave differently.</p></div>
+<h2>Design a retry test</h2>
+<p>Start with a fixed set of pages and record which fields you require. Separate temporary network failures
+from stable gaps in the text. For each additional attempt track the number of new usable pages,
+elapsed time and billable calls. A repeated valid response that omits the same field is a reason to inspect
+your extraction settings.</p>
+<details><summary>Reproduce the figures from the public CSV</summary><p>Group by provider and url_id. Require exactly one observation at each of attempt 1, 2 and 3, then count success=True. A count of one or two signals a change.</p></details>
+<div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
+<a href="../data/summary.json">Summary (JSON)</a><a href="../#cw-heading">Estimate API costs</a></div>
+</article>
+<footer><h2>More measurement guides</h2><ul><li><a href="../http-200-extraction-failures/">Why HTTP 200 can hide web scraping failures</a></li><li><a href="../scraping-api-latency/">Web scraping API latency on identical pages</a></li><li><a href="../markdown-token-overhead/">URL-to-Markdown token overhead for AI agents</a></li></ul></footer>
+</main>
+</body>
+</html>

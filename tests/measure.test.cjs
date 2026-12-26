@@ -11,7 +11,7 @@ function visit(options = {}) {
   const form = {action: 'https://formspree.io/f/example', style: {}, checkValidity: () => options.valid !== false,
     querySelector: () => button, addEventListener: (k, cb) => { listeners[k] = cb; },
     reset: () => resets.push(true)};
-  const document = {referrer: options.referrer || '', addEventListener: form.addEventListener,
+  const document = {referrer: options.referrer || '', currentScript:{dataset:{report: options.report}}, addEventListener: form.addEventListener,
     querySelector: () => options.noForm ? null : form, getElementById: () => status};
   const location = new URL('https://robert-nasyrov.github.io/agent-webdata-bench/' + (options.extra || ''));
   const window = {fetch: options.send || (() => {throw Error('unexpected POST')})};
@@ -24,6 +24,17 @@ const click = (provider, href, button = 0) => ({
   target: {closest: () => Object.assign(new URL(href), {dataset: {provider}})}
 });
 const submit = {preventDefault() {}};
+test('report names and referral channels never include free-form user inputs', () => {
+  const one = visit({report:'http-200-extraction-failures',extra:'http-200-extraction-failures/?email=user@example.com',
+                     referrer:'https://dev.to/example/private?q=secret'});
+  assert.equal(one.events[0].page,'http-200-extraction-failures');
+  assert.equal(one.events[0].via,'devto');
+  const two = visit({report:'test@example.org',extra:'email@example.com/?utm_source=unknown',
+                     referrer:'https://news.ycombinator.com/item?id=1'});
+  assert.equal(two.events[0].page,'home');
+  assert.equal(two.events[0].via,'hn');
+  assert.doesNotMatch(JSON.stringify([one.events,two.events]),/secret|example|@|[?=]/);
+});
 test('one page view, middle click and normal clicks, with no raw URL or email', () => {
   const {listeners:l, events} = visit({noForm:true, extra:'firecrawl-vs-jina/?utm_source=github&email=secret@example.org'});
   l.click(click('firecrawl', 'https://firecrawl.link/example'));

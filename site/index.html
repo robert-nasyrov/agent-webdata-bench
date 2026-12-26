@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Agent Web-Data API Benchmark v1 — Live URL-to-Markdown Comparison</title>
-  <meta name="description" content="Independent reproducible benchmark of Firecrawl, Jina Reader, Exa, Tavily, and ScraperAPI across 35 unique domains (455 live calls): success rate, latency, token overhead, and effective cost per 1,000 successful pages." />
+  <title>Web Scraping API Benchmark | URL to Markdown for AI Agents</title>
+  <meta name="description" content="Compare Firecrawl, Jina Reader, Exa, Tavily and ScraperAPI on 35 domains. Explore 455 requests, latency, missing text, token counts and a cost calculator." />
+  <meta property="og:title" content="Web scraping API benchmark for AI agents" />
+  <meta property="og:description" content="455 requests across 35 domains. Compare extracted text, speed, token usage and cost on the same pages." />
   <link rel="canonical" href="https://robert-nasyrov.github.io/agent-webdata-bench/" />
   <link rel="alternate" type="text/plain" href="llms.txt" title="LLM Summary" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Agent Web-Data API Benchmark v1", "description": "Live reproducible benchmark of AI web-data extraction APIs across 35 unique domains (455 live attempts): success rate, latency, token overhead, and effective cost per 1,000 successful pages.", "dateModified": "2026-12-25", "measurementTechnique": "Round-robin live HTTP API requests, pre-registered anchor recall, tiktoken o200k_base token overhead against cleaned HTML baselines.", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://robert-nasyrov.github.io/agent-webdata-bench/data/summary.json"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://robert-nasyrov.github.io/agent-webdata-bench/data/attempts.csv"}], "url": "https://robert-nasyrov.github.io/agent-webdata-bench/"}</script>
@@ -132,12 +134,16 @@
     .guide { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:15px; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:10px; font-size:14px; text-decoration:none; font-weight:600 }
     .guide span, .guide:hover, .affiliate a { color:var(--accent) }
     .guide:hover { border-color:var(--accent) }
+    .jumps { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:20px }
+    .jumps a { text-decoration:none; font-weight:600; font-size:14px; color:var(--accent) }
+    .jumps a:hover { text-decoration:underline }
+    [id] { scroll-margin-top:16px }
     .affiliate { font-size:13px; color:var(--muted); margin:8px 0 16px }
     @media (max-width:540px) { .wrap { padding:20px 14px 32px } .stats { grid-template-columns:1fr 1fr } .stat { padding:10px } .stat span { overflow-wrap:anywhere } }
     footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     code { background: #1e2633; padding: 2px 5px; border-radius: 4px; font-size: 12px; }
   </style>
-<script defer src="measure.js"></script>
+<script defer src="measure.js" data-report="home"></script>
 </head>
 <body>
   <div class="wrap">
@@ -155,6 +161,7 @@
         <div class="stat"><b>5</b><span>Active providers benchmarked</span></div>
         <div class="stat"><b>15</b><span>Clean baselines (<code>o200k_base</code>)</span></div>
       </div>
+      <nav class="jumps" aria-label="Jump to"><a href="#leaderboard">Results ↓</a><a href="#cw-heading">Cost calculator ↓</a><a href="#guides">Reports and comparisons ↓</a><a href="#method">Methodology ↓</a></nav>
     </header>
 
     <h2>Overall leaderboard</h2>
@@ -242,7 +249,6 @@
       </table>
     </div>
 
-    <section class="guides"><h2>Compare two APIs</h2><nav aria-label="Comparisons"><a class="guide" href="firecrawl-vs-jina/">Firecrawl vs Jina Reader <span aria-hidden="true">↗</span></a><a class="guide" href="firecrawl-vs-exa/">Firecrawl vs Exa Contents <span aria-hidden="true">↗</span></a><a class="guide" href="firecrawl-vs-scraperapi/">Firecrawl vs ScraperAPI <span aria-hidden="true">↗</span></a><a class="guide" href="firecrawl-vs-tavily/">Firecrawl vs Tavily Extract <span aria-hidden="true">↗</span></a></nav></section>
     <section id="cost-calculator" aria-labelledby="cw-heading">
       <style>
         #cost-calculator .cw-inputs, #cost-calculator .cw-row {
@@ -359,6 +365,7 @@
         })();
       </script>
     </section>
+    <section id="guides" class="guides"><h2>How the APIs performed</h2><nav aria-label="How the APIs performed"><a class="guide" href="http-200-extraction-failures/">Why HTTP 200 can hide web scraping failures <span aria-hidden="true">→</span></a><a class="guide" href="scraping-api-repeatability/">How repeatable are web scraping API results? <span aria-hidden="true">→</span></a><a class="guide" href="scraping-api-latency/">Web scraping API latency on identical pages <span aria-hidden="true">→</span></a><a class="guide" href="markdown-token-overhead/">URL-to-Markdown token overhead for AI agents <span aria-hidden="true">→</span></a></nav><h2>Choose by page type</h2><nav aria-label="Choose by page type"><a class="guide" href="documentation-extraction-apis/">Documentation extraction APIs <span aria-hidden="true">→</span></a><a class="guide" href="javascript-page-extraction-apis/">JavaScript page extraction APIs <span aria-hidden="true">→</span></a><a class="guide" href="web-extraction-failure-modes/">Web extraction failure modes <span aria-hidden="true">→</span></a><a class="guide" href="ecommerce-page-extraction-apis/">E-commerce page extraction APIs <span aria-hidden="true">→</span></a><a class="guide" href="forum-catalog-extraction-apis/">Forum and catalog extraction APIs <span aria-hidden="true">→</span></a></nav><h2>Compare two APIs</h2><nav aria-label="Compare two APIs"><a class="guide" href="firecrawl-vs-jina/">Firecrawl vs Jina Reader <span aria-hidden="true">→</span></a><a class="guide" href="firecrawl-vs-exa/">Firecrawl vs Exa Contents <span aria-hidden="true">→</span></a><a class="guide" href="firecrawl-vs-scraperapi/">Firecrawl vs ScraperAPI <span aria-hidden="true">→</span></a><a class="guide" href="firecrawl-vs-tavily/">Firecrawl vs Tavily Extract <span aria-hidden="true">→</span></a><a class="guide" href="jina-vs-exa/">Jina Reader vs Exa Contents <span aria-hidden="true">→</span></a><a class="guide" href="jina-vs-tavily/">Jina Reader vs Tavily Extract <span aria-hidden="true">→</span></a><a class="guide" href="jina-vs-scraperapi/">Jina Reader vs ScraperAPI <span aria-hidden="true">→</span></a><a class="guide" href="exa-vs-tavily/">Exa Contents vs Tavily Extract <span aria-hidden="true">→</span></a><a class="guide" href="exa-vs-scraperapi/">Exa Contents vs ScraperAPI <span aria-hidden="true">→</span></a><a class="guide" href="tavily-vs-scraperapi/">Tavily Extract vs ScraperAPI <span aria-hidden="true">→</span></a></nav></section>
     <h2>Success Rate by Category</h2>
     <div class="table-wrap">
       <table>

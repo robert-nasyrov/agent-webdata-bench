@@ -1,0 +1,66 @@
+"""Rebuild and inspect every public report without leaving the machine."""
+import csv
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from xml.etree import ElementTree
+
+from bs4 import BeautifulSoup
+from scripts.build_site import main, ROOT
+from scripts.weekly_check import BASE, check_links
+import yaml
+
+
+class PublishedSite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        output = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(output.cleanup)
+        cls.site = Path(output.name)
+        main(['--from-public', '--out', str(cls.site)])
+        cls.pages = {p.relative_to(cls.site).as_posix().removesuffix("index.html"):
+                     BeautifulSoup(p.read_bytes(), 'html.parser')
+                     for p in cls.site.rglob('index.html')}
+
+    def test_every_report_discoverable(self):
+        self.assertEqual(len(self.pages), 20)
+        root = ElementTree.parse(self.site / 'sitemap.xml')
+        listed = [n.text for n in root.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        self.assertCountEqual(listed, [BASE+url for url in self.pages])
+        self.assertCountEqual([a['href'] for a in self.pages[''].select('#guides a')],
+                              [url for url in self.pages if url])
+        meta = yaml.safe_load((ROOT / 'registry/providers.yaml').read_bytes())
+        self.assertEqual(check_links(self.site, {p['id']:p for p in meta['providers']}), [])
+        self.assertEqual(len({doc.title.text for doc in self.pages.values()}), len(self.pages))
+        self.assertEqual(len({doc.select_one('meta[name="description"]')['content']
+                              for doc in self.pages.values()}),len(self.pages))
+        for path, doc in self.pages.items():
+            with self.subTest(path=path):
+                self.assertEqual(len(doc.select('h1')), 1)
+                self.assertEqual([t['href'] for t in doc.select('link[rel="canonical"]')], [BASE + path])
+                self.assertEqual([t['data-report'] for t in doc.select('script[src$="measure.js"]')],
+                                 [path.rstrip('/') or 'home'])
+                self.assertIn(BASE+path, (self.site / 'llms.txt').read_text('utf-8'))
+                for link in doc.select('a[data-provider="firecrawl"], a[data-provider="scraperapi"]'):
+                    self.assertIn("sponsored", link.get('rel',[]))
+        for filename in self.site.rglob('*'):
+            if filename.is_file():
+                actual = ROOT / 'site' / filename.relative_to(self.site)
+                self.assertEqual(filename.read_text('utf-8'), actual.read_text('utf-8'), str(actual))
+
+    def test_all_explorer_cells(self):
+        data = json.loads(self.pages['http-200-extraction-failures/'].select_one('#probe-data').string)
+        self.assertEqual(len(data),35)
+        with (self.site / 'data/attempts.csv').open(encoding='utf-8-sig', newline='') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows),455)
+        self.assertEqual(sum(row[1] == 'No run' for rounds in data.values()
+                             for sample in rounds for row in sample),70)
+        for row in rows:
+            found = next(entry for entry in data[row['url_id']][int(row['attempt'])-1]
+                         if entry[0].split()[0].lower() == row['provider'])
+            self.assertEqual(found[1], row['http_status'] or '—')
+            self.assertEqual(found[2] == 'Pass',row['success'] == 'True')
+            if row['returned_tokens']:
+                self.assertEqual(int(found[3].replace(',', '')),int(row['returned_tokens']))

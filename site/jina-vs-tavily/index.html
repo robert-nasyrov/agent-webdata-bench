@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jina Reader vs Tavily Extract | Time to usable app text</title>
+  <meta name="description" content="Jina Reader vs Tavily Extract on 35 URLs. Jina Reader passed 20/21 client-rendered apps checks and Tavily Extract passed 6/21. Compare response times and token counts.">
+  <meta property="og:title" content="Jina Reader vs Tavily Extract | Time to usable app text">
+  <meta property="og:description" content="Jina Reader vs Tavily Extract on 35 URLs. Jina Reader passed 20/21 client-rendered apps checks and Tavily Extract passed 6/21. Compare response times and token counts.">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://robert-nasyrov.github.io/agent-webdata-bench/jina-vs-tavily/">
+  <meta property="og:url" content="https://robert-nasyrov.github.io/agent-webdata-bench/jina-vs-tavily/">
+  <style>
+:root { color-scheme:dark; --bg:#0c0f14; --panel:#141922; --text:#e8edf5; --line:#2b3444;
+        --muted:#a5b2c7; --a:#4dd0a8; --b:#b0b6ff; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif }
+main { max-width:960px; margin:auto; padding:28px 20px 52px }
+nav,.links { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; font-size:14px }
+nav { justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:14px }
+a { color:var(--a); text-underline-offset:4px }
+a:hover { color:white }
+:focus-visible { outline:3px solid #f4b740; outline-offset:4px }
+h1,h2 { line-height:1.15; letter-spacing:-.025em; margin:30px 0 12px }
+h1 { font-size:clamp(29px,5vw,44px) }
+h2 { font-size:22px }
+p { margin:12px 0; max-width:80ch }
+.muted,time { color:var(--muted); font-size:14px }
+.topic { margin:0 0 20px; font-size:18px; color:var(--muted) }
+.panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden }
+table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums; table-layout:fixed }
+td,th { padding:11px 16px; text-align:right; vertical-align:middle; overflow-wrap:anywhere }
+tr+tr,tbody { border-top:1px solid var(--line) }
+th:first-child { text-align:left; width:40%; font-weight:400 }
+thead { color:var(--muted) }
+thead th:nth-child(2), .bars td:nth-child(2) { color:var(--a) }
+thead th:last-child, .bars td:last-child { color:var(--b) }
+strong { display:block; font-size:clamp(20px,3.1vw,31px); letter-spacing:-.025em }
+.track { display:block; background:#323e50; height:5px; border-radius:3px; margin-top:5px }
+.track i { display:block; height:100%; border-radius:3px; background:currentColor }
+.btn { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:8px;
+       font-weight:600; text-decoration:none }
+.btn:last-child { color:var(--b) }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
+@media(max-width:560px) {
+  main { padding:16px 12px 36px }
+  table { font-size:13px }
+  td,th { padding:9px 6px }
+  th:first-child { width:36% }
+  .links { gap:12px }
+  .btn { padding:10px }
+}
+
+.case {display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.pass {color:var(--a)}
+.miss {color:#ffc68a}
+.prompt {border-left:3px solid var(--a);padding:2px 16px;margin-top:24px}
+code {overflow-wrap:anywhere}
+</style>
+<script defer src="../measure.js" data-report="jina-vs-tavily"></script>
+</head>
+<body><main>
+  <nav aria-label="Benchmark"><a href="../#guides">← All benchmark guides</a>
+    <time datetime="2026-12-25">2026-12-25</time></nav>
+  <h1>Jina Reader vs Tavily Extract</h1>
+  <p class="topic">Time to usable app text</p>
+  <p>On client-rendered apps, Jina Reader passed <b>20/21</b> checks
+    and Tavily Extract passed <b>6/21</b>. The full comparison covers 35 URLs in five categories.</p>
+  <div class="panel"><table aria-label="Matched results">
+    <thead><tr><th scope="col">Metric</th><th scope="col">Jina Reader</th><th scope="col">Tavily Extract</th></tr></thead>
+    <tbody><tr><th scope="row">Passed checks</th><td><strong>64.8%</strong>68/105</td><td><strong>53.3%</strong>56/105</td></tr><tr><th scope="row">Passed within 2 s</th><td>8/105</td><td>53/105</td></tr><tr><th scope="row">Median time when both passed</th><td>2.83 s</td><td>0.73 s</td></tr></tbody></table></div>
+  <p class="muted">Each service made three requests per URL. Repeated requests help reveal variation on the same page and count separately in the totals. The 2-second deadline is an example applied to recorded times.
+    The medians use the same 39 cases where both passed. Cache settings may affect timing.</p>
+  <h2>How much can a two-second deadline buy?</h2>
+  <p>On the first diagrams.net request, Tavily returned quickly with none of the required phrases. Jina found them after about five seconds. On Excalidraw both passed, and Tavily delivered the text in under one second. The time limit changes which results you could use.</p>
+  <div class="panel"><table aria-label="Examples from round one">
+    <thead><tr><th scope="col">Round one</th><th scope="col">Jina Reader</th><th scope="col">Tavily Extract</th></tr></thead>
+    <tbody><tr><th scope="row">app.diagrams.net<span class="case">csr-diagramsnet</span></th><td><b class="pass">Pass</b><span class="case">HTTP 200 · 5.30 s</span><span class="case">10,648 tokens</span></td><td><b class="miss">Miss</b><span class="case">HTTP 200 · 0.79 s</span><span class="case">119 tokens</span></td></tr><tr><th scope="row">excalidraw.com<span class="case">csr-excalidraw</span></th><td><b class="pass">Pass</b><span class="case">HTTP 200 · 3.49 s</span><span class="case">146 tokens</span></td><td><b class="pass">Pass</b><span class="case">HTTP 200 · 0.75 s</span><span class="case">108 tokens</span></td></tr><tr><th scope="row">developer.mozilla.org<span class="case">docs-mdn-fetch</span></th><td><b class="pass">Pass</b><span class="case">HTTP 200 · 4.11 s</span><span class="case">1,305 tokens</span></td><td><b class="pass">Pass</b><span class="case">HTTP 200 · 0.75 s</span><span class="case">1,060 tokens</span></td></tr></tbody></table></div>
+  <p class="muted">Find each URL ID in the <a href="../data/attempts.csv" download>raw CSV</a>
+    with attempt 1. Token counts use o200k_base and measure output length. A pass checks
+    for selected phrases only. The complete page may include other useful text.</p>
+  <div class="prompt"><b>Try this on your URLs</b><p>Start your timer when the agent sends a URL. Stop it only when the text contains the field the user needs. Count a fast empty response as a miss, then record any retry inside the same budget.</p></div>
+  <h2>Which pages worked?</h2>
+  <div class="panel"><table class="bars" aria-label="Successes per matched attempt">
+    <thead><tr><th scope="col">Page type</th><th scope="col">Jina Reader</th><th scope="col">Tavily Extract</th></tr></thead>
+    <tbody><tr><th scope="row">Client-rendered apps</th><td>20/21<span class="track" aria-hidden="true"><i style="width:95.2%"></i></span></td><td>6/21<span class="track" aria-hidden="true"><i style="width:28.6%"></i></span></td></tr><tr><th scope="row">Documentation</th><td>18/21<span class="track" aria-hidden="true"><i style="width:85.7%"></i></span></td><td>18/21<span class="track" aria-hidden="true"><i style="width:85.7%"></i></span></td></tr><tr><th scope="row">Challenge pages</th><td>5/21<span class="track" aria-hidden="true"><i style="width:23.8%"></i></span></td><td>6/21<span class="track" aria-hidden="true"><i style="width:28.6%"></i></span></td></tr><tr><th scope="row">E-commerce</th><td>13/21<span class="track" aria-hidden="true"><i style="width:61.9%"></i></span></td><td>9/21<span class="track" aria-hidden="true"><i style="width:42.9%"></i></span></td></tr><tr><th scope="row">Forums &amp; catalogs</th><td>12/21<span class="track" aria-hidden="true"><i style="width:57.1%"></i></span></td><td>17/21<span class="track" aria-hidden="true"><i style="width:81.0%"></i></span></td></tr></tbody></table></div>
+  <p>Both passed 39 checks. Jina Reader alone passed 29,
+    Tavily Extract alone passed 17 and both missed 20.</p>
+  <p class="muted">We matched calls by URL and round. Each pass required HTTP 2xx, all
+    preselected phrases and no detected challenge. Jina Reader requested uncached content and we scored only the Markdown body. Tavily Extract used its default cache behavior.
+    Requests ran separately, so timing and page changes may affect comparisons.
+    <a href="../llms.txt">Read the methodology</a>.</p>
+  <h2>Plan your own test</h2>
+  <div class="links"><a href="../#cw-heading">Estimate cost by volume</a>
+    <a href="../data/summary.json">All API results (JSON)</a></div>
+  <p class="muted">The benchmark may earn a commission from ScraperAPI and Firecrawl links.
+    All APIs use the same scoring rules.</p>
+  <div class="links"><a class="btn" data-provider="jina" href="https://jina.ai/reader/#pricing" rel="noopener" target="_blank">Visit Jina Reader ↗</a><a class="btn" data-provider="tavily" href="https://tavily.com/pricing" rel="noopener" target="_blank">Visit Tavily Extract ↗</a></div>
+  <footer><h2>Related comparisons</h2><div class="links"><a href="../jina-vs-exa/">Jina Reader vs Exa Contents</a><a href="../jina-vs-scraperapi/">Jina Reader vs ScraperAPI</a><a href="../exa-vs-tavily/">Exa Contents vs Tavily Extract</a><a href="../tavily-vs-scraperapi/">Tavily Extract vs ScraperAPI</a></div></footer>
+</main></body></html>

@@ -1,0 +1,57 @@
+name: Weekly benchmark checks
+
+on:
+  schedule:
+    - cron: "17 3 * * 1" # Mondays at 08:17 in Tashkent
+  workflow_dispatch:
+    inputs:
+      jina_limit:
+        description: "Maximum anonymous Jina requests (0 skips Jina)"
+        type: choice
+        default: "1"
+        options: ["0", "1", "7"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-public-benchmark
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit dependencies
+        run: python -m pip install --quiet --timeout 10 --retries 1 httpx==0.28.1 beautifulsoup4==4.13.4 PyYAML==6.0.2 tiktoken==0.9.0
+      - name: Verify the published release and sample public documentation
+        env:
+          JINA_LIMIT: ${{ github.event_name == 'schedule' && '7' || inputs.jina_limit }}
+        run: |
+          ulimit -f 4096
+          timeout --kill-after=5s 210s python -B scripts/weekly_check.py --online --jina-limit "$JINA_LIMIT"
+      - name: Attach audit summary
+        if: always()
+        run: |
+          if [ -s results/weekly/report.md ]; then
+            cat results/weekly/report.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Weekly check incomplete. No measurement was published." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly-report
+          path: |
+            results/weekly/report.json
+            results/weekly/report.md
+          retention-days: 30
+          if-no-files-found: error

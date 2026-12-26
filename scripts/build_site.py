@@ -7,12 +7,26 @@ import csv
 import html
 import json
 import re
+import shutil
 from pathlib import Path
 from typing import Any
 
 import yaml
+if __package__:
+    from .comparisons import build_comparisons
+    from .cost_widget import render_cost_widget
+else:
+    from comparisons import build_comparisons
+    from cost_widget import render_cost_widget
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def estimate(pid, stats, summary):
+    """Keep the raw release intact. Apply the documented billing correction only to v1."""
+    if pid == "firecrawl" and summary.get("run_id") == "v1-2026-12-25-clean":
+        return 1.41
+    return stats.get("effective_cost_per_1k_success_usd")
 
 CAT_LABELS = {
     "docs": "Docs",
@@ -190,7 +204,7 @@ def render_llms_txt(
         f"- URLs tested: {summary.get('url_count')} unique domains (5 categories)",
         f"- Attempts per provider x URL: {summary.get('attempts_per_pair')} ({summary.get('attempt_order', 'round_robin')})",
         f"- Clean baselines for token_overhead: {baseline_count} (tiktoken o200k_base)",
-        f"- Raw data: /data/summary.json, /data/attempts.csv",
+        f"- Raw data: {site_url.rstrip('/')}/data/summary.json, {site_url.rstrip('/')}/data/attempts.csv",
     ]
     if site_url:
         lines.append(f"- Site URL: {site_url}")
@@ -211,7 +225,7 @@ def render_llms_txt(
             f"| {_fmt_ms(st.get('p50_ms_success'))} / {_fmt_ms(st.get('p95_ms_success'))} "
             f"| {_fmt_ov(st.get('median_token_overhead_success'))} "
             f"| {st.get('truncated_successes', 0)} "
-            f"| {_fmt_usd(st.get('effective_cost_per_1k_success_usd'))} |"
+            f"| {_fmt_usd(estimate(pid, st, summary))} |"
         )
     lines.extend([
         "",
@@ -238,12 +252,17 @@ def render_html(
     site_url: str = "",
     repo_url: str = "",
     form_action: str = "",
+    comparisons: list[tuple[str, str]] | None = None,
 ) -> str:
     provs = summary.get("providers") or {}
     sorted_provs = sorted(provs.items(), key=lambda kv: -(kv[1].get("success_rate") or 0))
     gen_date = (summary.get("generated_at") or "")[:10]
     url_count = summary.get("url_count", len(urls_meta))
     findings = build_findings(summary, baseline_count)
+    guides = "".join(f'<a class="guide" href="{html.escape(path)}">{html.escape(label)} <span aria-hidden="true">↗</span></a>'
+                     for path, label in (comparisons or []))
+    comparisons_nav = (f'<section class="guides"><h2>Compare two APIs</h2><nav aria-label="Comparisons">{guides}</nav></section>'
+                       if guides else "")
 
     base_url = site_url.rstrip("/") + "/" if site_url else ""
     json_ld = {
@@ -272,21 +291,23 @@ def render_html(
         link = html.escape(pm.get("affiliate_url") or pm.get("pricing_url") or pm.get("docs_url") or "#")
         sr = st.get("success_rate")
         bill_fail = st.get("billing_on_failed_attempts")
-        bill_label = "No" if bill_fail is False else ("Yes" if bill_fail is True else "Unverified")
+        bill_label = "Some" if pid == "firecrawl" else ("No" if bill_fail is False else ("Yes" if bill_fail is True else "Unverified"))
+        price = estimate(pid, st, summary)
+        rel = "sponsored noopener" if pm.get("affiliate_url") else "noopener"
         cache_lbl = html.escape(CACHE_NOTE.get(pid, "unknown"))
         rows_html.append(
             f"""<tr data-sr="{sr if sr is not None else -1}"
                     data-p50="{st.get('p50_ms_success') or 999999}"
                     data-ov="{st.get('median_token_overhead_success') or 999}"
-                    data-cost="{st.get('effective_cost_per_1k_success_usd') or 999}">
+                    data-cost="{price or 999}">
               <td class="prov">
-                <a href="{link}" target="_blank" rel="sponsored noopener">{name}</a>
+                <a href="{link}" data-provider="{html.escape(pid)}" target="_blank" rel="{rel}">{name} ↗</a>
                 <span class="sub">{cache_lbl}</span>
               </td>
               <td><strong>{_fmt_pct(sr)}</strong> <span class="muted">({st.get('successes')}/{st.get('attempts')})</span></td>
               <td>{_fmt_ms(st.get('p50_ms_success'))} <span class="muted">/ {_fmt_ms(st.get('p95_ms_success'))}</span></td>
               <td>{_fmt_ov(st.get('median_token_overhead_success'))} <span class="muted">({st.get('truncated_successes', 0)} trunc)</span></td>
-              <td><strong>{_fmt_usd(st.get('effective_cost_per_1k_success_usd'))}</strong> <span class="muted">fail bill: {bill_label}</span></td>
+              <td><strong>{_fmt_usd(price)}</strong> <span class="muted">failed calls billed: {bill_label}</span></td>
             </tr>"""
         )
 
@@ -326,10 +347,10 @@ def render_html(
     if form_action:
         newsletter_html = (
             f'<form action="{html.escape(form_action)}" method="POST" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">'
-            '<input type="email" name="email" required placeholder="you@company.com" '
+            '<input type="email" name="email" aria-label="Email for benchmark updates" required placeholder="you@company.com" '
             'style="flex:1;min-width:220px;background:#0c0f14;color:#e8edf5;border:1px solid #252d3b;border-radius:8px;padding:8px 12px;font-size:14px;" />'
-            '<button type="submit" class="btn active" style="padding:8px 16px;">Get weekly benchmark diffs</button>'
-            "</form>"
+            '<button type="submit" class="btn active" style="padding:8px 16px;">Get benchmark updates</button>'
+            '</form><p id="signup-status" role="status" aria-live="polite"></p>'
         )
     elif repo_url:
         releases_url = html.escape(repo_url.rstrip("/") + "/releases")
@@ -472,6 +493,12 @@ def render_html(
       font-weight: 600;
     }}
     .dl:hover {{ background: var(--accent-soft); }}
+    .guides nav {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr)); gap:12px }}
+    .guide {{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:15px; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:10px; font-size:14px; text-decoration:none; font-weight:600 }}
+    .guide span, .guide:hover, .affiliate a {{ color:var(--accent) }}
+    .guide:hover {{ border-color:var(--accent) }}
+    .affiliate {{ font-size:13px; color:var(--muted); margin:8px 0 16px }}
+    @media (max-width:540px) {{ .wrap {{ padding:20px 14px 32px }} .stats {{ grid-template-columns:1fr 1fr }} .stat {{ padding:10px }} .stat span {{ overflow-wrap:anywhere }} }}
     footer {{ margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }}
     code {{ background: #1e2633; padding: 2px 5px; border-radius: 4px; font-size: 12px; }}
   </style>
@@ -479,12 +506,12 @@ def render_html(
 <body>
   <div class="wrap">
     <header>
-      <span class="eyebrow">Live Benchmark v1 · {gen_date}</span>
+      <span class="eyebrow">Benchmark v1 · Tested {gen_date}</span>
       <h1>Agent Web-Data API Benchmark</h1>
       <p class="lead">
         Independent, reproducible comparison of URL-to-Markdown APIs for AI agents.
-        No synthetic scores: every cell comes from live round-robin API calls checked against
-        pre-registered body anchors and cleaned HTML token baselines.
+        We checked whether each response contained the expected text and measured how long it took.
+        ScraperAPI completed one round before its trial ran out. The other four APIs completed three.
       </p>
       <div class="stats">
         <div class="stat"><b>{total_attempts}</b><span>Live API attempts</span></div>
@@ -494,7 +521,8 @@ def render_html(
       </div>
     </header>
 
-    <h2>Overall Leaderboard</h2>
+    <h2>Overall leaderboard</h2>
+    <p class="affiliate">We may earn a commission through Firecrawl and ScraperAPI links. Every provider is scored by the same rules. <a href="#method">How we tested</a></p>
     <div class="controls" aria-label="Sort leaderboard">
       <button class="btn active" data-sort="sr" data-dir="desc">Sort: Success rate</button>
       <button class="btn" data-sort="cost" data-dir="asc">Sort: Effective $/1k</button>
@@ -518,6 +546,8 @@ def render_html(
       </table>
     </div>
 
+    {comparisons_nav}
+    {render_cost_widget(summary).strip()}
     <h2>Success Rate by Category</h2>
     <div class="table-wrap">
       <table>
@@ -535,7 +565,7 @@ def render_html(
       <ul>{findings_html}</ul>
     </div>
 
-    <h2>Open Methodology &amp; Caveats</h2>
+    <h2 id="method">Open Methodology &amp; Caveats</h2>
     <div class="box">
       <ul>
         <li><strong>Single endpoint class:</strong> URL scrape to Markdown only (no search APIs).</li>
@@ -545,7 +575,7 @@ def render_html(
         <li><strong>Token overhead:</strong> <code>returned_tokens / baseline_tokens</code> using <code>tiktoken o200k_base</code> against {baseline_count} cleaned direct-HTTP baselines; responses below <code>0.50×</code> are flagged as truncated.</li>
         <li><strong>Billing nuance (vendor-confirmed 2026-12-25):</strong> Firecrawl confirmed Hobby monthly <code>$1.27/1k</code> (<code>$1.07/1k</code> annual) and <code>maxAge: 0</code> live fetch; empty results and <code>401/403/429</code> are not billed, while <code>404/500</code> and HTTP <code>200</code> soft-failures consume 1 credit (in v1: 101 billed calls for 91 clean hits ≈ <code>$1.410/1k</code>; v2 will calculate exact per-status billing).</li>
         <li><strong>Pending / partial providers:</strong> ScraperAPI reflects 1 full round (35 unique domains) completed before its free-trial credits exhausted on attempt 43 (rounds 2–3 excluded from aggregates so exhausted-quota 403s do not distort success rate). Oxylabs Web API (free account returned <code>429 QUOTA_EXCEEDED</code>), Decodo, and Bright Data are queued for v2 once trial credits are active.</li>
-        <li><strong>Transparency:</strong> outbound provider links may carry affiliate parameters (<code>rel="sponsored"</code>) once approved; affiliate status never affects test parameters or rankings.</li>
+        <li>Raw v1 exports retain the original Firecrawl estimate of $1.27. The table and calculator include billed responses that missed the required text.</li>
       </ul>
       <div class="actions">
         <a class="dl" href="data/summary.json">Download summary.json</a>
@@ -555,9 +585,9 @@ def render_html(
       </div>
     </div>
 
-    <h2>Weekly Updates</h2>
+    <h2 id="updates">Benchmark updates</h2>
     <div class="box">
-      <p style="margin:0 0 8px;">Want the weekly diff when providers change anti-bot bypass, latency, or token bloat?</p>
+      <p style="margin:0 0 8px;">Get an email when we publish new results. We use Formspree to collect your email for these updates.</p>
       {newsletter_html}
     </div>
 
@@ -592,17 +622,16 @@ def render_html(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build static benchmark website")
-    parser.add_argument("--run", required=True, help="results run directory")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--run", help="results run directory")
+    source.add_argument("--from-public", action="store_true", help="Use the checked-in v1 exports")
     parser.add_argument("--urls", default="registry/urls_v1.yaml")
     parser.add_argument("--out", default="site")
-    parser.add_argument("--site-url", default="")
-    parser.add_argument("--repo-url", default="")
-    parser.add_argument("--form-action", default="")
+    parser.add_argument("--site-url", default="https://robert-nasyrov.github.io/agent-webdata-bench/")
+    parser.add_argument("--repo-url", default="https://github.com/robert-nasyrov/agent-webdata-bench")
+    parser.add_argument("--form-action", default="https://formspree.io/f/mkjbkola")
     args = parser.parse_args(argv)
 
-    run_dir = Path(args.run)
-    if not run_dir.is_absolute():
-        run_dir = ROOT / run_dir
     out_dir = Path(args.out)
     if not out_dir.is_absolute():
         out_dir = ROOT / out_dir
@@ -620,7 +649,21 @@ def main(argv: list[str] | None = None) -> int:
         baseline_count = sum(1 for v in (manifest.get("urls") or {}).values() if v.get("status") == "ok")
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    summary, raw_rows = export_public_data(run_dir, out_dir / "data")
+    if args.from_public:
+        data = ROOT / "site/data"
+        out_data = out_dir / "data"
+        if data.resolve() != out_data.resolve():
+            out_data.mkdir(parents=True, exist_ok=True)
+            for file in ("summary.json", "attempts.csv"):
+                shutil.copyfile(data / file, out_data / file)
+        summary = json.loads((data / "summary.json").read_text(encoding="utf-8"))
+        with (data / "attempts.csv").open(encoding="utf-8-sig", newline="") as stream:
+            raw_rows = list(csv.DictReader(stream))
+    else:
+        summary, raw_rows = export_public_data(ROOT / args.run, out_dir / "data")
+    targets = {pid: pm.get("affiliate_url") or pm.get("pricing_url") or pm.get("docs_url")
+               for pid, pm in providers_meta.items()}
+    pages = build_comparisons(out_dir, targets, args.site_url)
 
     (out_dir / "index.html").write_text(
         render_html(
@@ -632,6 +675,7 @@ def main(argv: list[str] | None = None) -> int:
             site_url=args.site_url,
             repo_url=args.repo_url,
             form_action=args.form_action,
+            comparisons=pages,
         ),
         encoding="utf-8",
     )
@@ -665,6 +709,23 @@ def main(argv: list[str] | None = None) -> int:
         ]),
         encoding="utf-8",
     )
+    if args.site_url:
+        base = args.site_url.rstrip("/") + "/"
+        urls = [base] + [base + path for path, _ in pages]
+        entries = "".join(f"  <url><loc>{html.escape(url)}</loc></url>\n" for url in urls)
+        (out_dir / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + entries + "</urlset>\n", encoding="utf-8")
+        with (out_dir / "robots.txt").open("a", encoding="utf-8") as out:
+            out.write(f"\nSitemap: {base}sitemap.xml\n")
+        with (out_dir / "llms.txt").open("a", encoding="utf-8") as out:
+            out.write("\n## Matched comparisons\n\n" + "".join(f"- [{label}]({base}{path})\n" for path, label in pages))
+    for path in [""] + [slug for slug, _ in pages]:
+        file = out_dir / path / "index.html"
+        prefix = "../" if path else ""
+        snippet = f'<script defer src="{prefix}measure.js"></script>'
+        file.write_text(file.read_text(encoding="utf-8").replace("</head>", snippet + "\n</head>"), encoding="utf-8")
+    (out_dir / "measure.js").write_bytes((ROOT / "scripts/measure.js").read_bytes())
     print(f"site built -> {out_dir} ({len(raw_rows)} attempts, {baseline_count} baselines)")
     return 0
 

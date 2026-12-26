@@ -6,7 +6,7 @@
 - URLs tested: 35 unique domains (5 categories)
 - Attempts per provider x URL: 3 (ScraperAPI: 1 full round before free trial exhaustion) (round_robin)
 - Clean baselines for token_overhead: 15 (tiktoken o200k_base)
-- Raw data: /data/summary.json, /data/attempts.csv
+- Raw data: https://robert-nasyrov.github.io/agent-webdata-bench/data/summary.json, https://robert-nasyrov.github.io/agent-webdata-bench/data/attempts.csv
 - Site URL: https://robert-nasyrov.github.io/agent-webdata-bench/
 - Repository: https://github.com/robert-nasyrov/agent-webdata-bench
 
@@ -14,7 +14,7 @@
 
 | Provider | Success Rate | p50 / p95 (ms, success only) | Token Overhead | Truncated | Effective $/1k success |
 | --- | --- | --- | --- | --- | --- |
-| Firecrawl | 86.7% (91/105) | 3,140 ms / 10,510 ms | 2.12× | 0 | $1.270 |
+| Firecrawl | 86.7% (91/105) | 3,140 ms / 10,510 ms | 2.12× | 0 | $1.410 |
 | ScraperAPI | 74.3% (26/35) | 14,876 ms / 38,937 ms | 3.41× | 0 | $4.900 |
 | Exa Contents | 66.7% (70/105) | 1,355 ms / 6,640 ms | 0.94× | 3 | $1.500 |
 | Jina Reader | 64.8% (68/105) | 4,094 ms / 17,767 ms | 1.85× | 0 | $0.438 |
@@ -28,3 +28,10 @@
 - Cache bypass: Firecrawl `maxAge: 0`, Jina `X-No-Cache: true`, Exa `maxAgeHours: 0` with round-robin URL order.
 - Billing on failures: ScraperAPI does not bill failed requests; Firecrawl support confirmed (2026-12-25) that empty results and 401/403/429 are not billed while 404/500 and HTTP 200 soft-failures consume 1 credit (101 billed credits for 91 clean hits in v1 ≈ $1.410/1k effective; v2 runner will bill per HTTP status).
 - Partial / pending providers: ScraperAPI reflects round 1 (35/35 URLs) before free-trial credits exhausted in round 2. Oxylabs Web API (free account returned 429 QUOTA_EXCEEDED), Decodo and Bright Data are queued for v2.
+
+## Matched comparisons
+
+- [Firecrawl vs Jina Reader](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-jina/)
+- [Firecrawl vs Exa Contents](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-exa/)
+- [Firecrawl vs ScraperAPI](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-scraperapi/)
+- [Firecrawl vs Tavily Extract](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-tavily/)

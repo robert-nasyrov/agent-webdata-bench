@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firecrawl vs ScraperAPI | URL-to-Markdown API benchmark</title>
+  <meta name="description" content="Firecrawl vs ScraperAPI on 35 shared URLs. Firecrawl passed 86.7% of its checks, ScraperAPI passed 74.3%. Compare latency, cost and results by page type.">
+  <link rel="canonical" href="https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-scraperapi/">
+  <style>
+:root { color-scheme:dark; --bg:#0c0f14; --panel:#141922; --text:#e8edf5; --line:#2b3444;
+        --muted:#a5b2c7; --a:#4dd0a8; --b:#b0b6ff; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif }
+main { max-width:960px; margin:auto; padding:28px 20px 52px }
+nav,.links { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; font-size:14px }
+nav { justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:14px }
+a { color:var(--a); text-underline-offset:4px }
+a:hover { color:white }
+:focus-visible { outline:3px solid #f4b740; outline-offset:4px }
+h1,h2 { line-height:1.15; letter-spacing:-.025em; margin:30px 0 12px }
+h1 { font-size:clamp(29px,5vw,44px) }
+h2 { font-size:22px }
+p { margin:12px 0; max-width:80ch }
+.muted,time { color:var(--muted); font-size:14px }
+.topic { margin:0 0 20px; font-size:18px; color:var(--muted) }
+.panel { border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden }
+table { border-collapse:collapse; width:100%; font-size:15px; font-variant-numeric:tabular-nums; table-layout:fixed }
+td,th { padding:11px 16px; text-align:right; vertical-align:middle; overflow-wrap:anywhere }
+tr+tr,tbody { border-top:1px solid var(--line) }
+th:first-child { text-align:left; width:40%; font-weight:400 }
+thead { color:var(--muted) }
+thead th:nth-child(2), .bars td:nth-child(2) { color:var(--a) }
+thead th:last-child, .bars td:last-child { color:var(--b) }
+strong { display:block; font-size:clamp(20px,3.1vw,31px); letter-spacing:-.025em }
+.track { display:block; background:#323e50; height:5px; border-radius:3px; margin-top:5px }
+.track i { display:block; height:100%; border-radius:3px; background:currentColor }
+.btn { display:inline-block; padding:10px 16px; border:1px solid currentColor; border-radius:8px;
+       font-weight:600; text-decoration:none }
+.btn:last-child { color:var(--b) }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
+@media(max-width:560px) {
+  main { padding:16px 12px 36px }
+  table { font-size:13px }
+  td,th { padding:9px 6px }
+  th:first-child { width:36% }
+  .links { gap:12px }
+  .btn { padding:10px }
+}
+</style>
+<script defer src="../measure.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Benchmark"><a href="../">← Agent Web-Data API Benchmark</a>
+    <time datetime="2026-12-25">2026-12-25</time></nav>
+  <h1>Firecrawl vs ScraperAPI</h1>
+  <p class="topic">A single round with JavaScript rendering</p>
+  <p>With rendering enabled, ScraperAPI passed 6/7 matched checks on client-rendered apps. Firecrawl passed 5/7. ScraperAPI’s price estimate uses the rendering option. Check whether the pages you need actually require JavaScript before estimating your bill.</p>
+<p><b>Unequal samples.</b> ScraperAPI ran out of trial credits. Its results cover one complete round. The table below includes all three Firecrawl rounds.</p>
+  <h2>All recorded attempts</h2>
+  <div class="panel"><table aria-label="Overall extraction metrics">
+    <thead><tr><th scope="col">Metric</th><th scope="col">Firecrawl</th><th scope="col">ScraperAPI</th></tr></thead>
+    <tbody><tr><th scope="row">Success rate</th><td><strong>86.7%</strong>91/105</td><td><strong>74.3%</strong>26/35</td></tr><tr><th scope="row">Median latency</th><td>3.14 s</td><td>14.88 s</td></tr><tr><th scope="row">95th percentile</th><td>10.51 s</td><td>38.94 s</td></tr><tr><th scope="row">Median tokens vs. reference</th><td>2.12×</td><td>3.41×</td></tr><tr><th scope="row">Estimated cost per 1,000 successes</th><td>$1.41</td><td>$4.900</td></tr></tbody>
+  </table></div>
+  <p class="muted">Latency uses successful calls only. Token ratios use successful responses on pages
+    with a reference text (15 reference pages in the sample). Costs are estimates.</p>
+  <p class="muted">Firecrawl’s $1.27 nominal rate becomes about $1.41 per 1,000 successful pages here. Ten HTTP 200 responses missed required phrases but still cost a credit, bringing the estimate to 101 credits for 91 successes.</p>
+  <h2>Same URLs, same rounds</h2>
+  <p>Across 35 URLs, Firecrawl passed <b>31/35</b> matched checks
+    and ScraperAPI passed <b>26/35</b>. The bars show the share of successful calls in each category.</p>
+  <div class="panel"><table class="bars" aria-label="Successes per matched attempt">
+    <thead><tr><th scope="col">Page type</th><th scope="col">Firecrawl</th><th scope="col">ScraperAPI</th></tr></thead>
+    <tbody><tr><th scope="row">Documentation</th><td>7/7<span class="track" aria-hidden="true"><i style="width:100.0%"></i></span></td><td>7/7<span class="track" aria-hidden="true"><i style="width:100.0%"></i></span></td></tr><tr><th scope="row">Client-rendered apps</th><td>5/7<span class="track" aria-hidden="true"><i style="width:71.4%"></i></span></td><td>6/7<span class="track" aria-hidden="true"><i style="width:85.7%"></i></span></td></tr><tr><th scope="row">Challenge pages</th><td>6/7<span class="track" aria-hidden="true"><i style="width:85.7%"></i></span></td><td>3/7<span class="track" aria-hidden="true"><i style="width:42.9%"></i></span></td></tr><tr><th scope="row">E-commerce</th><td>6/7<span class="track" aria-hidden="true"><i style="width:85.7%"></i></span></td><td>4/7<span class="track" aria-hidden="true"><i style="width:57.1%"></i></span></td></tr><tr><th scope="row">Forums &amp; catalogs</th><td>7/7<span class="track" aria-hidden="true"><i style="width:100.0%"></i></span></td><td>6/7<span class="track" aria-hidden="true"><i style="width:85.7%"></i></span></td></tr></tbody>
+  </table></div>
+  <p>Both services passed 24 checks. Firecrawl alone passed 7,
+    ScraperAPI alone passed 2, and both missed 2.
+    The requests ran separately, so timing and page changes can affect the match.</p>
+  <p class="muted">A success requires a 2xx response, no detected challenge and
+    100% of the preselected text anchors.
+    Repeated calls to a single URL count as separate attempts.</p>
+  <div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
+    <a href="../data/summary.json">Summary (JSON)</a><a href="../llms.txt">Methodology</a></div>
+  <h2>Explore the APIs</h2>
+  <p class="muted">We may earn a commission if you buy through these links.
+    Both services use the same scoring rules.</p>
+  <div class="links"><a class="btn" data-provider="firecrawl" href="https://firecrawl.link/robert-nasyrov" target="_blank" rel="sponsored noopener">Visit Firecrawl ↗</a><a class="btn" data-provider="scraperapi" href="https://www.scraperapi.com/pricing?fp_ref=robert-42f3a5" target="_blank" rel="sponsored noopener">Visit ScraperAPI ↗</a></div>
+  <footer><div class="links"><a href="../firecrawl-vs-jina/">Firecrawl vs Jina Reader</a><a href="../firecrawl-vs-exa/">Firecrawl vs Exa Contents</a><a href="../firecrawl-vs-tavily/">Firecrawl vs Tavily Extract</a></div></footer>
+</main>
+</body>
+</html>

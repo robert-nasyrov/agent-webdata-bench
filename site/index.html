@@ -128,19 +128,26 @@
       font-weight: 600;
     }
     .dl:hover { background: var(--accent-soft); }
+    .guides nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(225px,100%),1fr)); gap:12px }
+    .guide { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:15px; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:10px; font-size:14px; text-decoration:none; font-weight:600 }
+    .guide span, .guide:hover, .affiliate a { color:var(--accent) }
+    .guide:hover { border-color:var(--accent) }
+    .affiliate { font-size:13px; color:var(--muted); margin:8px 0 16px }
+    @media (max-width:540px) { .wrap { padding:20px 14px 32px } .stats { grid-template-columns:1fr 1fr } .stat { padding:10px } .stat span { overflow-wrap:anywhere } }
     footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     code { background: #1e2633; padding: 2px 5px; border-radius: 4px; font-size: 12px; }
   </style>
+<script defer src="measure.js"></script>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <span class="eyebrow">Live Benchmark v1 · 2026-12-25</span>
+      <span class="eyebrow">Benchmark v1 · Tested 2026-12-25</span>
       <h1>Agent Web-Data API Benchmark</h1>
       <p class="lead">
         Independent, reproducible comparison of URL-to-Markdown APIs for AI agents.
-        No synthetic scores: every cell comes from live round-robin API calls checked against
-        pre-registered body anchors and cleaned HTML token baselines.
+        We checked whether each response contained the expected text and measured how long it took.
+        ScraperAPI completed one round before its trial ran out. The other four APIs completed three.
       </p>
       <div class="stats">
         <div class="stat"><b>455</b><span>Live API attempts</span></div>
@@ -150,7 +157,8 @@
       </div>
     </header>
 
-    <h2>Overall Leaderboard</h2>
+    <h2>Overall leaderboard</h2>
+    <p class="affiliate">We may earn a commission through Firecrawl and ScraperAPI links. Every provider is scored by the same rules. <a href="#method">How we tested</a></p>
     <div class="controls" aria-label="Sort leaderboard">
       <button class="btn active" data-sort="sr" data-dir="desc">Sort: Success rate</button>
       <button class="btn" data-sort="cost" data-dir="asc">Sort: Effective $/1k</button>
@@ -172,68 +180,185 @@
           <tr data-sr="0.8667"
                     data-p50="3139.5"
                     data-ov="2.125"
-                    data-cost="1.27">
+                    data-cost="1.41">
               <td class="prov">
-                <a href="https://www.firecrawl.dev/pricing" target="_blank" rel="sponsored noopener">Firecrawl</a>
+                <a href="https://firecrawl.link/robert-nasyrov" data-provider="firecrawl" target="_blank" rel="sponsored noopener">Firecrawl ↗</a>
                 <span class="sub">maxAge: 0 (live)</span>
               </td>
               <td><strong>86.7%</strong> <span class="muted">(91/105)</span></td>
               <td>3,140 ms <span class="muted">/ 10,510 ms</span></td>
               <td>2.12× <span class="muted">(0 trunc)</span></td>
-              <td><strong>$1.270</strong> <span class="muted">fail bill: No</span></td>
+              <td><strong>$1.410</strong> <span class="muted">failed calls billed: Some</span></td>
             </tr><tr data-sr="0.7429"
                     data-p50="14876.1"
                     data-ov="3.408"
                     data-cost="4.9">
               <td class="prov">
-                <a href="https://www.scraperapi.com/pricing?fp_ref=robert-42f3a5" target="_blank" rel="sponsored noopener">ScraperAPI</a>
+                <a href="https://www.scraperapi.com/pricing?fp_ref=robert-42f3a5" data-provider="scraperapi" target="_blank" rel="sponsored noopener">ScraperAPI ↗</a>
                 <span class="sub">render=true (live)</span>
               </td>
               <td><strong>74.3%</strong> <span class="muted">(26/35)</span></td>
               <td>14,876 ms <span class="muted">/ 38,937 ms</span></td>
               <td>3.41× <span class="muted">(0 trunc)</span></td>
-              <td><strong>$4.900</strong> <span class="muted">fail bill: No</span></td>
+              <td><strong>$4.900</strong> <span class="muted">failed calls billed: No</span></td>
             </tr><tr data-sr="0.6667"
                     data-p50="1355.4"
                     data-ov="0.939"
                     data-cost="1.5">
               <td class="prov">
-                <a href="https://exa.ai/pricing" target="_blank" rel="sponsored noopener">Exa Contents</a>
+                <a href="https://exa.ai/pricing" data-provider="exa" target="_blank" rel="noopener">Exa Contents ↗</a>
                 <span class="sub">maxAgeHours: 0 + round-robin</span>
               </td>
               <td><strong>66.7%</strong> <span class="muted">(70/105)</span></td>
               <td>1,355 ms <span class="muted">/ 6,640 ms</span></td>
               <td>0.94× <span class="muted">(3 trunc)</span></td>
-              <td><strong>$1.500</strong> <span class="muted">fail bill: Unverified</span></td>
+              <td><strong>$1.500</strong> <span class="muted">failed calls billed: Unverified</span></td>
             </tr><tr data-sr="0.6476"
                     data-p50="4094.5"
                     data-ov="1.846"
                     data-cost="0.438">
               <td class="prov">
-                <a href="https://jina.ai/reader/#pricing" target="_blank" rel="sponsored noopener">Jina Reader</a>
+                <a href="https://jina.ai/reader/#pricing" data-provider="jina" target="_blank" rel="noopener">Jina Reader ↗</a>
                 <span class="sub">X-No-Cache: true</span>
               </td>
               <td><strong>64.8%</strong> <span class="muted">(68/105)</span></td>
               <td>4,094 ms <span class="muted">/ 17,767 ms</span></td>
               <td>1.85× <span class="muted">(0 trunc)</span></td>
-              <td><strong>$0.438</strong> <span class="muted">fail bill: Unverified</span></td>
+              <td><strong>$0.438</strong> <span class="muted">failed calls billed: Unverified</span></td>
             </tr><tr data-sr="0.5333"
                     data-p50="708.0"
                     data-ov="1.204"
                     data-cost="3.0">
               <td class="prov">
-                <a href="https://tavily.com/pricing" target="_blank" rel="sponsored noopener">Tavily Extract</a>
+                <a href="https://tavily.com/pricing" data-provider="tavily" target="_blank" rel="noopener">Tavily Extract ↗</a>
                 <span class="sub">default (no bypass param)</span>
               </td>
               <td><strong>53.3%</strong> <span class="muted">(56/105)</span></td>
               <td>708 ms <span class="muted">/ 1,926 ms</span></td>
               <td>1.20× <span class="muted">(0 trunc)</span></td>
-              <td><strong>$3.000</strong> <span class="muted">fail bill: Unverified</span></td>
+              <td><strong>$3.000</strong> <span class="muted">failed calls billed: Unverified</span></td>
             </tr>
         </tbody>
       </table>
     </div>
 
+    <section class="guides"><h2>Compare two APIs</h2><nav aria-label="Comparisons"><a class="guide" href="firecrawl-vs-jina/">Firecrawl vs Jina Reader <span aria-hidden="true">↗</span></a><a class="guide" href="firecrawl-vs-exa/">Firecrawl vs Exa Contents <span aria-hidden="true">↗</span></a><a class="guide" href="firecrawl-vs-scraperapi/">Firecrawl vs ScraperAPI <span aria-hidden="true">↗</span></a><a class="guide" href="firecrawl-vs-tavily/">Firecrawl vs Tavily Extract <span aria-hidden="true">↗</span></a></nav></section>
+    <section id="cost-calculator" aria-labelledby="cw-heading">
+      <style>
+        #cost-calculator .cw-inputs, #cost-calculator .cw-row {
+          display:grid; align-items:center; gap:12px 20px;
+          grid-template-columns: minmax(132px, 1fr) minmax(80px, 3fr) minmax(115px, 1fr);
+        }
+        #cost-calculator .cw-inputs { grid-template-columns: 152px minmax(0, 1fr); margin:8px 0 20px; }
+        #cost-calculator input { width:100%; min-width:0; accent-color:var(--accent); margin:0; height:44px; }
+        #cost-calculator input[type=number] {
+          color:var(--text); background:var(--bg); border:1px solid var(--line);
+          border-radius:8px; padding:0 10px; font:inherit; font-size:16px; color-scheme:dark;
+        }
+        #cost-calculator input:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+        #cost-calculator .cw-row { padding:10px 0; font-size:14px; border-top:1px solid var(--line); }
+        #cost-calculator strong { text-align:right; font-size:16px; font-variant-numeric:tabular-nums; }
+        #cost-calculator small { display:block; color:var(--muted); font-size:12px; }
+        #cost-calculator .cw-track { height:8px; border-radius:4px; background:var(--line); }
+        #cost-calculator .cw-track div { height:100%; background:var(--accent); border-radius:inherit; }
+        #cost-calculator .cw-notes { margin:14px 0 0; color:var(--muted); font-size:13px; }
+        #cost-calculator .cw-notes summary { cursor:pointer; color:var(--text); }
+        #cost-calculator .cw-notes p { margin:8px 0; }
+        #cw-error { color:var(--warn); font-size:14px; margin:0 0 12px; }
+        @media (max-width:580px) {
+          #cost-calculator .cw-inputs { grid-template-columns:1fr; gap:4px; }
+          #cost-calculator .cw-row { grid-template-columns:1fr auto; gap:7px; }
+          #cost-calculator .cw-track { grid-column:1 / -1; grid-row:2; }
+        }
+      </style>
+      <h2 id="cw-heading">Monthly extraction cost calculator</h2>
+      <div class="box">
+        <label for="cw-pages">Successful pages per month</label>
+        <small id="cw-help">Enter a whole number from 1 to 1,000,000 or move the slider.</small>
+        <div class="cw-inputs">
+          <input id="cw-pages" type="number" min="1" max="1000000" step="1"
+                 value="10000" inputmode="numeric" required aria-describedby="cw-help cw-error">
+          <input id="cw-slider" type="range" min="0" max="600" value="400"
+                 aria-label="Successful pages per month, logarithmic scale" aria-valuetext="10,000 pages">
+        </div>
+        <p id="cw-error" role="alert" hidden>Choose a whole number from 1 to 1,000,000.</p>
+        <div id="cw-results" aria-live="polite" aria-atomic="true">
+          <h3 id="cw-caption">Estimated cost for 10,000 pages in USD</h3>
+          <div role="list" aria-labelledby="cw-caption">
+        <div class="cw-row" role="listitem" data-rate="0.438">
+          <div>Jina Reader<small>$0.438 per 1,000</small></div>
+          <div class="cw-track" aria-hidden="true"><div style="width:8.94%"></div></div>
+          <strong>$4.38</strong>
+        </div>
+        <div class="cw-row" role="listitem" data-rate="1.41">
+          <div>Firecrawl<small>$1.410 per 1,000</small></div>
+          <div class="cw-track" aria-hidden="true"><div style="width:28.78%"></div></div>
+          <strong>$14.10</strong>
+        </div>
+        <div class="cw-row" role="listitem" data-rate="1.5">
+          <div>Exa Contents<small>$1.500 per 1,000</small></div>
+          <div class="cw-track" aria-hidden="true"><div style="width:30.61%"></div></div>
+          <strong>$15.00</strong>
+        </div>
+        <div class="cw-row" role="listitem" data-rate="3.0">
+          <div>Tavily Extract<small>$3.000 per 1,000</small></div>
+          <div class="cw-track" aria-hidden="true"><div style="width:61.22%"></div></div>
+          <strong>$30.00</strong>
+        </div>
+        <div class="cw-row" role="listitem" data-rate="4.9">
+          <div>ScraperAPI<small>$4.900 per 1,000</small></div>
+          <div class="cw-track" aria-hidden="true"><div style="width:100.00%"></div></div>
+          <strong>$49.00</strong>
+        </div>
+          </div>
+        </div>
+        <p class="cw-notes">These estimates use the December 25, 2026 test mix. Plan minimums,
+          free credits, volume discounts and taxes can change your bill.</p>
+        <details class="cw-notes">
+          <summary>How the estimates work</summary>
+          <p>Monthly cost equals the number of successful pages times the v1 rate per 1,000
+             successes divided by 1,000. The rates already account for the benchmark’s billing
+             assumptions. Exa and Tavily assume every attempt incurs a charge.</p>
+          <p>Firecrawl used an estimated 101 credits for 91 successes, including ten paid responses
+             missing required content. This raises the nominal $1.27 rate to about $1.41 per 1,000 successes.</p>
+          <p>Jina Reader charges by token. Our estimate uses a median of 5,678 tokens per
+             successful response. Longer pages can cost more. ScraperAPI covers a single round
+             of 35 requests with rendering enabled because the trial credits ran out.</p>
+        </details>
+      </div>
+      <script>
+        (() => {
+          const pages = document.getElementById('cw-pages');
+          const slider = document.getElementById('cw-slider');
+          const results = document.getElementById('cw-results');
+          const caption = document.getElementById('cw-caption');
+          const error = document.getElementById('cw-error');
+          const money = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+          function update(source) {
+            const valid = pages.validity.valid;
+            pages.setAttribute('aria-invalid', String(!valid));
+            results.hidden = !valid;
+            error.hidden = valid;
+            if (!valid) return;
+            const count = pages.valueAsNumber;
+            const label = count.toLocaleString('en-US') + (count === 1 ? ' page' : ' pages');
+            if (source !== slider) slider.value = Math.round(100 * Math.log10(count));
+            slider.setAttribute('aria-valuetext', label);
+            caption.textContent = 'Estimated cost for ' + label + ' in USD';
+            results.querySelectorAll('[data-rate]').forEach(row => {
+              const amount = count * Number(row.dataset.rate) / 1000;
+              row.querySelector('strong').textContent = amount < 0.01 ? '<$0.01' : money.format(amount);
+            });
+          }
+          pages.addEventListener('input', () => update(pages));
+          slider.addEventListener('input', () => {
+            pages.value = Math.round(10 ** (slider.valueAsNumber / 100));
+            update(slider);
+          });
+          update();
+        })();
+      </script>
+    </section>
     <h2>Success Rate by Category</h2>
     <div class="table-wrap">
       <table>
@@ -251,7 +376,7 @@
       <ul><li>Highest live success rate: <strong>firecrawl</strong> at <strong>86.7%</strong> (91/105 attempts).</li><li>Lowest effective cost per 1,000 successful pages: <strong>jina</strong> at <strong>$0.438</strong>.</li><li>Fastest median latency on successful responses: <strong>tavily</strong> at <strong>708 ms</strong> (p95: 1,926 ms).</li><li>Cleanest Markdown vs. 15 clean baselines: <strong>exa</strong> at <strong>0.94×</strong> median token overhead.</li><li>Truncated 'successful' extractions (token_overhead &lt; 0.50×): <strong>exa (3)</strong>.</li></ul>
     </div>
 
-    <h2>Open Methodology &amp; Caveats</h2>
+    <h2 id="method">Open Methodology &amp; Caveats</h2>
     <div class="box">
       <ul>
         <li><strong>Single endpoint class:</strong> URL scrape to Markdown only (no search APIs).</li>
@@ -261,7 +386,7 @@
         <li><strong>Token overhead:</strong> <code>returned_tokens / baseline_tokens</code> using <code>tiktoken o200k_base</code> against 15 cleaned direct-HTTP baselines; responses below <code>0.50×</code> are flagged as truncated.</li>
         <li><strong>Billing nuance (vendor-confirmed 2026-12-25):</strong> Firecrawl confirmed Hobby monthly <code>$1.27/1k</code> (<code>$1.07/1k</code> annual) and <code>maxAge: 0</code> live fetch; empty results and <code>401/403/429</code> are not billed, while <code>404/500</code> and HTTP <code>200</code> soft-failures consume 1 credit (in v1: 101 billed calls for 91 clean hits ≈ <code>$1.410/1k</code>; v2 will calculate exact per-status billing).</li>
         <li><strong>Pending / partial providers:</strong> ScraperAPI reflects 1 full round (35 unique domains) completed before its free-trial credits exhausted on attempt 43 (rounds 2–3 excluded from aggregates so exhausted-quota 403s do not distort success rate). Oxylabs Web API (free account returned <code>429 QUOTA_EXCEEDED</code>), Decodo, and Bright Data are queued for v2 once trial credits are active.</li>
-        <li><strong>Transparency:</strong> outbound provider links may carry affiliate parameters (<code>rel="sponsored"</code>) once approved; affiliate status never affects test parameters or rankings.</li>
+        <li>Raw v1 exports retain the original Firecrawl estimate of $1.27. The table and calculator include billed responses that missed the required text.</li>
       </ul>
       <div class="actions">
         <a class="dl" href="data/summary.json">Download summary.json</a>
@@ -271,10 +396,10 @@
       </div>
     </div>
 
-    <h2>Weekly Updates</h2>
+    <h2 id="updates">Benchmark updates</h2>
     <div class="box">
-      <p style="margin:0 0 8px;">Want the weekly diff when providers change anti-bot bypass, latency, or token bloat?</p>
-      <form action="https://formspree.io/f/mkjbkola" method="POST" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"><input type="email" name="email" required placeholder="you@company.com" style="flex:1;min-width:220px;background:#0c0f14;color:#e8edf5;border:1px solid #252d3b;border-radius:8px;padding:8px 12px;font-size:14px;" /><button type="submit" class="btn active" style="padding:8px 16px;">Get weekly benchmark diffs</button></form>
+      <p style="margin:0 0 8px;">Get an email when we publish new results. We use Formspree to collect your email for these updates.</p>
+      <form action="https://formspree.io/f/mkjbkola" method="POST" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;"><input type="email" name="email" aria-label="Email for benchmark updates" required placeholder="you@company.com" style="flex:1;min-width:220px;background:#0c0f14;color:#e8edf5;border:1px solid #252d3b;border-radius:8px;padding:8px 12px;font-size:14px;" /><button type="submit" class="btn active" style="padding:8px 16px;">Get benchmark updates</button></form><p id="signup-status" role="status" aria-live="polite"></p>
     </div>
 
     <h2>Test Suite (35 Unique Domains)</h2>

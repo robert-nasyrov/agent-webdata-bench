@@ -1,11 +1,33 @@
 # agent-webdata-bench
 
-H1-пилот: живой бенчмарк API извлечения контента по URL для ИИ-агентов.
+[Agent Web-Data API Benchmark](https://robert-nasyrov.github.io/agent-webdata-bench/) compares
+five URL-to-Markdown APIs across 35 domains. The December 25, 2026 release contains
+455 measured attempts. Firecrawl and ScraperAPI links may earn a commission.
+All five providers use the same success criteria.
 
-**Статус на 2026-12-25 (после ревью): реестр, каркас, калибровка Jina Reader
-(15 URL × 1 попытка, без ключа: 12/15 success), 6 первичных эталонов в
-`baselines/` и номинальные тарифы шести провайдеров. Сравнительного рейтинга
-ещё нет: остальные провайдеры не запускались. Публиковать как рейтинг нельзя.**
+Compare Firecrawl with [Jina Reader](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-jina/),
+[Exa](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-exa/),
+[ScraperAPI](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-scraperapi/) or
+[Tavily](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-tavily/).
+The [cost calculator](https://robert-nasyrov.github.io/agent-webdata-bench/#cw-heading)
+includes billed Firecrawl responses that missed required text. The raw v1 export preserves the original nominal estimate.
+
+### Rebuild from the public data
+
+Use Python 3.12 with the dependencies from `requirements.txt`. No API keys are needed.
+
+```sh
+python -B scripts/build_site.py --from-public
+python -B -m unittest discover -s tests
+node --test tests/measure.test.cjs
+python -B scripts/weekly_check.py
+```
+
+[Weekly checks](https://github.com/robert-nasyrov/agent-webdata-bench/actions/workflows/weekly.yml)
+run on Mondays at 03:17 UTC. The job checks the release, compares deployed files and
+samples up to seven public documentation pages using anonymous Jina Reader requests.
+See the run summary and weekly-report artifact for results. Full provider reruns need
+separate quotas. The check never overwrites the five-provider comparison.
 
 ## Что проверяем
 
@@ -134,7 +156,7 @@ p50 3610 мс, p95 18142 мс (считается только по success), me
 | Oxylabs | 50% на клиента, cap $2 000, cookie 30 дней | wire или PayPal, минимум $25 |
 | Bright Data | $100 кредитом + 50% revenue share до $2 500 на клиента | способ выплаты в источнике не указан — спрашивать поддержку |
 
-Остальные провайдеры — `affiliate.status: to_verify`. Ставить проценты и
+Firecrawl и ScraperAPI подключены на сайте. Ставить проценты и
 способы выплат из ответа LLM в реестр запрещено: только строка с URL вендора,
 датой проверки и ссылкой на снимок.
 
@@ -143,12 +165,12 @@ p50 3610 мс, p95 18142 мс (считается только по success), me
 - 15 URL — это пилот методики, а не статистически значимый рейтинг.
 - Прогон на бесплатных тарифах не равен прогону на платном тарифе.
 - Успешный ответ API не означает, что у провайдера хорошая поддержка и SLA.
-- Никаких выводов "кто победил" до публикации сырых данных и повторного прогона.
+- Результаты отдельного прогона относятся к выбранным URL и дате замера.
 
 ## Циклы H1 (заготовка)
 
 - **Разведчик** — обновляет цены/условия и находит новые API.
 - **Бенчмаркер** — `run_pilot.py`, пишет датасет.
-- **Издатель** — статика из датасета + GitHub (следующий шаг).
+- **Издатель** — генерация из открытой выгрузки и публикация через GitHub Pages.
 - **Дистрибьютор** — черновики постов/ответов (делает человек).
 - **Аналитик** — недельный отчёт и kill/scale (следующий шаг).

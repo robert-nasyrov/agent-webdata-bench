@@ -11,6 +11,7 @@ providers:
     output: "markdown"
     docs_url: "https://docs.firecrawl.dev/"
     pricing_url: "https://www.firecrawl.dev/pricing"
+    affiliate_url: "https://firecrawl.link/robert-nasyrov"
     env_keys: ["FIRECRAWL_API_KEY"]
     adapter: "firecrawl"
     adapter_status: "verified"

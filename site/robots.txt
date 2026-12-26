@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: ClaudeBot
 Allow: /
+
+Sitemap: https://robert-nasyrov.github.io/agent-webdata-bench/sitemap.xml

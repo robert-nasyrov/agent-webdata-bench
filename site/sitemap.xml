@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-jina/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-exa/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-scraperapi/</loc></url>
+  <url><loc>https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-tavily/</loc></url>
+</urlset>

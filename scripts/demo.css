@@ -1,0 +1,94 @@
+#demo {
+  margin-top: 28px;
+  padding: clamp(16px, 3vw, 26px);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 15px;
+  color-scheme: dark;
+}
+#demo .demo-intro, #demo .demo-tools, #demo .demo-field, #demo .demo-run {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#demo .demo-intro, #demo .demo-field { justify-content: space-between }
+#demo .demo-label {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+#demo-heading { margin: 5px 0 0; font-size: clamp(20px, 3vw, 25px); line-height: 1.2 }
+#demo p { margin: 10px 0 0 }
+#demo #demo-privacy, #demo #demo-match { color: #b6c6d7; font-size: 13px; margin-top: 4px }
+#demo .demo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 16px;
+}
+#demo .demo-field { min-height: 26px }
+#demo label { font-size: 15px; font-weight: 650 }
+#demo output {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #242c39;
+  color: #bdc9dc;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+#demo output:empty { display: none }
+#demo output::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+#demo output[data-state="pass"] { color: #80eac9; background: var(--accent-soft) }
+#demo output[data-state="miss"] { color: #ffcf76; background: #3a3022 }
+#demo textarea, #demo input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #536179;
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--bg);
+  font: 14px/1.55 ui-monospace, Consolas, monospace;
+}
+#demo textarea { margin-top: 7px; resize: vertical; min-height: 6em }
+#demo textarea::placeholder, #demo input::placeholder { color: #99a7bb }
+#demo .demo-run { margin-top: 7px }
+#demo input { flex: 1 1 15rem }
+#demo button {
+  padding: 9px 14px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  border: 1px solid #536179;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+}
+#demo button:hover { border-color: var(--accent); color: var(--accent) }
+#demo #demo-compare { background: var(--accent); border-color: transparent; color: #0c1b19; padding-inline: 24px }
+#demo #demo-compare:hover { background: #9aefd4 }
+#demo :focus-visible { outline: 3px solid var(--warn); outline-offset: 3px }
+#demo #demo-status { margin-top: 18px; padding-top: 14px; border-top: 1px solid #334052; font-weight: 600 }
+#demo #demo-status:empty { display: none }
+@media (max-width: 680px) {
+  #demo .demo-pair { grid-template-columns: minmax(0, 1fr) }
+  #demo textarea, #demo input { font-size: 16px }
+  #demo #demo-compare { width: 100% }
+}

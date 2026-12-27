@@ -6,9 +6,9 @@ from urllib.parse import urlencode
 PRODUCT = "https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily"
 COPY = {
     "home": (
-        "Would a second API recover the text you need?",
-        "Compare saved Firecrawl and Tavily results on your own pages. See which phrases "
-        "each API missed and what each usable page cost at your rates.",
+        "Compare up to 10 pages at once",
+        "Check multiple phrases per page, model both fallback orders and enter your costs "
+        "to see what each usable page cost. Save the report as Markdown or JSON.",
     ),
     "firecrawl-vs-tavily": (
         "Try both fallback orders on your pages",
@@ -48,13 +48,15 @@ def render_checker(path: str) -> str:
     if slug not in COPY:
         return ""
     title, body = COPY[slug]
+    demo = ('<p><a href="../#demo">Try the free one-page demo</a> before comparing a batch.</p>'
+            if slug not in {"home", "firecrawl-vs-tavily", "http-200-extraction-failures"} else "")
     query = urlencode({
         "utm_source": "benchmark" if slug == "home" else "benchmark-guides",
         "utm_medium": "referral",
         "utm_campaign": "extraction-kit",
         "utm_content": slug,
     })
-    return f"""<aside id="offline-checker" aria-labelledby="checker-heading">
+    return f"""{demo}<aside id="offline-checker" aria-labelledby="checker-heading">
   <div>
     <span class="kit-label">Our offline tool · Firecrawl vs Tavily</span>
     <h2 id="checker-heading">{escape(title)}</h2>

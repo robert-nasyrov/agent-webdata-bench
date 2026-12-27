@@ -226,6 +226,7 @@ def _page(peer, summary, attempts, urls, base_url, pages):
     <b>{fc_only}</b>. Either order would have covered <b>{len(pairs) - neither} of {len(pairs)}</b>
     matched checks if the second API returned the same result on retry.</p>
   <p class="muted">This estimate pairs separate calls by URL and round. We did not run live retries.</p>
+  <p><a href="../#demo">Try the free browser demo</a> to check one required phrase in two saved responses.</p>
   {render_checker(path)}"""
     desc = (f"{title} on {n_urls} shared URLs. Firecrawl passed {rates[0]} of its checks, "
             f"{name} passed {rates[1]}. Compare latency, cost and results by page type.")

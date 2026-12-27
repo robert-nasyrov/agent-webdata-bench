@@ -15,6 +15,10 @@ Those 90 attempts cover 19 distinct URLs. Phrase matching can miss text after ch
 
 ## Check your own API responses
 
+[Try the free browser demo](https://robert-nasyrov.github.io/agent-webdata-bench/?utm_source=github&utm_medium=referral&utm_campaign=first100#demo).
+Paste two saved texts and enter one required phrase. The comparison runs in the browser.
+The sample is fictional. A match only tells you that the phrase appears somewhere in the text.
+
 [check_extraction.py](check_extraction.py) checks the exact field your application uses.
 It runs locally with Python 3.10+ and the standard library. No API key or installation is required.
 From the repository root, try the sample response and audit the benchmark CSV.
@@ -84,7 +88,7 @@ Use Python 3.12 with the dependencies from `requirements.txt`. No API keys are n
 ```sh
 python -B scripts/build_site.py --from-public
 python -B -m unittest discover -s tests
-node --test tests/measure.test.cjs tests/metrica.test.cjs
+node --test tests/measure.test.cjs tests/metrica.test.cjs tests/demo.test.cjs
 python -B scripts/weekly_check.py
 ```
 

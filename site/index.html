@@ -144,6 +144,8 @@
     code { background: #1e2633; padding: 2px 5px; border-radius: 4px; font-size: 12px; }
   </style>
 <link rel="stylesheet" href="storefront.css">
+<link rel="stylesheet" href="demo.css">
+<script defer src="demo.js"></script>
 <link rel="stylesheet" href="consent.css">
 <script defer src="metrica.js" data-metrica="115854295" data-report="home"></script>
 <script defer src="measure.js" data-report="home"></script>
@@ -164,7 +166,7 @@
         <div class="stat"><b>5</b><span>Active providers benchmarked</span></div>
         <div class="stat"><b>15</b><span>Clean baselines (<code>o200k_base</code>)</span></div>
       </div>
-      <nav class="jumps" aria-label="Jump to"><a href="#leaderboard">Results ↓</a><a href="#offline-checker">Offline checker · $9 ↓</a><a href="#cw-heading">Cost calculator ↓</a><a href="#guides">Reports and comparisons ↓</a><a href="#method">Methodology ↓</a></nav>
+      <nav class="jumps" aria-label="Jump to"><a href="#leaderboard">Results ↓</a><a href="#demo">Try the free demo ↓</a><a href="#offline-checker">Offline checker · $9 ↓</a><a href="#cw-heading">Cost calculator ↓</a><a href="#guides">Reports and comparisons ↓</a><a href="#method">Methodology ↓</a></nav>
     </header>
 
     <h2>Overall leaderboard</h2>
@@ -252,11 +254,55 @@
       </table>
     </div>
 
+    <section id="demo" aria-labelledby="demo-heading">
+  <div class="demo-intro">
+    <div>
+      <span class="demo-label">Free demo · One page</span>
+      <h2 id="demo-heading">Which API kept the phrase you need?</h2>
+    </div>
+    <div class="demo-tools">
+      <button type="button" id="demo-example">Load example</button>
+      <button type="button" id="demo-clear">Clear</button>
+    </div>
+  </div>
+  <p>Try the sample or paste the text your agent reads from two responses for the same page.</p>
+  <p id="demo-privacy">The check runs in your browser. Use up to 100,000 characters per text and 200 per phrase. Leave out API keys and private data.</p>
+  <noscript><p>Enable JavaScript to compare the two texts in your browser.</p></noscript>
+  <div class="demo-pair">
+    <div>
+      <div class="demo-field">
+        <label for="demo-left">Firecrawl</label>
+        <output id="demo-left-result" for="demo-left demo-phrase" aria-live="off"></output>
+      </div>
+      <textarea id="demo-left" class="ym-disable-keys" rows="4"
+        placeholder="Paste Firecrawl text here" aria-describedby="demo-privacy demo-left-result"
+        autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+    </div>
+    <div>
+      <div class="demo-field">
+        <label for="demo-right">Tavily</label>
+        <output id="demo-right-result" for="demo-right demo-phrase" aria-live="off"></output>
+      </div>
+      <textarea id="demo-right" class="ym-disable-keys" rows="4"
+        placeholder="Paste Tavily text here" aria-describedby="demo-privacy demo-right-result"
+        autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+    </div>
+  </div>
+  <label for="demo-phrase">Required phrase</label>
+  <div class="demo-run">
+    <input type="text" id="demo-phrase" class="ym-disable-keys" required
+      placeholder="Enter a phrase to find" aria-describedby="demo-match demo-privacy"
+      autocomplete="off" spellcheck="false" autocapitalize="off" autocorrect="off">
+    <button type="button" id="demo-compare">Compare texts</button>
+  </div>
+  <p id="demo-match">Matching ignores case and treats consecutive spaces, tabs and line breaks as one space.</p>
+  <p id="demo-status" role="status" aria-atomic="true"></p>
+</section>
     <aside id="offline-checker" aria-labelledby="checker-heading">
   <div>
     <span class="kit-label">Our offline tool · Firecrawl vs Tavily</span>
-    <h2 id="checker-heading">Would a second API recover the text you need?</h2>
-    <p>Compare saved Firecrawl and Tavily results on your own pages. See which phrases each API missed and what each usable page cost at your rates.</p>
+    <h2 id="checker-heading">Compare up to 10 pages at once</h2>
+    <p>Check multiple phrases per page, model both fallback orders and enter your costs to see what each usable page cost. Save the report as Markdown or JSON.</p>
     <p class="kit-spec">Python 3.9+ · JSON input · Up to 10 page pairs per run · No API keys</p>
   </div>
   <div class="kit-action">

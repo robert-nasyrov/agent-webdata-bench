@@ -64,6 +64,28 @@ class PublishedSite(unittest.TestCase):
                 actual = ROOT / 'site' / filename.relative_to(self.site)
                 self.assertEqual(filename.read_text('utf-8'), actual.read_text('utf-8'), str(actual))
 
+    def test_free_demo(self):
+        home = self.pages['']
+        self.assertEqual(len(home.select('section#demo')), 1)
+        self.assertTrue(home.select_one('a[href="#demo"]'))
+        self.assertTrue(home.select_one('script[defer][src="demo.js"]'))
+        self.assertTrue(home.select_one('link[rel="stylesheet"][href="demo.css"]'))
+        demo = home.select_one('#demo')
+        self.assertFalse(demo.find_parent('form') or demo.select('form, [name], [form]'))
+        self.assertIsNotNone(demo.select_one('#demo-status[role="status"]'))
+        self.assertEqual(len(demo.select('button[type="button"]')), 3)
+        for field in ('demo-left', 'demo-right', 'demo-phrase'):
+            control = demo.find(id=field)
+            self.assertEqual(control['autocomplete'], 'off')
+            self.assertEqual(control['spellcheck'], 'false')
+            self.assertIn('ym-disable-keys', control['class'])
+            self.assertIsNotNone(demo.find('label', attrs={'for': field}))
+        for path, page in self.pages.items():
+            if path and page.select_one('#offline-checker'):
+                self.assertIsNotNone(page.find('a', href='../#demo'), path)
+        self.assertTrue(self.pages['http-200-extraction-failures/'].find(
+            'a', href='../firecrawl-vs-tavily/#fallback'))
+
     def test_gumroad_placements_match_registered_links(self):
         product = 'https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily'
         def destination(source, content):

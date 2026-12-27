@@ -6,6 +6,9 @@ It uses Python 3.10+ and the standard library. You can copy
 [check_extraction.py](../check_extraction.py) by itself. It reads UTF-8 input
 and makes no network requests.
 
+For a quick comparison, [check two texts in the free browser demo](https://robert-nasyrov.github.io/agent-webdata-bench/?utm_source=github&utm_medium=referral&utm_campaign=first100#demo).
+It checks one phrase locally, ignoring case and collapsing whitespace. Leave out credentials and private data.
+
 ## Try a passing and a failing check
 
 Run these commands from the repository root with the

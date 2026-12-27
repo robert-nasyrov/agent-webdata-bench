@@ -185,7 +185,10 @@ can also break a phrase match, so inspect a sample of failures before switching 
 before running the test.</li><li>Keep errors, challenges and missing fields separate.
 Normalize whitespace, case and Markdown formatting before checking text.</li>
 <li>If your application reads metadata, score those fields explicitly. Flag missing evidence
-before passing the text to a model.</li></ol>"""
+before passing the text to a model.</li></ol>
+<p><a href="../#demo">Check one phrase in two saved texts</a> in your browser.
+For a different question, see <a href="../firecrawl-vs-tavily/#fallback">how often
+Firecrawl or Tavily covered a gap left by the other API</a> in 105 matched checks.</p>"""
     return headline, body, ("Filter the CSV to HTTP 200 and success=False. Exclude blocked=True and rows "
                             "with an error. Keep positive returned_tokens and recall below 1. Divide that count "
                             "by the number of all HTTP 200 rows for the same service.")

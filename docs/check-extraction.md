@@ -60,6 +60,18 @@ replace `-` with `response.json` and omit the redirection.
 With `--json`, input errors produce an `error` field. Command syntax errors
 use the standard Python argument parser and go to stderr.
 
+## Compare Firecrawl and Tavily on the same pages
+
+Run the free `check` command once per saved text using the same phrases for both APIs.
+For each page where the first API fails, see whether the second passes. Count those
+matches to estimate how many pages a fallback could recover.
+
+To automate that comparison, our
+[offline checker on Gumroad](https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily?utm_source=github&utm_medium=referral&utm_campaign=extraction-kit&utm_content=check-extraction)
+**($9 once)** checks both fallback orders and compares cost per usable page at your rates.
+Fill the included JSON template with up to 10 pairs of saved outputs per run.
+It runs locally with Python 3.9+ and makes no API calls.
+
 ## Reproduce the benchmark counts
 
 ```sh

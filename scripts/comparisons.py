@@ -10,6 +10,11 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
 
+if __package__:
+    from .storefront import render_checker
+else:
+    from storefront import render_checker
+
 
 NAMES = {
     "firecrawl": "Firecrawl", "jina": "Jina Reader", "exa": "Exa Contents",
@@ -210,6 +215,18 @@ def _page(peer, summary, attempts, urls, base_url, pages):
         caveat = ("<p><b>Unequal samples.</b> ScraperAPI ran out of trial credits. Its results cover "
                   "one complete round. The table below includes all three Firecrawl rounds.</p>")
     matched = (_count([a for a, _ in pairs]), _count([b for _, b in pairs]))
+    fallback = ""
+    if peer == "tavily":
+        fc_only, tavily_only = shared[True, False], shared[False, True]
+        neither = shared[False, False]
+        fallback = f"""
+  <h2 id="fallback">When would a second API help?</h2>
+  <p>Of the {tavily_only + neither} checks Firecrawl missed, Tavily passed
+    <b>{tavily_only}</b>. Of the {fc_only + neither} checks Tavily missed, Firecrawl passed
+    <b>{fc_only}</b>. Either order would have covered <b>{len(pairs) - neither} of {len(pairs)}</b>
+    matched checks if the second API returned the same result on retry.</p>
+  <p class="muted">This estimate pairs separate calls by URL and round. We did not run live retries.</p>
+  {render_checker(path)}"""
     desc = (f"{title} on {n_urls} shared URLs. Firecrawl passed {rates[0]} of its checks, "
             f"{name} passed {rates[1]}. Compare latency, cost and results by page type.")
     return f"""<!doctype html>
@@ -252,7 +269,7 @@ def _page(peer, summary, attempts, urls, base_url, pages):
     {float(summary["min_recall"]):.0%} of the preselected text anchors.
     Repeated calls to a single URL count as separate attempts.</p>
   <div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
-    <a href="../data/summary.json">Summary (JSON)</a><a href="../llms.txt">Methodology</a></div>
+    <a href="../data/summary.json">Summary (JSON)</a><a href="../llms.txt">Methodology</a></div>{fallback}
   <h2>Explore the APIs</h2>
   <p class="muted">We may earn a commission if you buy through these links.
     Both services use the same scoring rules.</p>

@@ -64,6 +64,47 @@ class PublishedSite(unittest.TestCase):
                 actual = ROOT / 'site' / filename.relative_to(self.site)
                 self.assertEqual(filename.read_text('utf-8'), actual.read_text('utf-8'), str(actual))
 
+    def test_gumroad_placements_match_registered_links(self):
+        product = 'https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily'
+        def destination(source, content):
+            return (f'{product}?utm_source={source}&utm_medium=referral'
+                    f'&utm_campaign=extraction-kit&utm_content={content}')
+
+        placements = {'', 'firecrawl-vs-tavily/', 'firecrawl-alternatives/',
+                      'cheapest-web-scraping-api/', 'best-web-scraping-api-for-ai-agents/',
+                      'http-200-extraction-failures/', 'scraping-api-repeatability/'}
+        self.assertTrue(placements.issubset(self.pages))
+        for path, doc in self.pages.items():
+            with self.subTest(path=path):
+                links = doc.select('a[href*="gumroad.com"]')
+                self.assertEqual(len(links), int(path in placements))
+                self.assertEqual(len(doc.select('link[href$="storefront.css"]')), len(links))
+                if not links:
+                    continue
+                link, = links
+                self.assertEqual(link['href'], destination(
+                    'benchmark-guides' if path else 'benchmark', path.rstrip('/') or 'home'))
+                self.assertIn('noopener', link['rel'])
+                self.assertFalse(link.has_attr('data-provider'))
+                self.assertEqual(link['data-product'], 'offline-extraction-kit')
+                box = link.find_parent('aside', id='offline-checker')
+                self.assertIsNotNone(box.find(id=box['aria-labelledby']))
+                for text in ('Our offline tool', '$9 once', '10 page pairs', 'Python 3.9+'):
+                    self.assertIn(text, box.get_text())
+        for file, tag in [('README.md', 'readme'), ('docs/check-extraction.md', 'check-extraction')]:
+            md = (ROOT / file).read_text('utf-8')
+            self.assertEqual(md.count('gumroad.com'), 1)
+            self.assertIn('](' + destination('github', tag) + ')', md)
+            self.assertIn('$9 once', md)
+
+    def test_fallback_example(self):
+        doc = self.pages['firecrawl-vs-tavily/']
+        paragraph = doc.select_one('#fallback + p')
+        self.assertEqual([b.text for b in paragraph.select('b')], ['1', '36', '92 of 105'])
+        self.assertIn('14 checks Firecrawl missed', paragraph.text)
+        self.assertIn('49 checks Tavily missed', paragraph.text)
+        self.assertIn('did not run live retries', paragraph.find_next_sibling('p').text)
+
     def test_all_explorer_cells(self):
         data = json.loads(self.pages['http-200-extraction-failures/'].select_one('#probe-data').string)
         self.assertEqual(len(data),35)

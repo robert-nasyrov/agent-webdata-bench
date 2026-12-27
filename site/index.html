@@ -143,6 +143,7 @@
     footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
     code { background: #1e2633; padding: 2px 5px; border-radius: 4px; font-size: 12px; }
   </style>
+<link rel="stylesheet" href="storefront.css">
 <link rel="stylesheet" href="consent.css">
 <script defer src="metrica.js" data-metrica="115854295" data-report="home"></script>
 <script defer src="measure.js" data-report="home"></script>
@@ -163,7 +164,7 @@
         <div class="stat"><b>5</b><span>Active providers benchmarked</span></div>
         <div class="stat"><b>15</b><span>Clean baselines (<code>o200k_base</code>)</span></div>
       </div>
-      <nav class="jumps" aria-label="Jump to"><a href="#leaderboard">Results ↓</a><a href="#cw-heading">Cost calculator ↓</a><a href="#guides">Reports and comparisons ↓</a><a href="#method">Methodology ↓</a></nav>
+      <nav class="jumps" aria-label="Jump to"><a href="#leaderboard">Results ↓</a><a href="#offline-checker">Offline checker · $9 ↓</a><a href="#cw-heading">Cost calculator ↓</a><a href="#guides">Reports and comparisons ↓</a><a href="#method">Methodology ↓</a></nav>
     </header>
 
     <h2>Overall leaderboard</h2>
@@ -251,6 +252,19 @@
       </table>
     </div>
 
+    <aside id="offline-checker" aria-labelledby="checker-heading">
+  <div>
+    <span class="kit-label">Our offline tool · Firecrawl vs Tavily</span>
+    <h2 id="checker-heading">Would a second API recover the text you need?</h2>
+    <p>Compare saved Firecrawl and Tavily results on your own pages. See which phrases each API missed and what each usable page cost at your rates.</p>
+    <p class="kit-spec">Python 3.9+ · JSON input · Up to 10 page pairs per run · No API keys</p>
+  </div>
+  <div class="kit-action">
+    <a data-product="offline-extraction-kit" href="https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily?utm_source=benchmark&amp;utm_medium=referral&amp;utm_campaign=extraction-kit&amp;utm_content=home"
+       target="_blank" rel="noopener">View on Gumroad <span aria-hidden="true">↗</span></a>
+    <strong>$9 once</strong>
+  </div>
+</aside>
     <section id="cost-calculator" aria-labelledby="cw-heading">
       <style>
         #cost-calculator .cw-inputs, #cost-calculator .cw-row {
@@ -437,7 +451,7 @@
   </script>
 <aside id="awb-choice" aria-labelledby="awb-choice-title" hidden>
   <strong id="awb-choice-title">Allow analytics cookies?</strong>
-  <p>Yandex Metrica helps us count visits, downloads, clicks to providers and signups. Session recording is off. You can change your choice in Analytics settings.</p>
+  <p>Yandex Metrica helps us count visits, downloads, signups and clicks to API providers and our Gumroad product. Session recording is off. You can change your choice in Analytics settings.</p>
   <div><a href="https://yandex.com/legal/confidential/" target="_blank" rel="noreferrer noopener">Yandex privacy policy</a>
     <button type="button" id="awb-decline">Decline</button>
     <button type="button" id="awb-allow">Allow analytics</button>

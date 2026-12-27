@@ -104,6 +104,7 @@ a difficult page contributes no time to this table, even if your agent then has 
 Tavily Extract calls finished within two seconds. For your own evaluation, count all assigned pages
 in the denominator and only usable results delivered before the deadline in the numerator.
 Include time spent on retries.</p></div>
+
 <details><summary>Reproduce the figures from the public CSV</summary><p>Keep attempt 1, group by URL and retain groups with five successful services. Compute each provider’s median elapsed_ms across those URLs and divide by 1,000.</p></details>
 <div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
 <a href="../data/summary.json">Summary (JSON)</a><a href="../#cw-heading">Estimate API costs</a></div>
@@ -112,7 +113,7 @@ Include time spent on retries.</p></div>
 </main>
 <aside id="awb-choice" aria-labelledby="awb-choice-title" hidden>
   <strong id="awb-choice-title">Allow analytics cookies?</strong>
-  <p>Yandex Metrica helps us count visits, downloads, clicks to providers and signups. Session recording is off. You can change your choice in Analytics settings.</p>
+  <p>Yandex Metrica helps us count visits, downloads, signups and clicks to API providers and our Gumroad product. Session recording is off. You can change your choice in Analytics settings.</p>
   <div><a href="https://yandex.com/legal/confidential/" target="_blank" rel="noreferrer noopener">Yandex privacy policy</a>
     <button type="button" id="awb-decline">Decline</button>
     <button type="button" id="awb-allow">Allow analytics</button>

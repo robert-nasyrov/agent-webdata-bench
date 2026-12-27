@@ -77,6 +77,7 @@ li {padding:4px 0}
 
 .panel td,.panel th {padding-inline:clamp(3px,1.5vw,14px)}
 </style>
+<link rel="stylesheet" href="../storefront.css">
 <link rel="stylesheet" href="../consent.css">
 <script defer src="../metrica.js" data-metrica="115854295" data-report="firecrawl-alternatives"></script>
 <script defer src="../measure.js" data-report="firecrawl-alternatives"></script>
@@ -116,6 +117,19 @@ another round. Each service saw the same 35 URLs once. A pass required all refer
 Formatting can affect the check, and a pass can miss omissions elsewhere.</p>
 <p>Use the <a href="https://github.com/robert-nasyrov/agent-webdata-bench/blob/main/docs/check-extraction.md">free Python extraction checker</a> on saved responses.
 Choose the phrases that matter to your task and review a sample of failures by hand.</p>
+<aside id="offline-checker" aria-labelledby="checker-heading">
+  <div>
+    <span class="kit-label">Our offline tool · Firecrawl vs Tavily</span>
+    <h2 id="checker-heading">Could Tavily replace Firecrawl for your project?</h2>
+    <p>Pair the same pages from both APIs. See exactly which phrases you would lose or gain by switching, then check whether either service meets your coverage target.</p>
+    <p class="kit-spec">Python 3.9+ · JSON input · Up to 10 page pairs per run · No API keys</p>
+  </div>
+  <div class="kit-action">
+    <a data-product="offline-extraction-kit" href="https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily?utm_source=benchmark-guides&amp;utm_medium=referral&amp;utm_campaign=extraction-kit&amp;utm_content=firecrawl-alternatives"
+       target="_blank" rel="noopener">View on Gumroad <span aria-hidden="true">↗</span></a>
+    <strong>$9 once</strong>
+  </div>
+</aside>
 <details><summary>Reproduce the figures from the public data</summary><p>Filter attempt to 1. For each provider collect the url_id values where success is True. Intersect that set with Firecrawl’s set to get kept pages. Count each set’s unique members for gains and losses. Count their union for a hypothetical fallback.</p></details>
 <div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
 <a href="../data/summary.json">Summary (JSON)</a><a href="../#cw-heading">Estimate API costs</a></div>
@@ -126,7 +140,7 @@ We may earn a commission on purchases.</p>
 </main>
 <aside id="awb-choice" aria-labelledby="awb-choice-title" hidden>
   <strong id="awb-choice-title">Allow analytics cookies?</strong>
-  <p>Yandex Metrica helps us count visits, downloads, clicks to providers and signups. Session recording is off. You can change your choice in Analytics settings.</p>
+  <p>Yandex Metrica helps us count visits, downloads, signups and clicks to API providers and our Gumroad product. Session recording is off. You can change your choice in Analytics settings.</p>
   <div><a href="https://yandex.com/legal/confidential/" target="_blank" rel="noreferrer noopener">Yandex privacy policy</a>
     <button type="button" id="awb-decline">Decline</button>
     <button type="button" id="awb-allow">Allow analytics</button>

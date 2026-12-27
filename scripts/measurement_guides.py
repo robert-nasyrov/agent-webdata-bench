@@ -12,8 +12,10 @@ from urllib.parse import urlsplit
 
 if __package__:
     from .comparisons import NAMES, _STYLE, _link
+    from .storefront import render_checker
 else:
     from comparisons import NAMES, _STYLE, _link
+    from storefront import render_checker
 
 
 _GUIDES = (
@@ -340,6 +342,7 @@ def _render(guide, report, day, base_url):
 <h1>{title}</h1>
 <p class="topic">{escape(lead)}</p>
 {body}
+{render_checker(path)}
 <details><summary>Reproduce the figures from the public CSV</summary><p>{escape(method)}</p></details>
 <div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
 <a href="../data/summary.json">Summary (JSON)</a><a href="../#cw-heading">Estimate API costs</a></div>

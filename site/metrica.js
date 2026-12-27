@@ -58,6 +58,8 @@
       const params = {...labels, service:event.provider, link_type:event.offer};
       goal('provider_click', params);
       if (event.offer === 'affiliate') window.ym(id, 'reachGoal', 'affiliate_click', params);
+    } else if (event.event === 'gumroad_click' && event.product === 'offline-extraction-kit') {
+      goal('gumroad_click', {...labels, product:'offline-extraction-kit'});
     } else if (event.event === 'signup_accepted') {
       goal('signup_accepted', labels);
     } else if (event.event === 'dataset_download') {

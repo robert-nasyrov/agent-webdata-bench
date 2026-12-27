@@ -28,6 +28,15 @@ The first command checks for two phrases. A missing phrase produces exit code 1 
 in the list. The second counts the outcomes already recorded in the CSV.
 [Try the failing example, standard input and CI output](docs/check-extraction.md).
 
+**Would a second API cover the gaps?** In our [matched comparison](https://robert-nasyrov.github.io/agent-webdata-bench/firecrawl-vs-tavily/#fallback),
+Tavily passed 1 of the 14 checks Firecrawl missed. Firecrawl passed 36 of the 49 Tavily missed.
+We paired separately recorded calls by URL and round to estimate fallback coverage.
+
+For your own data, the CLI above is free. Our
+[Firecrawl vs Tavily offline checker on Gumroad](https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily?utm_source=github&utm_medium=referral&utm_campaign=extraction-kit&utm_content=readme)
+**($9 once)** compares up to 10 pairs of saved outputs per run. It models both fallback orders
+and calculates cost per usable page from your bills. It runs locally with Python 3.9+ and JSON.
+
 ## Choose an API
 
 | Question | Compare on the same inputs |
@@ -83,8 +92,9 @@ python -B scripts/weekly_check.py
 
 On the official project site, Yandex Metrica loads after a visitor opts in. Choose **Analytics settings**
 at the bottom of any page to change that choice. Session Replay, form analysis and click maps are off.
-The four events distinguish a provider visit attempt, its affiliate subset, a dataset download click
-and an accepted signup. The signup event carries no email address. Installation checks with
+Events distinguish a provider visit attempt, its affiliate subset, a dataset download click,
+an accepted signup and a click to our Gumroad product. The `gumroad_click` event records
+interest only. Sales are reported separately in Gumroad. The signup event carries no email address. Installation checks with
 `?awb_check=1` are marked `traffic=installation_check` and cannot trigger these goals.
 The site works when analytics is declined or blocked.
 

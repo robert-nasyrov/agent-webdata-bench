@@ -11,6 +11,8 @@ const measure = read('measure.js');
 const tagId = 123456789;
 const base = 'https://robert-nasyrov.github.io/agent-webdata-bench/';
 const choiceKey = 'awb:metrics-choice-v1';
+const kit = 'offline-extraction-kit';
+const kitUrl = 'https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily?utm_source=bench&utm_content=private';
 
 function visit({choice, privacy = {}, storageBlocked = false, site = base, debug = '',
                 report = 'test-report', id = String(tagId)} = {}) {
@@ -42,9 +44,9 @@ function visit({choice, privacy = {}, storageBlocked = false, site = base, debug
   document.currentScript = {dataset: {report}};
   vm.runInContext(measure, ctx, {filename: 'measure.js'});
   document.currentScript = null;
-  const click = (provider, href) => listeners.click({
+  const click = (provider, href, product) => listeners.click({
     type: 'click', button: 0,
-    target: {closest: () => Object.assign(new URL(href), {dataset: {provider}})}
+    target: {closest: () => Object.assign(new URL(href), {dataset: {provider, product}})}
   });
   const methods = () => history.map(call => call[1]);
   const goals = () => history.filter(call => call[1] === 'reachGoal');
@@ -130,10 +132,30 @@ test('only partner destinations generate the extra affiliate goal', () => {
   assert.doesNotMatch(JSON.stringify(history), /firecrawl\.link|scraperapi\.com|fp_ref|private/);
 });
 
+test('only consented Gumroad clicks send the fixed product goal and sanitized context', () => {
+  const {controls, history, methods, click, window} = visit();
+  click('', kitUrl, kit);
+  assert.deepEqual(methods(), []);
+  controls['awb-allow'].click();
+  click('', kitUrl, kit);
+  window.awbSend({event:'gumroad_click', product:'secret@hidden.org'});
+  const params = {report:'test-report', source:'devto', traffic:'visitor', product:kit};
+  assert.deepEqual(methods(), ['init', 'hit', 'params', 'reachGoal']);
+  assert.deepEqual({...history[2][2]}, {action:'gumroad_click', ...params});
+  assert.equal(history[3][2], 'gumroad_click');
+  assert.deepEqual({...history[3][3]}, params);
+  controls['awb-privacy'].click();
+  controls['awb-decline'].click();
+  click('', kitUrl, kit);
+  assert.deepEqual(methods(), ['init', 'hit', 'params', 'reachGoal', 'destruct']);
+  assert.doesNotMatch(JSON.stringify(history), /gumroad\.com|secret|private|utm_/);
+});
+
 test('diagnostic hits are separated from visitors and never generate conversions', () => {
   for (const debug of ['&_ym_debug=2', '&awb_check=1', '&_ym_status-check=test']) {
     const {history, click, goals} = visit({choice:'allow', debug});
     click('firecrawl','https://firecrawl.link/test');
+    click('', kitUrl, kit);
     assert.equal(history[1][3].params.traffic,'installation_check');
     assert.equal(goals().length,0);
     assert.doesNotMatch(JSON.stringify(history),/secret|@hidden|private|utm_source|awb_check|_ym_debug/);
@@ -149,6 +171,7 @@ test('privacy signals, decline, invalid tag and unrelated pages prevent loading'
   ]) {
     const {history, loads, click} = visit({choice: 'allow', ...options});
     click('firecrawl', 'https://firecrawl.link/test');
+    click('', kitUrl, kit);
     assert.equal(history.length, 0);
     assert.equal(loads.length, 0);
   }

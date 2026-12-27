@@ -1,0 +1,44 @@
+#offline-checker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 26px);
+  background: linear-gradient(105deg, #122623, #141922 78%);
+  border: 1px solid #30554d;
+  border-radius: 12px;
+}
+#offline-checker > div:first-child { flex: 1 1 25rem; min-width: 0 }
+#offline-checker .kit-label {
+  color: #69dfba;
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  font-size: 12px;
+  font-weight: 650;
+}
+#checker-heading { margin: 7px 0; font-size: clamp(19px, 3vw, 23px); line-height: 1.2 }
+#offline-checker p { margin: 0; font-size: 15px; line-height: 1.5; max-width: 69ch }
+#offline-checker .kit-spec { margin-top: 10px; font-size: 13px; color: #b6c6d7 }
+#offline-checker .kit-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+#offline-checker a {
+  background: #68dfba;
+  color: #0c1b19;
+  text-decoration: none;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 650;
+  border-radius: 8px;
+}
+#offline-checker a:hover { background: #9aefd4 }
+#offline-checker a:focus-visible { outline: 3px solid #f4b740; outline-offset: 4px }
+@media (max-width: 720px) {
+  #offline-checker .kit-action { flex-direction: row; flex-wrap: wrap; gap: 12px }
+}

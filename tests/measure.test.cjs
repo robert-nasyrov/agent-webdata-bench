@@ -19,9 +19,9 @@ function visit(options = {}) {
     fetch: window.fetch, setTimeout, clearTimeout, sessionStorage: new Map()});
   return {listeners, events: window.dataLayer, button, form, status, resets};
 }
-const click = (provider, href, button = 0) => ({
+const click = (provider, href, button = 0, product) => ({
   type: button === 0 ? 'click' : 'auxclick', button,
-  target: {closest: () => Object.assign(new URL(href), {dataset: {provider}})}
+  target: {closest: () => Object.assign(new URL(href), {dataset: {provider, product}})}
 });
 const submit = {preventDefault() {}};
 test('report names and referral channels never include free-form user inputs', () => {
@@ -49,6 +49,24 @@ test('one page view, middle click and normal clicks, with no raw URL or email', 
   assert.equal(events[2].offer,'affiliate');
   assert.equal(events[3].offer,'direct');
   assert.doesNotMatch(JSON.stringify(events), /fp_ref|secret|example|@|https:/);
+});
+test('only ordinary and middle clicks on the marked Gumroad kit count as product clicks', () => {
+  const product = 'offline-extraction-kit';
+  const href = 'https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily?utm_source=bench&utm_content=private';
+  const {listeners:l, events} = visit({noForm:true, extra:'firecrawl-vs-tavily/?utm_source=github'});
+  l.click(click('', href, 0, product));
+  l.auxclick(click('firecrawl', href, 1, product));
+  l.auxclick(click('', href, 2, product));
+  l.click({...click('', href, 0, product), defaultPrevented:true});
+  l.click(click('', href));
+  l.click(click('', href, 0, 'other-product'));
+  for (const wrong of ['http://nasyrov1.gumroad.com', 'https://nasyrov1.gumroad.com.example.org',
+                        'https://nasyrov1.gumroad.com:8443']) {
+    l.click(click('', href.replace('https://nasyrov1.gumroad.com', wrong), 0, product));
+  }
+  l.click(click('', href.replace('tavily', 'tavily-other'), 0, product));
+  const expected = {event:'gumroad_click', page:'firecrawl-vs-tavily', via:'github', product};
+  assert.deepEqual(Array.from(events.slice(1), e => ({...e})), [expected, expected]);
 });
 test('successful submission is counted only once', async () => {
   let count = 0;

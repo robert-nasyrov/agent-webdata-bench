@@ -19,6 +19,7 @@ if __package__:
     from .workload_guides import build_workload_guides
     from .measurement_guides import build_measurement_guides
     from .choice_guides import build_choice_guides
+    from .storefront import render_checker
 else:
     from comparisons import build_comparisons
     from cost_widget import render_cost_widget
@@ -26,6 +27,7 @@ else:
     from workload_guides import build_workload_guides
     from measurement_guides import build_measurement_guides
     from choice_guides import build_choice_guides
+    from storefront import render_checker
 
 ROOT = Path(__file__).resolve().parents[1]
 METRICA_TAG = 115854295
@@ -284,6 +286,7 @@ def render_html(
                        + guide_group("Choose by page type", workloads)
                        + guide_group("Compare two APIs", comparisons) + '</section>')
     jumps = ('<nav class="jumps" aria-label="Jump to"><a href="#leaderboard">Results ↓</a>'
+             '<a href="#offline-checker">Offline checker · $9 ↓</a>'
              '<a href="#cw-heading">Cost calculator ↓</a><a href="#guides">Reports and comparisons ↓</a>'
              '<a href="#method">Methodology ↓</a></nav>')
 
@@ -577,6 +580,7 @@ def render_html(
       </table>
     </div>
 
+    {render_checker("")}
     {render_cost_widget(summary).strip()}
     {comparisons_nav}
     <h2>Success Rate by Category</h2>
@@ -770,11 +774,13 @@ def main(argv: list[str] | None = None) -> int:
                    f'<script defer src="{prefix}metrica.js" data-metrica="{METRICA_TAG}" data-report="{report}"></script>\n'
                    f'<script defer src="{prefix}measure.js" data-report="{report}"></script>')
         markup = file.read_text(encoding="utf-8")
+        if 'id="offline-checker"' in markup:
+            snippet = f'<link rel="stylesheet" href="{prefix}storefront.css">\n' + snippet
         if markup.count("</head>") != 1 or markup.count("</body>") != 1:
             raise ValueError(f"Incomplete HTML document in {file.name}")
         file.write_text(markup.replace("</head>", snippet + "\n</head>")
                        .replace("</body>", consent + "\n</body>"), encoding="utf-8")
-    for asset in ("measure.js", "metrica.js", "consent.css"):
+    for asset in ("measure.js", "metrica.js", "consent.css", "storefront.css"):
         (out_dir / asset).write_bytes((ROOT / "scripts" / asset).read_bytes())
     print(f"site built -> {out_dir} ({len(raw_rows)} attempts, {baseline_count} baselines)")
     return 0

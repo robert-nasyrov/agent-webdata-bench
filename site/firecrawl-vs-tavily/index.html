@@ -48,6 +48,7 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
   .btn { padding:10px }
 }
 </style>
+<link rel="stylesheet" href="../storefront.css">
 <link rel="stylesheet" href="../consent.css">
 <script defer src="../metrica.js" data-metrica="115854295" data-report="firecrawl-vs-tavily"></script>
 <script defer src="../measure.js" data-report="firecrawl-vs-tavily"></script>
@@ -83,6 +84,25 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
     Repeated calls to a single URL count as separate attempts.</p>
   <div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
     <a href="../data/summary.json">Summary (JSON)</a><a href="../llms.txt">Methodology</a></div>
+  <h2 id="fallback">When would a second API help?</h2>
+  <p>Of the 14 checks Firecrawl missed, Tavily passed
+    <b>1</b>. Of the 49 checks Tavily missed, Firecrawl passed
+    <b>36</b>. Either order would have covered <b>92 of 105</b>
+    matched checks if the second API returned the same result on retry.</p>
+  <p class="muted">This estimate pairs separate calls by URL and round. We did not run live retries.</p>
+  <aside id="offline-checker" aria-labelledby="checker-heading">
+  <div>
+    <span class="kit-label">Our offline tool · Firecrawl vs Tavily</span>
+    <h2 id="checker-heading">Try both fallback orders on your pages</h2>
+    <p>Give the checker saved Firecrawl and Tavily text and the phrases you need. See which gaps each API could fill and compare costs using your own bills.</p>
+    <p class="kit-spec">Python 3.9+ · JSON input · Up to 10 page pairs per run · No API keys</p>
+  </div>
+  <div class="kit-action">
+    <a data-product="offline-extraction-kit" href="https://nasyrov1.gumroad.com/l/firecrawl-vs-tavily?utm_source=benchmark-guides&amp;utm_medium=referral&amp;utm_campaign=extraction-kit&amp;utm_content=firecrawl-vs-tavily"
+       target="_blank" rel="noopener">View on Gumroad <span aria-hidden="true">↗</span></a>
+    <strong>$9 once</strong>
+  </div>
+</aside>
   <h2>Explore the APIs</h2>
   <p class="muted">We may earn a commission if you buy through these links.
     Both services use the same scoring rules.</p>
@@ -91,7 +111,7 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--line) }
 </main>
 <aside id="awb-choice" aria-labelledby="awb-choice-title" hidden>
   <strong id="awb-choice-title">Allow analytics cookies?</strong>
-  <p>Yandex Metrica helps us count visits, downloads, clicks to providers and signups. Session recording is off. You can change your choice in Analytics settings.</p>
+  <p>Yandex Metrica helps us count visits, downloads, signups and clicks to API providers and our Gumroad product. Session recording is off. You can change your choice in Analytics settings.</p>
   <div><a href="https://yandex.com/legal/confidential/" target="_blank" rel="noreferrer noopener">Yandex privacy policy</a>
     <button type="button" id="awb-decline">Decline</button>
     <button type="button" id="awb-allow">Allow analytics</button>

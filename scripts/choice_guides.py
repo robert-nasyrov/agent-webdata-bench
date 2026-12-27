@@ -12,9 +12,11 @@ from urllib.parse import urlsplit
 if __package__:
     from .comparisons import NAMES, _STYLE, _firecrawl_price, _link
     from .measurement_guides import _EXTRA, _index, _table
+    from .storefront import render_checker
 else:
     from comparisons import NAMES, _STYLE, _firecrawl_price, _link
     from measurement_guides import _EXTRA, _index, _table
+    from storefront import render_checker
 
 
 _GUIDES = (
@@ -247,6 +249,7 @@ another round. Each service saw the same 35 URLs once. A pass required all refer
 Formatting can affect the check, and a pass can miss omissions elsewhere.</p>
 <p>Use the <a href="{_TOOL}">free Python extraction checker</a> on saved responses.
 Choose the phrases that matter to your task and review a sample of failures by hand.</p>
+{render_checker(path)}
 <details><summary>Reproduce the figures from the public data</summary><p>{escape(method)}</p></details>
 <div class="links"><a href="../data/attempts.csv" download>Download attempts (CSV)</a>
 <a href="../data/summary.json">Summary (JSON)</a><a href="../#cw-heading">Estimate API costs</a></div>

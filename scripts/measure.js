@@ -39,6 +39,13 @@
     if (event.defaultPrevented || (event.type === 'auxclick' && event.button !== 1)) return;
     const link = event.target.closest('a[href]');
     if (!link) return;
+    const product = link.dataset.product;
+    if (product === 'offline-extraction-kit') {
+      if (link.origin === 'https://nasyrov1.gumroad.com' && link.pathname === '/l/firecrawl-vs-tavily') {
+        report('gumroad_click', {product});
+      }
+      return;
+    }
     const provider = link.dataset.provider;
     if (providers.has(provider)) {
       const offer = destinations.has(link.hostname) ? 'affiliate' : 'direct';
